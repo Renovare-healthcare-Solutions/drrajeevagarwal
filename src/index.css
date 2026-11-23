@@ -15795,3 +15795,37 @@ a.ra-quick-card:hover {
   border-radius: 14px;
   background: var(--soft-blue);
 }
+
+/* /ivf-specialist-kolkata fact sheet (ChatGPT IVF audit, 23 Nov 2026) */
+.ivf-specialist-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, .6fr); gap: 56px; align-items: center; }
+.ivf-specialist-page .booking-hero h1 { font-size: clamp(36px, 4.6vw, 62px); }
+.ivf-specialist-page .booking-hero-details a { color: inherit; }
+.ivf-specialist-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.ivf-specialist-portrait { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); }
+.ivf-specialist-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 0; }
+.ivf-specialist-facts > div { padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.ivf-specialist-facts dt { margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ivf-specialist-facts dd { margin: 0; color: var(--text); font-size: 16px; font-weight: 600; line-height: 1.5; }
+.ivf-specialist-outcomes { margin-top: 20px; color: var(--muted); }
+.ivf-specialist-services, .ivf-specialist-centres { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; padding: 0; margin: 0; list-style: none; }
+.ivf-specialist-services li, .ivf-specialist-centres li { display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.ivf-specialist-services svg, .ivf-specialist-centres svg { flex: 0 0 auto; margin-top: 3px; color: var(--deep-teal); }
+.ivf-specialist-services h3, .ivf-specialist-centres h3 { margin: 0 0 6px; font-size: 18px; }
+.ivf-specialist-services p, .ivf-specialist-centres p { margin: 0 0 4px; color: var(--muted); line-height: 1.6; }
+.ivf-specialist-note { margin-top: 22px; color: var(--muted); line-height: 1.7; }
+.ivf-specialist-faq { display: grid; gap: 16px; }
+.ivf-specialist-faq > div { padding: 22px 24px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.ivf-specialist-faq h3 { margin: 0 0 8px; font-size: 18px; }
+.ivf-specialist-faq p { margin: 0; color: var(--muted); line-height: 1.7; }
+.ivf-specialist-profiles { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; margin: 0; list-style: none; }
+.ivf-specialist-profiles a { display: inline-block; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 700; text-decoration: none; }
+.ivf-specialist-profiles a:hover, .ivf-specialist-profiles a:focus-visible { background: var(--soft-blue); }
+@media (max-width: 860px) {
+  .ivf-specialist-hero { grid-template-columns: 1fr; gap: 36px; }
+  .ivf-specialist-portrait { max-width: 420px; }
+}
+
+/* Homepage H1 entity line (ChatGPT IVF audit, 23 Nov 2026) */
+.ra-hero h1 .ra-hero-h1-entity { display: flex; width: fit-content; margin-bottom: 18px; font-family: inherit; line-height: 1.4; }
+.about-hero-image-content p.about-hero-facts { max-width: 860px; margin: 0 auto 22px; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.6; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+.about-hero-image-content p.about-hero-facts a { color: inherit; text-decoration: underline; }

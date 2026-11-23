@@ -15,9 +15,9 @@ import { ARTICLE_SEO_OVERRIDES } from '../data/articleSeoOverrides';
 export const SITE_ORIGIN = 'https://drrajeevagarwal.co.in';
 
 export const DEFAULT_META = {
-  title: 'Dr. Rajeev Agarwal \u2013 Fertility Specialist & Gynaecologist in Kolkata',
+  title: 'Dr. Rajeev Agarwal \u2013 IVF Specialist in Kolkata | Renew Healthcare',
   description:
-    'Consult Dr. Rajeev Agarwal, a leading fertility specialist and gynaecologist in Kolkata with 25+ years of experience in IVF, IUI, laparoscopy, PCOS, and women\u2019s health.',
+    'Dr. Rajeev Agarwal is an IVF specialist and fertility surgeon in Kolkata (MBBS, MD OBG; WBMC52540) with 25+ years of experience in IVF, ICSI, IUI, laparoscopy and PCOS, at Renew Healthcare.',
 };
 
 export const ROUTE_META = {
@@ -55,6 +55,12 @@ export const ROUTE_META = {
     title: 'Preconception Workshop \u2013 Prepare for a Healthy Pregnancy | Dr. Rajeev Agarwal',
     description:
       'Join Dr. Rajeev Agarwal\u2019s preconception workshop for expert guidance on fertility, nutrition, genetic screening, and planning a healthy pregnancy.',
+  },
+  // IVF specialist fact sheet (ChatGPT IVF audit, 23 Nov 2026, fix 5A-7).
+  '/ivf-specialist-kolkata': {
+    title: 'Dr. Rajeev Agarwal, IVF Specialist in Kolkata | Facts, Centres & FAQ',
+    description:
+      'Dr. Rajeev Agarwal, IVF specialist and fertility surgeon in Kolkata: MBBS, MD (OBG), WBMC52540, 25+ years. IVF, ICSI, blastocyst and frozen embryo transfer at Renew Healthcare, Ballygunge and Salt Lake.',
   },
   '/success-stories': {
     title: 'Patient Success Stories | Dr. Rajeev Agarwal',
@@ -193,7 +199,7 @@ export function getMetaForPath(pathname) {
     const readable = slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       title: `${readable} | Dr. Rajeev Agarwal`,
-      description: `Expert ${readable.toLowerCase()} treatment and care by Dr. Rajeev Agarwal, leading fertility specialist and gynaecologist in Kolkata.`,
+      description: `Expert ${readable.toLowerCase()} treatment and care by Dr. Rajeev Agarwal, IVF specialist and fertility surgeon in Kolkata.`,
       canonicalUrl: SITE_ORIGIN + clean,
     };
   }
@@ -214,7 +220,7 @@ export function getServicePageMeta(slug, pageTitle) {
   }
   return {
     title: `${pageTitle} | Dr. Rajeev Agarwal`,
-    description: `${pageTitle} at Renew Healthcare, Kolkata — with Dr. Rajeev Agarwal, fertility specialist and gynaecologist.`,
+    description: `${pageTitle} at Renew Healthcare, Kolkata — with Dr. Rajeev Agarwal, IVF specialist and fertility surgeon.`,
     canonicalUrl: SITE_ORIGIN + clean,
   };
 }
@@ -235,7 +241,7 @@ export function getBlogPostMeta(slug, blogTitle, blogExcerpt, image) {
     title: override.title || `${blogTitle} | Dr. Rajeev Agarwal`,
     description: override.description ? override.description : blogExcerpt
       ? blogExcerpt.slice(0, 155) + (blogExcerpt.length > 155 ? '…' : '')
-      : `Read ${blogTitle} by Dr. Rajeev Agarwal, fertility specialist and gynaecologist in Kolkata.`,
+      : `Read ${blogTitle} by Dr. Rajeev Agarwal, IVF specialist and fertility surgeon in Kolkata.`,
     canonicalUrl,
     ogImage,
     type: 'article',

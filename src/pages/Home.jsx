@@ -122,6 +122,7 @@ const dropdownConcerns = [
 ];
 
 const dropdownProcedures = [
+  { title: 'IVF Specialist in Kolkata', href: '/ivf-specialist-kolkata' },
   ...procedureServices,
   { title: 'Virtual Consults', href: '/virtual-consults' },
   { title: 'Women\'s Health Check', href: '/womens-health-check' },
@@ -864,11 +865,19 @@ export default function Home({ onBookClick }) {
         <section className="ra-hero">
           <div className="ra-container ra-hero-grid">
             <div className="ra-hero-copy ra-fade">
-              <div className="ra-eyebrow"><Sparkles size={16} /> Kolkata's Leading Fertility Specialist</div>
-              <h1>Your Dream of <em>Parenthood</em>, My Commitment</h1>
+              {/*
+                The H1 names the entity, the city and the service (ChatGPT IVF
+                audit, 23 Nov 2026, RC-4): its first line is styled like the
+                old eyebrow, and the tagline keeps the large heading style.
+              */}
+              <h1>
+                <span className="ra-eyebrow ra-hero-h1-entity"><Sparkles size={16} aria-hidden="true" /> Dr. Rajeev Agarwal — IVF Specialist in Kolkata</span>
+                Your Dream of <em>Parenthood</em>, My Commitment
+              </h1>
               <p>
-                Dr. Rajeev Agarwal offers world-class IVF, IUI and advanced gynecological care with
-                compassion, precision and 25+ years of clinical experience.
+                Dr. Rajeev Agarwal is an IVF specialist and fertility surgeon in Kolkata (MBBS, MD OBG)
+                offering IVF, ICSI, IUI and advanced gynaecological care, with 25+ years of clinical experience.{' '}
+                <Link to="/ivf-specialist-kolkata">See his IVF fact sheet</Link>.
               </p>
               <div className="ra-hero-actions">
                 <button data-cta="appointment" className="ra-btn ra-btn-primary" type="button" onClick={book}>Request Appointment</button>
@@ -894,7 +903,7 @@ export default function Home({ onBookClick }) {
                   height="1672"
                 />
                 <div className="ra-hero-mobile-copy">
-                  <div className="ra-eyebrow"><Sparkles size={15} /> Kolkata's Leading Fertility Specialist</div>
+                  <div className="ra-eyebrow"><Sparkles size={15} /> IVF Specialist in Kolkata</div>
                   {/*
                     Deliberately a div, not an h1. This is the mobile rendering of
                     the same hero headline as .ra-hero-copy above; CSS shows one or
@@ -904,7 +913,7 @@ export default function Home({ onBookClick }) {
                   */}
                   <div className="ra-hero-mobile-title">Your Dream of <em>Parenthood</em>, My Commitment</div>
                   <p>
-                    IVF, IUI and advanced gynecological care with compassion, precision and 25+ years of experience.
+                    IVF, ICSI, IUI and advanced gynaecological care with compassion, precision and 25+ years of experience.
                   </p>
                 </div>
               </div>
@@ -945,7 +954,7 @@ export default function Home({ onBookClick }) {
               <div className="ra-intro-copy">
                 <span className="ra-intro-kicker"><HeartPulse size={16} /> Personalised fertility care in Kolkata</span>
                 <p>
-                  As a fertility specialist and gynaecologist in Kolkata, I, Dr. Rajeev Agarwal, have dedicated
+                  As an IVF specialist and fertility surgeon in Kolkata, I, Dr. Rajeev Agarwal, have dedicated
                   my life to helping individuals and couples achieve their dream of parenthood through advanced
                   treatments, personalised care, and unwavering compassion.
                 </p>

@@ -21,6 +21,7 @@ import AllServices from './pages/AllServices';
 import BookAppointment from './pages/BookAppointment';
 import SuccessStories from './pages/SuccessStories';
 import Courses from './pages/Courses';
+import IvfSpecialistKolkata from './pages/IvfSpecialistKolkata';
 import NotFound from './pages/NotFound';
 
 // Menopause Care hub (/menopause-care/*)
@@ -290,6 +291,7 @@ export function AppRoutes() {
           <Route path="/all-services" element={<AllServices onBookClick={openBookModal} />} />
           <Route path="/success-stories" element={<SuccessStories onBookClick={openBookModal} />} />
           <Route path="/courses" element={<Courses onBookClick={openBookModal} />} />
+          <Route path="/ivf-specialist-kolkata" element={<IvfSpecialistKolkata onBookClick={openBookModal} />} />
           <Route path="/:slug" element={<RootSlugPage onBookClick={openBookModal} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

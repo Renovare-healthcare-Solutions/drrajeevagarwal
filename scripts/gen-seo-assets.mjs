@@ -38,6 +38,8 @@ const SITE_ORIGIN = 'https://drrajeevagarwal.co.in';
 const STATIC_ROUTES = [
   '/', '/about-me', '/contact-us', '/all-services', '/book-an-appointment', '/blog',
   '/preconception', '/preconception-workshop', '/success-stories', '/courses',
+  // IVF specialist fact sheet (ChatGPT IVF audit, 23 Nov 2026)
+  '/ivf-specialist-kolkata',
   // Service pages
   '/advanced-fertility-treatments', '/fertility-support-services', '/fibroids-solutions',
   '/healthy-aging', '/hysteroscopic-procedure', '/infertility-help', '/laparoscopic-surgery',

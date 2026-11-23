@@ -1,0 +1,59 @@
+{
+  "_comment": "Single source for /ivf-specialist-kolkata: rendered by src/pages/IvfSpecialistKolkata.jsx and turned into FAQPage/MedicalWebPage JSON-LD by src/utils/jsonLd.cjs. Only facts already published elsewhere on the site are used. Fields set to null are rendered ONLY once the owner supplies a verified value: artClinicRegistration (ART (Regulation) Act 2021 clinic registration no. of the IVF lab), ivfCycles (audited count) and outcomes (audited, age-banded, with year range and method). Never fill them with estimates.",
+  "heading": "Dr. Rajeev Agarwal: IVF Specialist in Kolkata",
+  "summary": "Dr. Rajeev Agarwal is an IVF specialist and fertility surgeon in Kolkata (MBBS, MD Obstetrics & Gynaecology; West Bengal Medical Council Reg. No. WBMC52540) with 25+ years of clinical experience. He is Medical Director of Renew Healthcare and consults at Mandeville Gardens (Ballygunge) and Salt Lake, Kolkata.",
+  "facts": [
+    { "label": "Name", "value": "Dr. Rajeev Agarwal" },
+    { "label": "Role", "value": "IVF Specialist & Fertility Surgeon; Medical Director, Renew Healthcare" },
+    { "label": "Qualifications", "value": "MBBS, MD (Obstetrics & Gynaecology)" },
+    { "label": "Medical registration", "value": "West Bengal Medical Council Reg. No. WBMC52540" },
+    { "label": "Clinical experience", "value": "25+ years" },
+    { "label": "Practice", "value": "Renew Healthcare, Kolkata (Medical Director)" },
+    { "label": "Kolkata centres", "value": "Mandeville Gardens, Ballygunge (Mon, Tue, Thu, Sat) and Salt Lake, Sector 1 (Wed, Fri)" },
+    { "label": "Hours", "value": "Monday to Saturday, 9:00 AM - 6:30 PM; closed Sundays and bank holidays" },
+    { "label": "Phone", "value": "+91 62923 12076" }
+  ],
+  "artClinicRegistration": null,
+  "ivfCycles": null,
+  "outcomes": null,
+  "services": [
+    { "title": "IVF (in vitro fertilisation)", "text": "Ovarian stimulation, egg retrieval, fertilisation in the lab and embryo transfer, planned around each couple's tests and history." },
+    { "title": "ICSI", "text": "A single sperm is injected into each egg; used for male-factor infertility and after poor fertilisation in an earlier cycle." },
+    { "title": "Blastocyst culture and transfer", "text": "Embryos are grown to day 5 so the strongest can be chosen, which supports single-embryo transfer." },
+    { "title": "Frozen embryo transfer and embryo freezing", "text": "Spare embryos are frozen for later transfer, and transfer can be timed to a better-prepared uterine lining." },
+    { "title": "Egg freezing and fertility preservation", "text": "For women who want to delay pregnancy, or before treatment such as chemotherapy that can harm the ovaries." },
+    { "title": "Hysteroscopy and laparoscopy before IVF", "text": "Polyps, fibroids, septum, adhesions, endometriosis and blocked or fluid-filled tubes are treated first when they lower the chance of IVF working." },
+    { "title": "Repeated IVF failure", "text": "A structured review of earlier cycles: protocol, embryo quality, uterine cavity, and both partners' test results." },
+    { "title": "IUI and ovulation induction", "text": "Simpler treatments are offered first when tests show they have a fair chance, so IVF is used only when needed." }
+  ],
+  "faqs": [
+    {
+      "q": "Who is Dr. Rajeev Agarwal?",
+      "a": "Dr. Rajeev Agarwal is an IVF specialist and fertility surgeon in Kolkata with 25+ years of clinical experience. He holds an MBBS and an MD in Obstetrics & Gynaecology, is registered with the West Bengal Medical Council (Reg. No. WBMC52540), and is Medical Director of Renew Healthcare."
+    },
+    {
+      "q": "Where does Dr. Rajeev Agarwal see IVF patients in Kolkata?",
+      "a": "At Renew Healthcare, Ground Floor, 18 C, Mandeville Gardens, Ballygunge, Kolkata 700019 (Monday, Tuesday, Thursday and Saturday) and at Renew Healthcare, CB 69, CB Block, Sector 1, Salt Lake, Kolkata 700064 (Wednesday and Friday). Both centres are open Monday to Saturday, 9:00 AM to 6:30 PM."
+    },
+    {
+      "q": "Which IVF treatments does Dr. Rajeev Agarwal offer?",
+      "a": "IVF, ICSI, blastocyst culture and transfer, frozen embryo transfer, embryo and egg freezing, and hysteroscopy or laparoscopy to correct problems before IVF. He also sees couples after repeated IVF failure, and offers IUI and ovulation induction where tests show these have a fair chance."
+    },
+    {
+      "q": "Can Dr. Rajeev Agarwal help after repeated IVF failure?",
+      "a": "Yes. He reviews the earlier cycles in detail: the stimulation protocol, egg and embryo quality, the uterine cavity and lining, and both partners' test results. Problems such as polyps, adhesions, a septum or hydrosalpinx can be treated by hysteroscopy or laparoscopy before the next cycle."
+    },
+    {
+      "q": "Does Dr. Rajeev Agarwal treat women over 35, PCOS and male-factor infertility with IVF?",
+      "a": "Yes. Age above 35, PCOS and male-factor infertility are among the most common reasons couples see him. Treatment is planned from the woman's ovarian reserve tests (AMH and antral follicle count) and the semen analysis; ICSI is used for male-factor infertility."
+    },
+    {
+      "q": "How do I check an IVF clinic in India before starting treatment?",
+      "a": "Check the doctor's medical council registration, the clinic's registration under the ART (Regulation) Act 2021, who will perform your egg retrieval and embryo transfer, and what the quoted cost includes (medicines, freezing and frozen transfers are often extra). Dr. Agarwal's registration is West Bengal Medical Council No. WBMC52540."
+    },
+    {
+      "q": "Can I consult Dr. Rajeev Agarwal online before visiting Kolkata?",
+      "a": "Yes. Virtual consultations are available for couples elsewhere in India or abroad, for second opinions, report reviews and IVF planning. Call +91 62923 12076 or book on this website."
+    }
+  ]
+}

@@ -31,9 +31,9 @@ function articleUrl(slug) {
 const DEFAULT_OG_IMAGE = '/assets/all-services-hero.webp';
 
 const DEFAULT_META = {
-  title: 'Dr. Rajeev Agarwal – Fertility Specialist & Gynaecologist in Kolkata',
+  title: 'Dr. Rajeev Agarwal – IVF Specialist in Kolkata | Renew Healthcare',
   description:
-    'Consult Dr. Rajeev Agarwal, a leading fertility specialist and gynaecologist in Kolkata with 25+ years of experience in IVF, IUI, laparoscopy, PCOS, and women’s health.',
+    'Dr. Rajeev Agarwal is an IVF specialist and fertility surgeon in Kolkata (MBBS, MD OBG; WBMC52540) with 25+ years of experience in IVF, ICSI, IUI, laparoscopy and PCOS, at Renew Healthcare.',
 };
 
 const ROUTE_META = {
@@ -71,6 +71,12 @@ const ROUTE_META = {
     title: 'Preconception Workshop – Prepare for a Healthy Pregnancy | Dr. Rajeev Agarwal',
     description:
       'Join Dr. Rajeev Agarwal’s preconception workshop for expert guidance on fertility, nutrition, genetic screening, and planning a healthy pregnancy.',
+  },
+  // IVF specialist fact sheet (ChatGPT IVF audit, 23 Nov 2026, fix 5A-7).
+  '/ivf-specialist-kolkata': {
+    title: 'Dr. Rajeev Agarwal, IVF Specialist in Kolkata | Facts, Centres & FAQ',
+    description:
+      'Dr. Rajeev Agarwal, IVF specialist and fertility surgeon in Kolkata: MBBS, MD (OBG), WBMC52540, 25+ years. IVF, ICSI, blastocyst and frozen embryo transfer at Renew Healthcare, Ballygunge and Salt Lake.',
   },
   '/success-stories': {
     title: 'Patient Success Stories | Dr. Rajeev Agarwal',
@@ -231,7 +237,7 @@ function getMetaForPath(pathname) {
     const readable = slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     return {
       title: `${readable} | Dr. Rajeev Agarwal`,
-      description: `${readable} at Renew Healthcare, Kolkata — with Dr. Rajeev Agarwal, fertility specialist and gynaecologist.`,
+      description: `${readable} at Renew Healthcare, Kolkata — with Dr. Rajeev Agarwal, IVF specialist and fertility surgeon.`,
       canonicalUrl: SITE_ORIGIN + clean,
       image: DEFAULT_OG_IMAGE,
     };

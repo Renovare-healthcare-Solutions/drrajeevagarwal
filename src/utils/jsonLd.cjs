@@ -18,6 +18,18 @@ const ORG_ID = `${SITE_ORIGIN}/#clinic`;
 const PHYSICIAN_ID = `${SITE_ORIGIN}/#physician`;
 const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 const LOGO_URL = `${SITE_ORIGIN}/assets/2025/03/cropped-Favicon-192x192.webp`;
+// A real portrait for the Physician node and a real clinic photo for the
+// clinic node (ChatGPT/IVF audit, 23 Nov 2026, RC-6). The favicon is only the
+// logo. The portrait is a 900x900 square crop of the homepage hero photo.
+const DOCTOR_PHOTO = `${SITE_ORIGIN}/assets/dr-rajeev-agarwal-ivf-specialist-kolkata.webp`;
+const CLINIC_PHOTO = `${SITE_ORIGIN}/assets/2025/02/DSC9265.webp`;
+
+// One job title for Dr. Agarwal everywhere: Physician node, article author,
+// public/llms.txt and the /ivf-specialist-kolkata page (audit RC-4).
+// tests/ivf-specialist.test.mjs fails if any of them drifts.
+const DOCTOR_JOB_TITLE = 'IVF Specialist & Fertility Surgeon';
+const IVF_PAGE_PATH = '/ivf-specialist-kolkata';
+const ivfSpecialistPage = require('../data/ivfSpecialistPage.json');
 
 // Dr. Agarwal's qualifications and registration (SEO brief 18 Oct 2026,
 // tasks 14, 16, 18, 19). One source for the Physician node and every
@@ -60,12 +72,60 @@ const SAME_AS = [
   'https://www.linkedin.com/in/drrajeevagarwal/',
 ];
 
+// Extra profiles that identify the doctor himself (not the clinic). Add the
+// Practo / Lybrate / eka.care / renewhealthcare.in doctor-page URLs here once
+// those listings have been claimed and corrected (audit 5B-1) — never before,
+// or the schema points AI systems at the conflicting data.
+const DOCTOR_SAME_AS = [
+  ...SAME_AS,
+  // Dr. Agarwal's own Google Business Profile (client, 29 Oct 2026; also
+  // DOCTOR_GOOGLE_PROFILE in src/pages/About.jsx).
+  'https://share.google/fWwU4fanBPE0E3ItN',
+];
+
+// Branches other than the main Mandeville Gardens address. Same addresses as
+// CONSULTING_CLINICS in src/pages/About.jsx.
+const BRANCHES = [
+  {
+    '@type': 'MedicalClinic',
+    '@id': `${SITE_ORIGIN}/#clinic-salt-lake`,
+    name: 'Renew Healthcare, Salt Lake',
+    url: 'https://renewhealthcare.in/locations/saltlake',
+    telephone: CLINIC_PHONE,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'CB 69, CB Block, Sector 1, Bidhannagar',
+      addressLocality: 'Kolkata',
+      addressRegion: 'West Bengal',
+      postalCode: '700064',
+      addressCountry: 'IN',
+    },
+  },
+  {
+    '@type': 'MedicalClinic',
+    '@id': `${SITE_ORIGIN}/#clinic-jamshedpur`,
+    name: 'Renew Healthcare, Jamshedpur',
+    url: 'https://renewhealthcare.in/locations/jamshedpur',
+    telephone: CLINIC_PHONE,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '1st Floor, Michael John Tower, 6 K Road, Bistupur',
+      addressLocality: 'Jamshedpur',
+      addressRegion: 'Jharkhand',
+      postalCode: '831001',
+      addressCountry: 'IN',
+    },
+  },
+];
+
 const OPENING_HOURS = [
   {
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    // Matches the visible hours (Footer, Contact, About, llms.txt):
+    // Monday to Saturday, 9:00 AM - 6:30 PM. Audit RC-6.
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     opens: '09:00',
-    closes: '19:00',
+    closes: '18:30',
   },
 ];
 
@@ -73,6 +133,7 @@ const BREADCRUMB_LABELS = {
   'about-me': 'About',
   'all-services': 'Services',
   'book-an-appointment': 'Book an Appointment',
+  'ivf-specialist-kolkata': 'IVF Specialist in Kolkata',
   blog: 'Blog',
 };
 
@@ -145,8 +206,9 @@ function buildArticle(pathname) {
       name: 'Dr. Rajeev Agarwal',
       honorificSuffix: DOCTOR_QUALIFICATIONS,
       hasCredential: DOCTOR_CREDENTIALS,
-      jobTitle: 'Fertility specialist and laparoscopic surgeon',
+      jobTitle: DOCTOR_JOB_TITLE,
       url: `${SITE_ORIGIN}/about-me`,
+      image: DOCTOR_PHOTO,
     };
   }
 
@@ -213,6 +275,47 @@ function buildMenopauseNodes(pathname) {
   return nodes;
 }
 
+/**
+ * MedicalWebPage + FAQPage for /ivf-specialist-kolkata. The FAQ text comes from
+ * src/data/ivfSpecialistPage.json, the same file the page renders, so the
+ * schema can never claim an answer the page does not show.
+ */
+function buildIvfSpecialistNodes(pathname) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+  if (clean !== IVF_PAGE_PATH) return [];
+  const url = SITE_ORIGIN + IVF_PAGE_PATH;
+  const meta = getMetaForPath(IVF_PAGE_PATH);
+  return [
+    {
+      '@type': 'MedicalWebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: meta.title,
+      headline: ivfSpecialistPage.heading,
+      description: meta.description,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': PHYSICIAN_ID },
+      mainEntity: { '@id': PHYSICIAN_ID },
+      primaryImageOfPage: DOCTOR_PHOTO,
+      audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
+      reviewedBy: { '@id': PHYSICIAN_ID },
+      publisher: { '@id': ORG_ID },
+      isAccessibleForFree: true,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      url,
+      mainEntity: ivfSpecialistPage.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+  ];
+}
+
 function buildJsonLdGraph(pathname) {
   const graph = [
     {
@@ -221,17 +324,21 @@ function buildJsonLdGraph(pathname) {
       name: CLINIC_NAME,
       url: `${SITE_ORIGIN}/`,
       description: DEFAULT_META.description,
-      image: LOGO_URL,
+      image: CLINIC_PHOTO,
       logo: LOGO_URL,
       telephone: CLINIC_PHONE,
       email: CLINIC_EMAIL,
       address: CLINIC_ADDRESS,
       openingHoursSpecification: OPENING_HOURS,
-      medicalSpecialty: ['Gynecologic', 'Obstetric', 'Endocrine'],
+      // Fertility first (audit RC-6). "Reproductive medicine" is not in the
+      // schema.org MedicalSpecialty enumeration, so it is given as text, the
+      // same way the Physician node already does.
+      medicalSpecialty: ['Reproductive medicine', 'Gynecologic', 'Obstetric', 'Endocrine'],
       areaServed: [
         { '@type': 'City', name: 'Kolkata' },
         { '@type': 'City', name: 'Jamshedpur' },
       ],
+      department: BRANCHES,
       founder: { '@id': PHYSICIAN_ID },
       sameAs: SAME_AS,
     },
@@ -240,7 +347,11 @@ function buildJsonLdGraph(pathname) {
       '@id': PHYSICIAN_ID,
       name: 'Dr. Rajeev Agarwal',
       url: `${SITE_ORIGIN}/about-me`,
-      jobTitle: 'Fertility Specialist & Gynaecologist',
+      jobTitle: DOCTOR_JOB_TITLE,
+      description: ivfSpecialistPage.summary,
+      // The IVF fact sheet is the page that answers "who is he as an IVF
+      // specialist"; /about-me stays the biography.
+      mainEntityOfPage: `${SITE_ORIGIN}${IVF_PAGE_PATH}`,
       // Brief task 19: qualifications, specialties and registration number.
       honorificSuffix: DOCTOR_QUALIFICATIONS,
       hasCredential: DOCTOR_CREDENTIALS,
@@ -248,6 +359,11 @@ function buildJsonLdGraph(pathname) {
       medicalSpecialty: ['Reproductive medicine', 'Obstetrics and Gynaecology'],
       knowsAbout: [
         'In Vitro Fertilisation (IVF)',
+        'Intracytoplasmic Sperm Injection (ICSI)',
+        'Blastocyst culture and transfer',
+        'Frozen Embryo Transfer (FET)',
+        'Egg and embryo freezing',
+        'Repeated IVF failure',
         'Intrauterine Insemination (IUI)',
         'Polycystic Ovary Syndrome (PCOS)',
         'Endometriosis',
@@ -259,8 +375,8 @@ function buildJsonLdGraph(pathname) {
       worksFor: { '@id': ORG_ID },
       address: CLINIC_ADDRESS,
       telephone: CLINIC_PHONE,
-      image: LOGO_URL,
-      sameAs: SAME_AS,
+      image: DOCTOR_PHOTO,
+      sameAs: DOCTOR_SAME_AS,
     },
     {
       '@type': 'WebSite',
@@ -277,6 +393,7 @@ function buildJsonLdGraph(pathname) {
   if (article) graph.push(article);
 
   graph.push(...buildMenopauseNodes(pathname));
+  graph.push(...buildIvfSpecialistNodes(pathname));
 
   return graph;
 }
@@ -296,4 +413,4 @@ function buildJsonLd(pathname) {
   return `<script type="application/ld+json">${json}</script>`;
 }
 
-module.exports = { buildJsonLd, buildJsonLdGraph };
+module.exports = { buildJsonLd, buildJsonLdGraph, DOCTOR_JOB_TITLE, DOCTOR_PHOTO, IVF_PAGE_PATH };

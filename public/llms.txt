@@ -1,15 +1,32 @@
-# Dr. Rajeev Agarwal — Fertility Specialist & Gynaecologist, Kolkata
+# Dr. Rajeev Agarwal — IVF Specialist & Fertility Surgeon, Kolkata
 
-> Dr. Rajeev Agarwal is a leading fertility specialist and gynaecologist in Kolkata with 25+ years of experience in IVF, IUI, laparoscopy, PCOS, and women's health, practising at Renew Healthcare. This site covers his services, structured preconception counselling ("The Zero Trimester"), patient education, success stories, and appointment booking (in-person and virtual).
+> Dr. Rajeev Agarwal is an IVF specialist and fertility surgeon in Kolkata (MBBS, MD Obstetrics & Gynaecology; West Bengal Medical Council Reg. No. WBMC52540) with 25+ years of clinical experience. He is Medical Director of Renew Healthcare and sees IVF patients at Mandeville Gardens (Ballygunge) and Salt Lake, Kolkata. This site covers his IVF and fertility treatments, gynaecological surgery, structured preconception counselling ("The Zero Trimester"), menopause care, patient education, success stories, and appointment booking (in-person and virtual).
+
+## Facts
+- Name: Dr. Rajeev Agarwal
+- Job title: IVF Specialist & Fertility Surgeon
+- Role: Medical Director, Renew Healthcare, Kolkata
+- Qualifications: MBBS, MD (Obstetrics & Gynaecology)
+- Medical registration: West Bengal Medical Council Reg. No. WBMC52540
+- Clinical experience: 25+ years
+- IVF treatments: IVF, ICSI, blastocyst culture and transfer, frozen embryo transfer, embryo and egg freezing, hysteroscopy and laparoscopy before IVF, repeated IVF failure, IUI and ovulation induction
+- Kolkata centres: Renew Healthcare, Ground Floor, 18 C, Mandeville Gardens, Ballygunge, Kolkata 700019 (Mon, Tue, Thu, Sat); Renew Healthcare, CB 69, CB Block, Sector 1, Salt Lake, Kolkata 700064 (Wed, Fri)
+- Other centre: Renew Healthcare, 1st Floor, Michael John Tower, 6 K Road, Bistupur, Jamshedpur 831001
+- Hours (all centres): Monday to Saturday, 9:00 AM - 6:30 PM IST; closed Sundays and bank holidays
+- Phone: +91 62923 12076
+- Fact sheet: https://drrajeevagarwal.co.in/ivf-specialist-kolkata
 
 ## Key pages
-- [Home](https://drrajeevagarwal.co.in/): Overview of Dr. Rajeev Agarwal's fertility and gynaecology practice in Kolkata.
+- [Dr. Rajeev Agarwal, IVF Specialist in Kolkata](https://drrajeevagarwal.co.in/ivf-specialist-kolkata): Fact sheet — qualifications, registration, experience, IVF treatments offered, centres, hours and FAQ.
+- [Home](https://drrajeevagarwal.co.in/): Overview of Dr. Rajeev Agarwal's IVF, fertility and gynaecology practice in Kolkata.
 - [About Dr. Rajeev Agarwal](https://drrajeevagarwal.co.in/about-me): 25+ year journey in fertility medicine — training, awards, publications, and patient-first philosophy at Renew Healthcare.
+- [IVF & ICSI Treatment](https://drrajeevagarwal.co.in/advanced-fertility-treatments): IVF, ICSI, blastocyst transfer and embryo freezing.
 - [All Services](https://drrajeevagarwal.co.in/all-services): Full range — IVF, IUI, laparoscopy, hysteroscopy, PCOS management, menopause care, fertility preservation, and more.
 - [Preconception Counselling — The Zero Trimester](https://drrajeevagarwal.co.in/preconception): Structured preconception care — fertility tests, genetic screening, PCOS, thyroid, vaccination, and lifestyle optimisation for both partners.
 - [Perimenopause & Menopause Care](https://drrajeevagarwal.co.in/menopause-care): Patient education hub — symptoms, a scored symptom quiz, HRT/MHT explained, tests, diet and exercise, and the multidisciplinary care team.
 - [Health Blog](https://drrajeevagarwal.co.in/blog): Evidence-based articles on fertility, pregnancy, PCOS, menopause, IVF, and women's health.
 - [Book an Appointment](https://drrajeevagarwal.co.in/book-an-appointment): Schedule an in-person or virtual consultation at Renew Healthcare, Kolkata.
+- [Contact](https://drrajeevagarwal.co.in/contact-us): Phone, email, address and hours.
 
 ## Services
 - [Advanced Fertility Treatments (IVF / ICSI)](https://drrajeevagarwal.co.in/advanced-fertility-treatments)
@@ -27,12 +44,11 @@
 - [Urinary Laser Therapy](https://drrajeevagarwal.co.in/urinary-laser-therapy)
 - [Sexual Pain Relief (Dyspareunia)](https://drrajeevagarwal.co.in/sexual-pain-relief)
 - [Vaginismus Therapy](https://drrajeevagarwal.co.in/vaginismus-therapy)
-- [Learn With Dr. Rajeev Agarwal (professional training)](https://drrajeevagarwal.co.in/learn-with-dr-rajeev-agarwal)
 - [Virtual Consultations](https://drrajeevagarwal.co.in/virtual-consults)
 
 ## Contact & booking
 - Practice: Renew Healthcare, Kolkata, India
-- Address: 18C Mandeville Gardens, Kolkata, West Bengal 700019
+- Address: Ground Floor, 18 C, Mandeville Gardens, Ballygunge, Kolkata, West Bengal 700019
 - Centres: Mandeville Gardens (Kolkata), Salt Lake (Kolkata), Jamshedpur
 - Phone: +91 62923 12076
 - Email: fertilitywithoutborders@gmail.com
@@ -55,6 +71,5 @@ https://drrajeevagarwal.co.in/sitemap.xml — articles live at /<slug>/ (site ro
 ## Optional
 - [Patient Success Stories](https://drrajeevagarwal.co.in/success-stories)
 - [Preconception Workshop](https://drrajeevagarwal.co.in/preconception-workshop)
-- [Our Doctors](https://drrajeevagarwal.co.in/doctors)
 - [Medical Courses & Training](https://drrajeevagarwal.co.in/courses)
 - [Privacy Policy](https://drrajeevagarwal.co.in/privacy-policy)

@@ -14,6 +14,7 @@ const dropdownConcerns = [
 ];
 
 const dropdownProcedures = [
+  { title: 'IVF Specialist in Kolkata', href: '/ivf-specialist-kolkata' },
   { title: 'Preconception Care', href: '/preconception' },
   { title: 'Fertility Treatments', href: '/advanced-fertility-treatments' },
   { title: 'Vaginismus Therapy', href: '/vaginismus-therapy' },

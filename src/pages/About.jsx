@@ -167,6 +167,11 @@ export default function About({ onBookClick }) {
             <div className="ra-container about-hero-image-content">
               <h1><span className="heading-blue">Helping Families Grow with</span> <span className="heading-gold">Care and Expertise</span></h1>
               <p className="about-hero-image-sub">Expert fertility care &amp; gynaecology — trusted by thousands of families across Kolkata.</p>
+              {/* Verifiable facts above the fold (ChatGPT IVF audit, 23 Nov 2026, fix 5A-8). */}
+              <p className="about-hero-facts">
+                IVF Specialist &amp; Fertility Surgeon · MBBS, MD (Obstetrics &amp; Gynaecology) · WBMC Reg. No. WBMC52540 · 25+ years · Medical Director, Renew Healthcare ·{' '}
+                <Link to="/ivf-specialist-kolkata">IVF fact sheet</Link>
+              </p>
               <div className="about-hero-image-actions">
                 <Link className="ra-btn ra-btn-primary" to="/all-services">Explore my Services</Link>
                 <button data-cta="appointment" className="ra-btn ra-btn-soft" type="button" onClick={onBookClick}>Request an Appointment</button>

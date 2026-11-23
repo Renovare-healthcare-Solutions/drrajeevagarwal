@@ -61,7 +61,7 @@ const SERVICE_SLUGS = [
 const CLINIC_INFO = {
   practice: 'Renew Healthcare',
   doctor: 'Dr. Rajeev Agarwal',
-  specialty: 'Fertility Specialist & Gynaecologist',
+  specialty: 'IVF Specialist & Fertility Surgeon',
   phone: '+91 62923 12076',
   email: 'fertilitywithoutborders@gmail.com',
   address: 'Renew Healthcare, Ground Floor, 18 C, Mandeville Gardens, Ballygunge, Kolkata 700019',
