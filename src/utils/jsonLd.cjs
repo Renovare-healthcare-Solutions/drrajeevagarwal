@@ -134,21 +134,21 @@ function buildArticle(pathname) {
     image: (meta.image || DEFAULT_OG_IMAGE).startsWith('http')
       ? meta.image
       : SITE_ORIGIN + (meta.image || DEFAULT_OG_IMAGE),
-    // Brief task 18: author as a Person with qualifications and a link to /about-me.
-    author: {
-      // No @id: the site-wide node is a schema.org Physician (a medical
-      // organisation type), and sharing its @id would merge the two types.
+    publisher: { '@id': ORG_ID },
+    inLanguage: 'en-IN',
+    isAccessibleForFree: true,
+  };
+
+  if (meta.doctorMentioned) {
+    article.author = {
       '@type': 'Person',
       name: 'Dr. Rajeev Agarwal',
       honorificSuffix: DOCTOR_QUALIFICATIONS,
       hasCredential: DOCTOR_CREDENTIALS,
       jobTitle: 'Fertility specialist and laparoscopic surgeon',
       url: `${SITE_ORIGIN}/about-me`,
-    },
-    publisher: { '@id': ORG_ID },
-    inLanguage: 'en-IN',
-    isAccessibleForFree: true,
-  };
+    };
+  }
 
   if (meta.datePublished) {
     article.datePublished = meta.datePublished;

@@ -290,7 +290,7 @@ export function estimateReadMins(html) {
 }
 
 function dateOnly(value) {
-  if (!value) return new Date().toISOString().slice(0, 10);
+  if (!value) return '';
   return String(value).slice(0, 10);
 }
 
@@ -308,6 +308,7 @@ export function supabaseBlogToLocal(row) {
     slug: row.slug,
     title: row.title,
     date: dateOnly(row.published_at || row.created_at),
+    updatedDate: row.updated_at ? dateOnly(row.updated_at) : null,
     content: row.content || '',
     excerpt: row.excerpt || '',
     category: row.category || 'Fertility Care',

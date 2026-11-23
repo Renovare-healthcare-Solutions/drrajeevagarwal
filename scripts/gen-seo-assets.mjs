@@ -27,7 +27,7 @@ import { liveBlogUpdates } from '../src/data/live_blog_updates.js';
 import { MENOPAUSE_PAGES, MENOPAUSE_ROUTES } from '../src/data/menopauseCare.js';
 // Reuse the app's own resolvers so the image chosen for og:image and for the
 // Article schema is the same one the page actually renders.
-import { decodeHtml, getBlogImage, getBlogCategory, stripBlogHtml } from '../src/utils/blogPresentation.js';
+import { decodeHtml, getBlogImage, getBlogCategory, stripBlogHtml, mentionsDrRajeevAgarwal } from '../src/utils/blogPresentation.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -121,6 +121,7 @@ blogPosts.forEach((post, index) => {
     image: getBlogImage(post, index),
     category: getBlogCategory(post),
     date: post.date,
+    doctorMentioned: mentionsDrRajeevAgarwal(post.content),
   };
 });
 

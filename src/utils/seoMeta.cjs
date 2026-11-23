@@ -218,6 +218,7 @@ function getMetaForPath(pathname) {
       canonicalUrl: articleUrl(segments[0]),
       image: post.image || DEFAULT_OG_IMAGE,
       datePublished: post.date || undefined,
+      doctorMentioned: post.doctorMentioned,
       articleSection: post.category || undefined,
       type: 'article',
     };
@@ -308,7 +309,7 @@ function buildSeoTags(pathname) {
 
   if (meta.type === 'article' && meta.datePublished) {
     tags.push(`<meta property="article:published_time" content="${escapeHtml(meta.datePublished)}">`);
-    tags.push(`<meta property="article:author" content="Dr. Rajeev Agarwal">`);
+    if (meta.doctorMentioned) tags.push(`<meta property="article:author" content="Dr. Rajeev Agarwal">`);
     if (meta.articleSection) {
       tags.push(`<meta property="article:section" content="${escapeHtml(meta.articleSection)}">`);
     }

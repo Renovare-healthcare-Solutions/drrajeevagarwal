@@ -90,6 +90,10 @@ export function stripBlogHtml(html = '') {
     .trim();
 }
 
+export function mentionsDrRajeevAgarwal(content = '') {
+  return /\bDr\.?\s+Rajeev\s+Agarwal\b/i.test(stripBlogHtml(content));
+}
+
 export function cleanAssetPath(src = '') {
   const value = String(src).trim();
   if (!value) return '';
@@ -225,10 +229,17 @@ export function getReadingTime(blog) {
 export function buildBlogPresentation(blog, index = 0) {
   const cleanTitle = decodeHtml(blog?.title || '');
   const plainText = stripBlogHtml(blog?.content || '');
+  const publicationDate = blog?.date || blog?.iso || blog?.published_at || '';
+  const updatedDate = blog?.updatedDate || blog?.updated_at || '';
+  const showUpdatedDate = Boolean(updatedDate && updatedDate.slice(0, 10) > publicationDate.slice(0, 10));
+  const articleDate = showUpdatedDate ? updatedDate : publicationDate;
   return {
     ...blog,
     title: cleanTitle,
-    displayDate: formatBlogDate(blog?.date || blog?.iso || blog?.published_at),
+    displayDate: formatBlogDate(articleDate.slice(0, 10)),
+    articleDate: articleDate.slice(0, 10),
+    articleDateLabel: showUpdatedDate ? 'Last updated' : 'Published',
+    doctorMentioned: mentionsDrRajeevAgarwal(blog?.content),
     image: getBlogImage(blog, index),
     imageFit: 'contain',
     excerpt: getBlogExcerpt(blog),

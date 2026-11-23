@@ -7,7 +7,8 @@ module.exports = {
     "description": "In my previous blog, I wrote about targeted carrier screening, the tests every Indian couple should do before pregnancy to check for thalassaemia and SMA.",
     "image": "/assets/blog-live/expanded-carrier-screening-before-pregnancy.webp",
     "category": "Safe Pregnancy",
-    "date": "2026-06-29"
+    "date": "2026-06-29",
+    "doctorMentioned": true
   },
   "what-is-testosterone": {
     "title": "Testosterone: What It Is, What It Does and Why It Matters",
@@ -15,7 +16,8 @@ module.exports = {
     "description": "People usually associate testosterone with bigger muscles, a deeper voice, or a higher sex drive.",
     "image": "/assets/blog-live/what-is-testosterone.webp",
     "category": "Women's Wellness",
-    "date": "2026-06-28"
+    "date": "2026-06-28",
+    "doctorMentioned": false
   },
   "thalassaemia-sma-carrier-screening-before-pregnancy-india": {
     "title": "Thalassaemia and SMA Carrier Screening Before Pregnancy: What Every Indian Couple Should Know",
@@ -23,7 +25,8 @@ module.exports = {
     "description": "There is a conversation I have with couples in my clinic that never gets easier. Not because the medicine is complicated. But because it comes too late.",
     "image": "/assets/blog-live/thalassaemia-sma-carrier-screening-before-pregnancy.webp",
     "category": "Safe Pregnancy",
-    "date": "2026-06-27"
+    "date": "2026-06-27",
+    "doctorMentioned": true
   },
   "thyroid-tsh-before-pregnancy-preconception-india": {
     "title": "Your Thyroid Before Pregnancy – Why Your Lab Report May Be Misleading You",
@@ -31,7 +34,8 @@ module.exports = {
     "description": "I want you to picture something. You have just picked up your blood test report. You scan across the page, find your TSH value, and check it against the…",
     "image": "/assets/blog-live/thyroid-tsh-before-pregnancy-preconception-india.webp",
     "category": "Preconception Care",
-    "date": "2026-06-26"
+    "date": "2026-06-26",
+    "doctorMentioned": true
   },
   "tests-before-pregnancy-preconception-investigations-india": {
     "title": "Essential Tests Before Pregnancy in India: What You Actually Need to Check and Why",
@@ -39,7 +43,8 @@ module.exports = {
     "description": "Every week, I sit with couples who have just decided they want to start a family. Some of them have been planning this for years.",
     "image": "/assets/2026/06/Dr-Rajeev-Agarwal-blog-images-1-1.webp",
     "category": "Preconception Care",
-    "date": "2026-05-29"
+    "date": "2026-05-29",
+    "doctorMentioned": true
   },
   "no-fetal-pole-5-6-7-weeks-meaning-causes": {
     "title": "No Fetal Pole at 5, 6, or 7 Weeks: What Could It Mean?",
@@ -47,7 +52,8 @@ module.exports = {
     "description": "No fetal pole on your scan at 5, 6 or 7 weeks? What it can mean, when it is too early to tell, and when a repeat scan is advised.",
     "image": "/assets/2026/05/Fetal-Pole-in-Pregnancy-1.webp",
     "category": "Safe Pregnancy",
-    "date": "2026-05-24"
+    "date": "2026-05-24",
+    "doctorMentioned": false
   },
   "husband-preconception-health-male-fertility-india": {
     "title": "What Every Husband Must Do Before You Start Trying for a Baby",
@@ -55,7 +61,8 @@ module.exports = {
     "description": "Every couple that walks into my consultation room for preconception counselling has something in common. They came. They made the appointment.",
     "image": "/assets/2026/05/Husband-and-wife-at-preconception-consultation-with-fertility-specialist-in-Kolkata.webp",
     "category": "Preconception Care",
-    "date": "2026-05-22"
+    "date": "2026-05-22",
+    "doctorMentioned": true
   },
   "hemorrhagic-ovarian-cyst-effects-reproductive-health": {
     "title": "Hemorrhagic Ovarian Cyst: Size, Symptoms and Treatment",
@@ -63,7 +70,8 @@ module.exports = {
     "description": "What a haemorrhagic cyst is, what size usually settles on its own, when surgery is needed, and whether it affects fertility.",
     "image": "/assets/2026/05/Hemorrhagic-Ovarian.webp",
     "category": "Fertility",
-    "date": "2026-05-22"
+    "date": "2026-05-22",
+    "doctorMentioned": true
   },
   "when-to-see-fertility-specialist-trying-to-conceive": {
     "title": "How Long Should Couples Try Before Seeing a Fertility Specialist?",
@@ -71,7 +79,8 @@ module.exports = {
     "description": "How Long Does It Really Take to Get Pregnant? Medically, a healthy couple has about 20 to 25 percent chance of getting pregnant each month.",
     "image": "/assets/2026/04/when-to-see-fertility-specialist-trying-to-conceive.webp",
     "category": "Fertility",
-    "date": "2026-04-18"
+    "date": "2026-04-18",
+    "doctorMentioned": false
   },
   "pcos-diet-foods-to-eat-and-avoid": {
     "title": "PCOS Diet: Foods to Eat and Avoid | Dr. Rajeev Agarwal",
@@ -79,7 +88,8 @@ module.exports = {
     "description": "What to eat and what to limit with PCOS, and how diet affects insulin, periods and fertility, from a fertility specialist.",
     "image": "/assets/2026/04/pcos-diet-foods-to-eat-and-avoid.webp",
     "category": "PCOS",
-    "date": "2026-04-17"
+    "date": "2026-04-17",
+    "doctorMentioned": false
   },
   "white-discharge-before-period-pregnancy-sign": {
     "title": "White Discharge Before Period: Is It a Sign of Pregnancy?",
@@ -87,7 +97,8 @@ module.exports = {
     "description": "White discharge before a period is usually normal and cannot confirm pregnancy on its own. What it means and when to take a test.",
     "image": "/assets/2026/03/white-discharge-before-period-pregnancy-sign.webp",
     "category": "Safe Pregnancy",
-    "date": "2026-03-27"
+    "date": "2026-03-27",
+    "doctorMentioned": false
   },
   "how-age-impacts-fertility": {
     "title": "How Age Impacts Fertility - Insights From A Leading IVF Specialist",
@@ -95,7 +106,8 @@ module.exports = {
     "description": "Key Takeaways Fertility declines with age. Female fertility declines significantly after 35, as egg quality and ovarian reserve reduce over time.",
     "image": "/assets/2026/03/how-age-impacts-firtility.jpg",
     "category": "Fertility",
-    "date": "2026-02-28"
+    "date": "2026-02-28",
+    "doctorMentioned": false
   },
   "ivf-success-factors": {
     "title": "IVF Success Factors Explained by Dr. Rajeev Agarwal - Expert Fertility Specialist",
@@ -103,7 +115,8 @@ module.exports = {
     "description": "In This Article What Do IVF Success Rates Actually Measure? Factors that Affect IVF Success Rate Can IVF Success Rates Improve Over Multiple Cycles?",
     "image": "/assets/2026/02/Starting-Your-IVF-Journey-1.jpg",
     "category": "Fertility",
-    "date": "2026-02-26"
+    "date": "2026-02-26",
+    "doctorMentioned": true
   },
   "ivf-journey-guide": {
     "title": "Starting Your IVF Journey: Expert Advice From A Fertility Specialist",
@@ -111,7 +124,8 @@ module.exports = {
     "description": "Key Takeaways IVF is one of the most advanced fertility treatment options available today, which has helped couples achieve their dream of parenthood.",
     "image": "/assets/2026/02/Starting-Your-IVF-Journey.jpg",
     "category": "Fertility",
-    "date": "2026-02-24"
+    "date": "2026-02-24",
+    "doctorMentioned": true
   },
   "infertility-diagnosis-for-couples": {
     "title": "Infertility Diagnosis Explained - Specialist Guidance for Couples",
@@ -119,7 +133,8 @@ module.exports = {
     "description": "Key Takeaways Infertility is more common than you think, with every 1 in 6 people experiencing it in their lifetime.",
     "image": "/assets/2026/02/infertility-diagnosis-for-couples.jpg",
     "category": "Fertility",
-    "date": "2026-02-21"
+    "date": "2026-02-21",
+    "doctorMentioned": true
   },
   "understanding-the-role-of-genetics-in-ivf-success": {
     "title": "Understanding the Role of Genetics in IVF Success",
@@ -127,7 +142,8 @@ module.exports = {
     "description": "In modern reproductive medicine, genetics plays a pivotal role in fertility and IVF outcomes .",
     "image": "/assets/2025/12/Genetics-IVF-Success-1.jpg",
     "category": "Fertility",
-    "date": "2025-12-27"
+    "date": "2025-12-27",
+    "doctorMentioned": true
   },
   "how-egg-freezing-empowers-women-planning-for-future-motherhood": {
     "title": "How Egg Freezing Empowers Women Planning for Future Motherhood",
@@ -135,7 +151,8 @@ module.exports = {
     "description": "Modern women balance multiple priorities—careers, education, personal goals, and relationships—often delaying motherhood.",
     "image": "/assets/2025/12/Egg-Frizzing.jpg",
     "category": "Fertility",
-    "date": "2025-12-26"
+    "date": "2025-12-26",
+    "doctorMentioned": true
   },
   "sperm-donation-when-its-the-right-choice-and-what-to-expect": {
     "title": "Sperm Donation: When It’s the Right Choice and What to Expect",
@@ -143,7 +160,8 @@ module.exports = {
     "description": "Parenthood is a profound and life-changing experience, but for many couples and individuals, conceiving a child can be a challenging journey.",
     "image": "/assets/2025/12/Sperm-Donation.jpg",
     "category": "Male Fertility",
-    "date": "2025-12-24"
+    "date": "2025-12-24",
+    "doctorMentioned": true
   },
   "male-infertility-treatment-in-kolkata-causes-tests-solutions": {
     "title": "Male Infertility Treatment in Kolkata: Causes, Tests & Solutions",
@@ -151,7 +169,8 @@ module.exports = {
     "description": "Infertility is a challenge that affects millions of couples worldwide. While many associate infertility primarily with women, male infertility accounts…",
     "image": "/assets/2025/12/Male-infertility1.jpg",
     "category": "Male Fertility",
-    "date": "2025-12-18"
+    "date": "2025-12-18",
+    "doctorMentioned": true
   },
   "tracking-your-cycle-fertile-days": {
     "title": "Tracking Your Cycle: Simple Ways to Pinpoint Your Most Fertile Days",
@@ -159,7 +178,8 @@ module.exports = {
     "description": "For many women planning to conceive, timing is everything. Understanding when you are most fertile can make a significant difference in achieving…",
     "image": "/assets/2025/12/Track-your-cycle.jpg",
     "category": "Women's Wellness",
-    "date": "2025-12-17"
+    "date": "2025-12-17",
+    "doctorMentioned": true
   },
   "hormone-shots-for-iui-ivf-guide": {
     "title": "Hormone Shots for IUI/IVF: What Are They and How Do They Feel?",
@@ -167,7 +187,8 @@ module.exports = {
     "description": "For couples beginning their fertility journey through IUI (Intrauterine Insemination) or IVF (In Vitro Fertilization) , one of the most common questions…",
     "image": "/assets/2025/12/Hormone-Shots.jpg",
     "category": "Fertility",
-    "date": "2025-12-16"
+    "date": "2025-12-16",
+    "doctorMentioned": true
   },
   "ovulation-pain-normal-or-problem": {
     "title": "Understanding Ovulation Pain: Is It a Normal or an Issue?",
@@ -175,7 +196,8 @@ module.exports = {
     "description": "Pain on one side in mid-cycle is common. What ovulation pain means, whether it tells you anything about fertility, and which symptoms need a doctor.",
     "image": "/assets/2025/12/Ovulation-Pain-Normal.jpg",
     "category": "Fertility",
-    "date": "2025-12-12"
+    "date": "2025-12-12",
+    "doctorMentioned": true
   },
   "vaginal-discharge-when-is-it-normal-and-when-should-you-see-a-doctor": {
     "title": "Vaginal Discharge: What Is Normal and When to See a Doctor",
@@ -183,7 +205,8 @@ module.exports = {
     "description": "Colour, smell and amount: how to tell normal discharge from an infection, and when to see a gynaecologist.",
     "image": "/assets/2025/12/Vaginal-Discharge.jpg",
     "category": "Women's Health",
-    "date": "2025-12-10"
+    "date": "2025-12-10",
+    "doctorMentioned": true
   },
   "understanding-your-amh-level-what-does-egg-count-test-really-means": {
     "title": "AMH Test: What Your AMH Level Means for Fertility",
@@ -191,7 +214,8 @@ module.exports = {
     "description": "AMH shows how many eggs are left, not how good they are. What low and high AMH mean, and what the test cannot tell you about getting pregnant.",
     "image": "/assets/2025/12/AMH-Level.jpg",
     "category": "Fertility",
-    "date": "2025-12-05"
+    "date": "2025-12-05",
+    "doctorMentioned": true
   },
   "low-sperm-count-simple-diet-lifestyle-changes": {
     "title": "Low Sperm Count: Simple Diet and Lifestyle Changes for Men",
@@ -199,7 +223,8 @@ module.exports = {
     "description": "When couples face difficulty in conceiving, fertility concerns are often assumed to be related only to women.",
     "image": "/assets/2025/12/low-sperm-count.jpg",
     "category": "Male Fertility",
-    "date": "2025-12-02"
+    "date": "2025-12-02",
+    "doctorMentioned": true
   },
   "sleep-and-hormonal-balance-in-women": {
     "title": "The Hidden Role of Sleep in Female Hormone Health",
@@ -207,7 +232,8 @@ module.exports = {
     "description": "In today’s fast-paced world, women often juggle multiple responsibilities — work, home, relationships, and health.",
     "image": "/assets/2026/06/thyroid-tsh-before-pregnancy-preconception-india-1.webp",
     "category": "Male Fertility",
-    "date": "2025-11-13"
+    "date": "2025-11-13",
+    "doctorMentioned": true
   },
   "fertility-diet-for-conception": {
     "title": "Fertility Superfoods: The Best Things to Eat While Trying to Conceive",
@@ -215,7 +241,8 @@ module.exports = {
     "description": "When you’re planning to conceive, your diet can play a surprisingly powerful role in improving your fertility.",
     "image": "/assets/2026/01/Fertility-Boosting.avif",
     "category": "Fertility",
-    "date": "2025-11-11"
+    "date": "2025-11-11",
+    "doctorMentioned": true
   },
   "what-is-intra-ovarian-prp": {
     "title": "What is Intra-Ovarian PRP? | Dr. Rajeev Agarwal",
@@ -223,7 +250,8 @@ module.exports = {
     "description": "PRP (Platelet-Rich Plasma) therapy is a regenerative treatment that uses the patient’s own blood to extract growth factors and healing components.",
     "image": "/assets/2026/04/when-to-see-fertility-specialist-trying-to-conceive.webp",
     "category": "Fertility",
-    "date": "2025-04-15"
+    "date": "2025-04-15",
+    "doctorMentioned": false
   },
   "blocked-fallopian-tubes-causes-treatment-options": {
     "title": "Blocked Fallopian Tubes: Tests, Causes and Treatment",
@@ -231,7 +259,8 @@ module.exports = {
     "description": "How doctors check whether your tubes are open, what causes a blockage, and the treatment options if you are trying to conceive.",
     "image": "/assets/2025/03/Blocked-fallopian-tube-treatment-in-Kolkata.webp",
     "category": "Fertility",
-    "date": "2025-03-17"
+    "date": "2025-03-17",
+    "doctorMentioned": false
   },
   "birth-control-pills-for-pcos-how-long-should-you-stay-on-them": {
     "title": "Birth Control Pills for PCOS: How Long Can You Stay on Them?",
@@ -239,7 +268,8 @@ module.exports = {
     "description": "How long the pill can be used for PCOS, whether long-term use is safe, and what happens to periods and fertility when you stop.",
     "image": "/assets/2025/03/Fertility-Support-1-515x400.webp",
     "category": "PCOS",
-    "date": "2025-03-14"
+    "date": "2025-03-14",
+    "doctorMentioned": false
   },
   "can-ovarian-stimulation-affect-your-next-period-cycle": {
     "title": "Can Ovarian Stimulation Affect your Next Period Cycle?",
@@ -247,7 +277,8 @@ module.exports = {
     "description": "Why periods can come early, late or heavier after ovarian stimulation or egg collection, and when to call your doctor.",
     "image": "/assets/2026/06/thyroid-tsh-before-pregnancy-preconception-india-1.webp",
     "category": "Fertility",
-    "date": "2025-02-27"
+    "date": "2025-02-27",
+    "doctorMentioned": false
   },
   "understanding-early-menopause-causes-symptoms-and-what-to-expect": {
     "title": "Understanding Early Menopause: Causes, Symptoms, and What to Expect",
@@ -255,7 +286,8 @@ module.exports = {
     "description": "Menopause is a natural biological process that marks the end of a woman’s reproductive years.",
     "image": "/assets/2026/05/Husband-and-wife-at-preconception-consultation-with-fertility-specialist-in-Kolkata.webp",
     "category": "Women's Health",
-    "date": "2025-02-21"
+    "date": "2025-02-21",
+    "doctorMentioned": false
   },
   "understanding-early-menstruation-what-parents-need-to-know": {
     "title": "Understanding Early Menstruation: What Parents Need to Know",
@@ -263,7 +295,8 @@ module.exports = {
     "description": "Puberty is a significant milestone in a young girl’s life, and one of its key markers is the onset of menstruation, commonly referred to as menarche.",
     "image": "/assets/2026/04/when-to-see-fertility-specialist-trying-to-conceive.webp",
     "category": "Women's Wellness",
-    "date": "2025-02-13"
+    "date": "2025-02-13",
+    "doctorMentioned": false
   },
   "understanding-ovarian-stimulation-what-you-should-know": {
     "title": "Understanding Ovarian Stimulation: What You Should Know",
@@ -271,7 +304,8 @@ module.exports = {
     "description": "Ovarian stimulation is a key part of assisted reproductive treatments like In vitro fertilization (IVF) and intrauterine insemination (IUI).",
     "image": "/assets/2025/12/Consult-Fertility-Doctor.jpg",
     "category": "Fertility",
-    "date": "2025-02-05"
+    "date": "2025-02-05",
+    "doctorMentioned": false
   },
   "how-many-cycles-of-iui-should-you-try": {
     "title": "How Many Cycles of IUI Should You Try? | Dr. Rajeev Agarwal",
@@ -279,7 +313,8 @@ module.exports = {
     "description": "Intrauterine insemination (IUI) is one of the most common fertility treatments, offering couples a relatively simple, non-invasive option to conceive.",
     "image": "/assets/2025/03/Fertility-Support-1-515x400.webp",
     "category": "Fertility",
-    "date": "2025-01-30"
+    "date": "2025-01-30",
+    "doctorMentioned": false
   },
   "preconception-counselling-preparing-for-a-healthy-pregnancy-from-the-start": {
     "title": "Preconception Counselling: Preparing for a Healthy Pregnancy from the Start",
@@ -287,7 +322,8 @@ module.exports = {
     "description": "Preconception counselling is an essential step for individuals or couples planning to conceive.",
     "image": "/assets/2026/06/thyroid-tsh-before-pregnancy-preconception-india-1.webp",
     "category": "Preconception Care",
-    "date": "2025-01-22"
+    "date": "2025-01-22",
+    "doctorMentioned": false
   },
   "hysteroscopy-a-game-changer-for-women-facing-recurrent-miscarriages": {
     "title": "Hysteroscopy: A Game Changer for Women Facing Recurrent Miscarriages?",
@@ -295,7 +331,8 @@ module.exports = {
     "description": "Recurrent miscarriage, defined as the loss of three or more consecutive pregnancies, is a devastating experience that affects many women worldwide.",
     "image": "/assets/2026/05/Husband-and-wife-at-preconception-consultation-with-fertility-specialist-in-Kolkata.webp",
     "category": "Safe Pregnancy",
-    "date": "2025-01-13"
+    "date": "2025-01-13",
+    "doctorMentioned": false
   },
   "dads-your-genetics-might-influence-pcos-in-your-daughter": {
     "title": "Is PCOS Genetic? How Dad’s Genetics Can Influence",
@@ -303,7 +340,8 @@ module.exports = {
     "description": "PCOS or polycystic ovary syndrome is a very common condition among women, which causes painful periods, hormonal imbalance, infertility, excess facial or…",
     "image": "/assets/2025/01/Pcos-specialist-in-Kolkata.webp",
     "category": "PCOS",
-    "date": "2025-01-11"
+    "date": "2025-01-11",
+    "doctorMentioned": true
   },
   "can-pcos-affect-my-ability-to-have-children": {
     "title": "Can PCOS Affect My Ability to Have Children? | Dr. Rajeev Agarwal",
@@ -311,7 +349,8 @@ module.exports = {
     "description": "Polycystic Ovary Syndrome (PCOS) is a hormonal disorder that affects one in ten women of reproductive age.",
     "image": "/assets/2025/12/Consult-Fertility-Doctor.jpg",
     "category": "PCOS",
-    "date": "2025-01-08"
+    "date": "2025-01-08",
+    "doctorMentioned": false
   },
   "faqs-about-endometriosis": {
     "title": "FAQs about Endometriosis | Dr. Rajeev Agarwal",
@@ -319,7 +358,8 @@ module.exports = {
     "description": "Can a woman suffering from endometriosis get pregnant naturally? Yes, she can. However, she also runs the risk of worsening the disease while waiting.",
     "image": "/assets/2025/04/FAQ-1.jpg",
     "category": "Endometriosis",
-    "date": "2023-03-17"
+    "date": "2023-03-17",
+    "doctorMentioned": false
   },
   "adenomyosis-what-is-it-all-about": {
     "title": "Adenomyosis. What is it all about? | Dr. Rajeev Agarwal",
@@ -327,7 +367,8 @@ module.exports = {
     "description": "The lining of the womb or the endometrium usually passes out of the vagina along with blood during periods.",
     "image": "/assets/2025/04/Adenomyosis-1-1.jpg",
     "category": "Endometriosis",
-    "date": "2023-03-17"
+    "date": "2023-03-17",
+    "doctorMentioned": false
   },
   "battling-blood-sugar-during-pregnancy-gestational-diabetes-risks": {
     "title": "Battling blood sugar during pregnancy | Dr. Rajeev Agarwal",
@@ -335,7 +376,8 @@ module.exports = {
     "description": "Hi friends, here I am back again with yet another topic and this time i will be discussing some important facts on battling blood sugar during pregnancy…",
     "image": "/assets/2025/04/doctor-makes-blood-test-pregnant-girl_85574-7924.jpg",
     "category": "Safe Pregnancy",
-    "date": "2020-12-09"
+    "date": "2020-12-09",
+    "doctorMentioned": false
   },
   "constipation-in-pregnancy-some-hard-facts": {
     "title": "Constipation in Pregnancy - some hard facts | Dr. Rajeev Agarwal",
@@ -343,7 +385,8 @@ module.exports = {
     "description": "Today we are going to be talking about Constipation in Pregnancy and to throw some nutritional light on this subject we have collaborated with our guest…",
     "image": "/assets/2025/04/woman-with-aching-stomach_23-2147768261.jpg",
     "category": "Safe Pregnancy",
-    "date": "2020-07-31"
+    "date": "2020-07-31",
+    "doctorMentioned": false
   },
   "breastfeeding-facts-benefits-guidelines-faqs": {
     "title": "Breastfeeding Facts- Benefits, guidelines, FAQ's",
@@ -351,7 +394,8 @@ module.exports = {
     "description": "Breastfeeding is a life-changing experience for mothers. It helps form an intense bond with your baby in the first hours after birth.",
     "image": "/assets/2025/12/Consult-Fertility-Doctor.jpg",
     "category": "Women's Wellness",
-    "date": "2020-07-31"
+    "date": "2020-07-31",
+    "doctorMentioned": true
   },
   "postpartum-depression-real-life-experiences-and-candid-discussion": {
     "title": "Postpartum Depression: real life experiences | Dr. Rajeev Agarwal",
@@ -359,7 +403,8 @@ module.exports = {
     "description": "Postpartum depression affects many indian women yet it is a taboo to acknowledge the problem let alone discuss or seek medical help.",
     "image": "/assets/2025/04/sad-man-dark-room_173387-204.jpg",
     "category": "Safe Pregnancy",
-    "date": "2020-07-01"
+    "date": "2020-07-01",
+    "doctorMentioned": false
   },
   "pre-menstrual-syndrome-or-pms-how-serious-is-this": {
     "title": "Pre Menstrual Syndrome: how serious is this? | Dr. Rajeev Agarwal",
@@ -367,7 +412,8 @@ module.exports = {
     "description": "In this article we will be discussing the topic of Pre Menstrual Syndrome (PMS) and hope to put a spotlight on this understated topic.",
     "image": "/assets/2025/04/sad-unhappy-person-suffering-from-pms-menstruation-pain-having-stomach-ache-abdominal-pain-headache-because-critical-days-inflammation-infection-bladder-cystitis_122732-799.jpg",
     "category": "Women's Health",
-    "date": "2020-07-01"
+    "date": "2020-07-01",
+    "doctorMentioned": false
   },
   "recurrent-miscarriages-causes-and-solutions": {
     "title": "Recurrent Miscarriages - Causes and solutions | Dr. Rajeev Agarwal",
@@ -375,7 +421,8 @@ module.exports = {
     "description": "Recurrent Miscarriages is one of the signoficant causes of infertility in couples.",
     "image": "/assets/2025/04/mother-hands-holding-her-daughter-patient-hand-sitting-desk-encouragement_73503-1316.jpg",
     "category": "Safe Pregnancy",
-    "date": "2020-07-01"
+    "date": "2020-07-01",
+    "doctorMentioned": false
   },
   "recurrent-urinary-tract-infections-in-women": {
     "title": "Recurrent Urinary Tract Infections in women | Dr. Rajeev Agarwal",
@@ -383,7 +430,8 @@ module.exports = {
     "description": "Recurrent Urinary Tract Infections affects both men and women. But the question often asked is are women more susceptible to recurrent urine infections?",
     "image": "/assets/2025/04/woman-has-pain-bladder-dysuria-violation-urination_8119-1520.jpg",
     "category": "Women's Health",
-    "date": "2020-07-01"
+    "date": "2020-07-01",
+    "doctorMentioned": false
   },
   "vaginal-bleeding-during-pregnancy-first-trimester": {
     "title": "Vaginal bleeding during pregnancy first trimester",
@@ -391,7 +439,8 @@ module.exports = {
     "description": "If you experience the slightest vaginal bleeding in pregnancy, your mind by reflex jumps to the worst scenario. I understand that.",
     "image": "/assets/2025/04/young-asian-pregnancy-woman-having-stomachache-illness-sitting-sofa_78212-85.jpg",
     "category": "Safe Pregnancy",
-    "date": "2020-07-01"
+    "date": "2020-07-01",
+    "doctorMentioned": false
   },
   "vaginismus-pain-causes-and-treatment-solutions": {
     "title": "Vaginismus pain - Causes and treatment solutions",
@@ -399,7 +448,8 @@ module.exports = {
     "description": "Vaginismus is a condition affecting women where vaginal penetration for the purpose of intercourse, or gynecological examination by a doctor, or Pap smear…",
     "image": "/assets/2025/04/woman-purple-satin-sleepwear-robe-wake-up-go-restroom_46527-229.jpg",
     "category": "Women's Health",
-    "date": "2020-07-01"
+    "date": "2020-07-01",
+    "doctorMentioned": false
   },
   "nausea-and-vomiting-in-pregnancy": {
     "title": "Nausea and vomiting in pregnancy | Dr. Rajeev Agarwal",
@@ -407,7 +457,8 @@ module.exports = {
     "description": "What Is Nausea and Vomiting in Pregnancy (NVP)? Nausea and vomiting in pregnancy is a very common symptom experienced during the first trimester.",
     "image": "/assets/2026/06/thyroid-tsh-before-pregnancy-preconception-india-1.webp",
     "category": "Safe Pregnancy",
-    "date": "2020-07-01"
+    "date": "2020-07-01",
+    "doctorMentioned": true
   },
   "ectopic-pregnancy-management": {
     "title": "Ectopic pregnancy management | Dr. Rajeev Agarwal",
@@ -415,7 +466,8 @@ module.exports = {
     "description": "The modern management of ectopic pregnancy is arguably one of medicine’s greatest success stories.",
     "image": "/assets/2025/04/asian-women-have-stomach-pain-during-menstruation_112699-470.jpg",
     "category": "Safe Pregnancy",
-    "date": "2020-07-01"
+    "date": "2020-07-01",
+    "doctorMentioned": false
   },
   "first-trimester-investigations-why-are-they-essential": {
     "title": "First Trimester Investigations | Dr. Rajeev Agarwal",
@@ -423,7 +475,8 @@ module.exports = {
     "description": "I cannot explain how important First trimester investigations are in preventing complications later on in the pregnancy.",
     "image": "/assets/2025/04/pregnant-woman-receiving-ultrasound-scan-stomach_107420-63777.jpg",
     "category": "Safe Pregnancy",
-    "date": "2020-04-14"
+    "date": "2020-04-14",
+    "doctorMentioned": true
   },
   "stress-urinary-incontinence-treatment-options-effective-solutions": {
     "title": "Stress Urinary Incontinence Treatment Options | Dr. Rajeev Agarwal",
@@ -431,7 +484,8 @@ module.exports = {
     "description": "In the previous article we had discussed about the types and causes for urinary incontinence .",
     "image": "/assets/2025/04/urinary-incontinence-cystitis-involuntary-urination-woman-vector-illustration-bladder-problems-menopause-woman-health-genital-infection-hygiene-female-problems_176448-35.jpg",
     "category": "Women's Health",
-    "date": "2020-02-28"
+    "date": "2020-02-28",
+    "doctorMentioned": false
   },
   "urinary-incontinence-in-women-causes-and-solutions": {
     "title": "Urinary Incontinence in women | Dr. Rajeev Agarwal",
@@ -439,6 +493,7 @@ module.exports = {
     "description": "In this article we shall discuss another taboo topic that many women bear in secret which is Stress Urinary Incontinence in women - problems and…",
     "image": "/assets/2025/04/woman-hand-holding-her-bottom-tissue-toilet-paper-roll_66269-747.jpg",
     "category": "Women's Health",
-    "date": "2020-02-28"
+    "date": "2020-02-28",
+    "doctorMentioned": false
   }
 };
