@@ -227,80 +227,6 @@ const blogImages = [
   '/assets/2026/05/Fetal-Pole-in-Pregnancy-1.webp',
 ];
 
-function useCountUp(target, duration = 2000, pause = 4000) {
-  const [count, setCount] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const ref = useRef(null);
-  const animRef = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!visible) return;
-    const parsed = parseFloat(target);
-    if (isNaN(parsed)) { setCount(target); return; }
-
-    let startTime;
-    let timeout;
-
-    const animate = (now) => {
-      if (!startTime) startTime = now;
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(parsed * eased);
-      if (progress < 1) {
-        animRef.current = requestAnimationFrame(animate);
-      } else {
-        timeout = setTimeout(() => {
-          setCount(0);
-          startTime = undefined;
-          animRef.current = requestAnimationFrame(animate);
-        }, pause);
-      }
-    };
-
-    animRef.current = requestAnimationFrame(animate);
-    return () => {
-      if (animRef.current) cancelAnimationFrame(animRef.current);
-      if (timeout) clearTimeout(timeout);
-    };
-  }, [visible, target, duration, pause]);
-
-  const suffix = target.replace(/[\d.]/g, '');
-  const targetNum = parseFloat(target);
-  const isInt = Number.isInteger(targetNum);
-  const display = typeof count === 'number'
-    ? (isInt ? Math.floor(count).toString() : count.toFixed(1)) + suffix
-    : count;
-
-  return { ref, display };
-}
-
-function CountUpStat({ target, label }) {
-  const { ref, display } = useCountUp(target);
-  return (
-    <div ref={ref}>
-      <strong>{display}</strong>
-      <span>{label}</span>
-    </div>
-  );
-}
-
 function AutoAwards() {
   const awards = [
     '01-1-scaled-1.webp',
@@ -1109,15 +1035,6 @@ export default function Home({ onBookClick }) {
             <div className="ra-center">
               <button data-cta="appointment" className="ra-btn ra-btn-primary" type="button" onClick={book}>Book Appointment</button>
             </div>
-          </div>
-        </section>
-
-        <section className="ra-section">
-          <div className="ra-container ra-impact">
-            <CountUpStat target="25+" label="Years of Experience" />
-            <CountUpStat target="10k+" label="Happy Patients" />
-            <CountUpStat target="4.9" label="Google Rating" />
-            <CountUpStat target="35+" label="Awards & Recognitions" />
           </div>
         </section>
 

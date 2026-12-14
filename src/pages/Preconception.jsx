@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Baby,
@@ -38,40 +38,11 @@ import { blogsData as initialBlogs } from '../data/blogs_data';
 import { liveBlogUpdates } from '../data/live_blog_updates';
 import { buildBlogPresentation, getBlogImage, getBlogCategory } from '../utils/blogPresentation';
 import { articlePath } from '../utils/blogRoutes';
-import { listPublishedBlogs } from '../lib/supabaseBlogAdmin';
-import preconceptionGuidePdf from '../assets/Zero_Trimester_Couples_Guide.pdf';
+// Served from public/ at the address the old hashed build asset had, so
+// existing links keep working (client checklist, 14 Dec 2026, item C).
+const preconceptionGuidePdf = '/assets/Zero_Trimester_Couples_Guide-BYoTTlXB.pdf';
 
 const ASSET_PATH = '/assets/preconception-workshop/';
-
-const pillars = [
-  {
-    title: 'Know Your Baseline',
-    text: 'Understand cycles, age, hormones, thyroid, weight, and fertility markers before you begin trying.',
-    icon: ShieldCheck,
-  },
-  {
-    title: 'Plan Tests Wisely',
-    text: 'Learn which investigations matter now and which ones can wait, so you avoid confusion and over-testing.',
-    icon: BookOpen,
-  },
-  {
-    title: 'Prepare Together',
-    text: 'Include male fertility, stress, sleep, nutrition, and shared decisions in one practical plan.',
-    icon: HeartPulse,
-  },
-  {
-    title: 'Act At The Right Time',
-    text: 'Know when to relax, when to seek help, and how to get IVF-ready if treatment becomes necessary.',
-    icon: CalendarCheck,
-  },
-];
-
-const suitableFor = [
-  'Couples planning pregnancy within 6-24 months',
-  'First-time parents who want evidence-based guidance',
-  'Couples trying naturally but unsure what to check',
-  'People with PCOS, thyroid, diabetes, irregular periods, or previous pregnancy loss',
-];
 
 const agenda = [
   {
@@ -112,12 +83,6 @@ const agenda = [
   },
 ];
 
-const heroProofStats = [
-  { value: '80%', text: 'of couples conceive in the first 6 months, when conditions are right' },
-  { value: '90%', text: 'conceive within a year, but only if nothing was missed before they started' },
-  { value: '1 in 6', text: 'couples face fertility challenges, most are identifiable before conception' },
-];
-
 const prepareSteps = [
   { letter: 'P', title: 'Planning & Preconception Goals', text: 'Age, timelines, ovarian reserve, supplements' },
   { letter: 'R', title: 'Review of Medical History', text: 'Medical, surgical, obstetric, genetic, both partners' },
@@ -128,18 +93,10 @@ const prepareSteps = [
   { letter: 'E', title: 'Enhance: Lifestyle Optimisation', text: 'Diet, exercise, sleep, weight, stress, EDC exposure' },
 ];
 
-const bandStats = [
-  { value: '5%', text: 'weight loss is enough to measurably improve fertility outcomes' },
-  { value: '34%', text: 'lower monthly conception rate in women with obesity vs healthy BMI' },
-  { value: '4.9★', text: 'average Google rating — Renew Healthcare, Kolkata' },
-];
-
 const whyItMatters = [
   {
     title: "Genetic risks you don't know you carry",
     text: 'Thalassaemia, SMA, and other inherited conditions can pass silently from carrier parents to children. Carrier screening before conception allows couples to make informed decisions, not emergency ones.',
-    statLabel: 'In India:',
-    statText: 'thalassaemia carrier rate is 3–4% of the general population',
     icon: Dna,
   },
   {
@@ -152,21 +109,8 @@ const whyItMatters = [
   {
     title: 'Medications that can’t continue into pregnancy',
     text: 'Valproate, isotretinoin, methotrexate, and several other common medications are contraindicated in pregnancy. A preconception visit ensures safe substitution well before conception, not in a panic at a positive test.',
-    statLabel: 'Valproate:',
-    statText: '10× higher neural tube defect risk, requires 4–5 mg folate supplementation',
     icon: Pill,
   },
-];
-
-const clinicalDomains = [
-  { title: 'Pregnancy planning & age', text: 'Ovarian reserve, age-related risks, oocyte preservation counselling' },
-  { title: 'Full medical history review', text: 'Both partners, chronic conditions, medications, surgical history' },
-  { title: 'Fertility investigations', text: 'AMH, AFC, TSH, semen analysis, DFI, carrier screening' },
-  { title: 'Vaccination & immunity', text: 'Rubella and varicella cannot be given in pregnancy, must be confirmed before' },
-  { title: 'Chronic condition management', text: 'PCOS, thyroid, diabetes, endometriosis, hypertension, treatment-optimised for conception' },
-  { title: 'Genetic & family history', text: 'Three-generation family history, consanguinity, carrier risk profiling' },
-  { title: 'Male fertility assessment', text: 'Sperm parameters, DFI, hormonal profile, lifestyle impact, occupational exposure' },
-  { title: 'Lifestyle & environment', text: 'Weight, diet, sleep, alcohol, smoking, endocrine disruptors, stress' },
 ];
 
 const whoShouldBook = [
@@ -211,8 +155,8 @@ const whoShouldBook = [
 const lifestyleFactors = [
   {
     title: 'Weight & BMI',
-    text: 'Obesity is associated with a 34% lower monthly conception rate in women; overweight with 16% lower. In men, obesity reduces sperm concentration by 15–20% and increases DNA fragmentation by 30–40%.',
-    fact: 'Even 5% weight loss improves fertility outcomes.',
+    text: 'Obesity is associated with a lower monthly chance of conception in women. In men, it is associated with lower sperm concentration and higher sperm DNA fragmentation.',
+    fact: 'Weight is a factor both partners can work on before trying.',
     icon: Scale,
   },
   {
@@ -235,7 +179,7 @@ const lifestyleFactors = [
   },
   {
     title: 'Exercise',
-    text: 'Mild to moderate exercise increases fertility by ~15%. For women with PCOS, vigorous aerobic and resistance training outperforms moderate exercise. Results require consistency over 50+ hours of training.',
+    text: 'Regular mild to moderate exercise supports fertility. For women with PCOS, aerobic and resistance training are both useful. Consistency matters more than intensity.',
     fact: 'Sedentary lifestyle and extreme training are both harmful.',
     icon: Dumbbell,
   },
@@ -285,7 +229,7 @@ const consultationJourney = [
   },
   {
     title: 'The consultation',
-    text: 'Dr. Agarwal conducts a structured clinical assessment across all 8 domains, both partners. Every relevant risk factor is identified and documented.',
+    text: 'Dr. Agarwal conducts a structured clinical assessment across all 7 PREPARE domains, both partners. Every relevant risk factor is identified and documented.',
     icon: UserCheck,
   },
   {
@@ -361,6 +305,40 @@ const awardImages = [
   ['award-08.png', 'Fertility specialist award'],
 ];
 
+// Zero Trimester article series, in reading order. A card renders only when
+// its article is published (bundled, or in the build's Supabase snapshot), so
+// an article that is scheduled but not yet live never shows as a dead link.
+// Add a slug here when a new preconception article goes live.
+const PRECONCEPTION_ARTICLE_SLUGS = [
+  'husband-preconception-health-male-fertility-india',
+  'tests-before-pregnancy-preconception-investigations-india',
+  'thyroid-tsh-before-pregnancy-preconception-india',
+  'thalassaemia-sma-carrier-screening-before-pregnancy-india',
+  'expanded-carrier-screening-whole-exome-sequencing-before-pregnancy-india',
+  'amh-ovarian-reserve-what-your-number-means',
+  'pcos-and-pregnancy-preconception-india',
+  'folic-acid-before-pregnancy-which-form-when-to-start',
+  'weight-bmi-and-fertility-evidence-for-both-partners',
+  'alcohol-before-pregnancy-evidence-for-both-partners',
+  'smoking-shisha-hookah-and-fertility-before-pregnancy',
+  'vaccination-before-pregnancy-rubella-varicella-india',
+];
+
+const BUNDLED_BLOGS = [...liveBlogUpdates, ...initialBlogs];
+
+const preconceptionArticles = PRECONCEPTION_ARTICLE_SLUGS
+  .map((slug) => {
+    const index = BUNDLED_BLOGS.findIndex((post) => post && post.slug === slug);
+    return index === -1 ? null : buildBlogPresentation(BUNDLED_BLOGS[index], index);
+  })
+  .filter(Boolean);
+
+const socialLinks = [
+  { label: 'YouTube: Dr. Rajeev Agarwal', href: 'https://www.youtube.com/@DrRajeevAgarwal' },
+  { label: 'Instagram: @docrajeevagarwal', href: 'https://www.instagram.com/docrajeevagarwal/' },
+  { label: 'Instagram reel: planning or already trying?', href: 'https://www.instagram.com/p/DJ1ARf4PrYr/' },
+];
+
 const faqs = [
   {
     title: "What is preconception counselling and why is it important?",
@@ -404,7 +382,7 @@ const faqs = [
   },
   {
     title: "Does shisha or hookah affect fertility?",
-    text: "Yes, and significantly more than most people realise. A single shisha session can deliver the equivalent of 100–200 cigarettes' worth of smoke. It carries the same reproductive risks as cigarette smoking: reduced sperm quality, disrupted ovulation, increased miscarriage risk, and higher carbon monoxide exposure. The belief that shisha is \"safer\" is not supported by the evidence."
+    text: "Yes, and significantly more than most people realise. It carries the same reproductive risks as cigarette smoking: reduced sperm quality, disrupted ovulation, increased miscarriage risk, and higher carbon monoxide exposure. The belief that shisha is \"safer\" is not supported by the evidence."
   },
   {
     title: "How does sleep affect fertility?",
@@ -416,7 +394,7 @@ const faqs = [
   },
   {
     title: "What is thalassaemia screening and should I do it?",
-    text: "Thalassaemia is an inherited blood disorder with a carrier rate of 3–4% in India's general population, significantly higher in some communities. A simple HPLC blood test identifies carriers. If both partners carry the gene, each pregnancy has a 25% chance of thalassaemia major. Screening before conception is essential, it allows informed decision-making and access to prenatal testing."
+    text: "Thalassaemia is an inherited blood disorder that is common in India, and more common in some communities. A simple HPLC blood test identifies carriers. If both partners carry the gene, each pregnancy has a 25% chance of thalassaemia major. Screening before conception is essential, it allows informed decision-making and access to prenatal testing."
   },
   {
     title: "What are endocrine disruptors and how do they affect fertility?",
@@ -468,13 +446,11 @@ function buildPreconceptionSchema(origin) {
           addressRegion: 'West Bengal',
           addressCountry: 'IN',
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '200',
-          bestRating: '5',
-        },
-        sameAs: ['https://www.youtube.com/@RenewHealthCare'],
+        sameAs: [
+          'https://www.youtube.com/@DrRajeevAgarwal',
+          'https://www.youtube.com/@RenewHealthCare',
+          'https://www.instagram.com/docrajeevagarwal/',
+        ],
       },
       {
         '@type': 'MedicalWebPage',
@@ -571,18 +547,6 @@ function usePreconceptionSeo() {
   }, []);
 }
 
-const SERVICE_BLOG_CATEGORIES = {
-  'preconception': ['Preconception Care', 'Safe Pregnancy'],
-};
-
-function getAllowedCategories(slug) {
-  return SERVICE_BLOG_CATEGORIES[slug] || ['Preconception Care', 'Safe Pregnancy'];
-}
-
-const RELATED_BLOG_KEYWORDS = {
-  'preconception': ['preconception', 'zero trimester', 'before pregnancy', 'trying to conceive', 'fertility readiness', 'thyroid', 'tests before pregnancy'],
-};
-
 function InstagramReelCard({ permalink, cover, alt }) {
   const [reelModal, setReelModal] = useState(null);
   // Same pattern as the home page Instagram Feed: a cover card with the site's
@@ -621,137 +585,19 @@ function InstagramReelCard({ permalink, cover, alt }) {
   );
 }
 
-function RelatedBlogs({ serviceSlug, serviceTitle }) {
-  const [blogs, setBlogs] = useState([]);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-
-    async function loadBlogs() {
-      try {
-        let fallback = [];
-        try {
-          const saved = localStorage.getItem('blogsList');
-          fallback = saved ? JSON.parse(saved) : initialBlogs;
-        } catch {
-          fallback = initialBlogs;
-        }
-
-        const remoteBlogs = await listPublishedBlogs();
-
-        if (active) {
-          const seen = new Set();
-          const combined = [...remoteBlogs, ...liveBlogUpdates, ...fallback].filter(b => {
-            if (seen.has(b.slug)) return false;
-            seen.add(b.slug);
-            return true;
-          });
-
-          const presented = combined.map((item, index) => buildBlogPresentation(item, index));
-          setBlogs(presented);
-          setLoaded(true);
-        }
-      } catch (err) {
-        console.error('Error loading related blogs:', err);
-      }
-    }
-
-    loadBlogs();
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const related = useMemo(() => {
-    if (!loaded || blogs.length === 0) return [];
-
-    // Sort all blogs by date descending
-    const sorted = [...blogs].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    // Get allowed categories for this page
-    const allowedCats = getAllowedCategories(serviceSlug);
-
-    // Filter blogs to only include those in the allowed categories
-    const categoryBlogs = sorted.filter(blog => {
-      const cat = getBlogCategory(blog);
-      return allowedCats.includes(cat);
-    });
-
-    const keywords = RELATED_BLOG_KEYWORDS[serviceSlug] || [];
-    const titleWords = serviceTitle
-      .toLowerCase()
-      .replace(/[^\w\s]/g, '')
-      .split(/\s+/)
-      .filter(w => w.length > 3);
-
-    const allKeywords = Array.from(new Set([...keywords, ...titleWords]));
-
-    // Find matching blogs within the allowed categories
-    const matched = [];
-    categoryBlogs.forEach(blog => {
-      let isMatch = false;
-      const title = (blog.title || '').toLowerCase();
-      const excerpt = (blog.excerpt || '').toLowerCase();
-      const tags = Array.isArray(blog.tags) ? blog.tags.map(t => t.toLowerCase()) : [];
-
-      for (const kw of allKeywords) {
-        const kwLower = kw.toLowerCase();
-        if (tags.some(tag => tag.includes(kwLower)) || title.includes(kwLower) || excerpt.includes(kwLower)) {
-          isMatch = true;
-          break;
-        }
-      }
-
-      if (isMatch) {
-        matched.push(blog);
-      }
-    });
-
-    // Take top 3 matched blogs
-    const result = matched.slice(0, 3);
-
-    // If less than 3 matched, fill the remaining slots with the most recent blogs FROM THE SAME CATEGORY GROUP
-    if (result.length < 3) {
-      const usedSlugs = new Set(result.map(b => b.slug));
-      for (const blog of categoryBlogs) {
-        if (!usedSlugs.has(blog.slug)) {
-          result.push(blog);
-          usedSlugs.add(blog.slug);
-        }
-        if (result.length === 3) break;
-      }
-    }
-
-    // In the extremely rare case we still have less than 3, fill from the general list
-    if (result.length < 3) {
-      const usedSlugs = new Set(result.map(b => b.slug));
-      for (const blog of sorted) {
-        if (!usedSlugs.has(blog.slug)) {
-          result.push(blog);
-          usedSlugs.add(blog.slug);
-        }
-        if (result.length === 3) break;
-      }
-    }
-
-    return result;
-  }, [blogs, loaded, serviceSlug, serviceTitle]);
-
-  if (!loaded || related.length === 0) {
-    return null;
-  }
+function PreconceptionArticles() {
+  if (preconceptionArticles.length === 0) return null;
 
   return (
-    <section className="ra-blog-section" style={{ background: '#fcfdff', borderTop: '1px solid #eef2f7', padding: '70px 0' }}>
+    <section className="ra-blog-section preconception-articles-section" id="articles" style={{ background: '#fcfdff', borderTop: '1px solid #eef2f7', padding: '70px 0' }}>
       <div className="ra-container">
         <div className="ra-section-head">
-          <span className="ra-label">Related Articles</span>
-          <h2>Read Insights About <em>{serviceTitle}</em></h2>
+          <span className="ra-label"><BookOpen size={16} /> The Zero Trimester Series</span>
+          <h2>Read Before You <em>Start Trying</em></h2>
+          <p>Dr. Rajeev Agarwal's preconception articles, one topic at a time.</p>
         </div>
         <div className="ra-blog-grid">
-          {related.map((post, index) => (
+          {preconceptionArticles.map((post, index) => (
             <article className="ra-blog-card" key={post.slug}>
               <div className="ra-blog-img-wrap">
                 <img src={post.image || getBlogImage(post, index)} alt={post.title} loading="lazy" />
@@ -760,7 +606,6 @@ function RelatedBlogs({ serviceSlug, serviceTitle }) {
                 <span className="ra-blog-badge">{getBlogCategory(post)}</span>
                 <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
-                <time dateTime={post.date}>{post.displayDate || post.date}</time>
                 <Link to={articlePath(post.slug)} className="ra-blog-link">Read Article</Link>
               </div>
             </article>
@@ -805,21 +650,13 @@ export default function Preconception() {
                 Watch Free Videos
               </a>
             </div>
-            <dl className="preconception-hero-stats">
-              {heroProofStats.map(({ value, text }) => (
-                <div className="preconception-hero-stat" key={value}>
-                  <dt>{value}</dt>
-                  <dd>{text}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
           <aside className="preconception-plan-panel" id="preconception-planning" aria-label="What we cover in your consultation">
             <div className="preconception-plan-card">
               <div className="preconception-plan-title">
                 <h2>What we cover in your consultation</h2>
-                <span>8 clinical domains</span>
+                <span>7 clinical domains</span>
               </div>
               <p className="preconception-plan-method">
                 <strong>The PREPARE Method:</strong> Dr. Agarwal's structured preconception framework,
@@ -838,23 +675,6 @@ export default function Preconception() {
               </ol>
             </div>
           </aside>
-        </div>
-      </section>
-
-      <section className="preconception-statband" aria-label="Preconception outcomes at a glance">
-        <div className="ra-container preconception-statband-viewport">
-          <div className="preconception-statband-grid">
-            {[false, true].map((duplicate) => (
-              <div className="preconception-statband-group" aria-hidden={duplicate ? 'true' : undefined} key={duplicate ? 'duplicate' : 'primary'}>
-                {bandStats.map(({ value, text }) => (
-                  <div className="preconception-statband-item" key={value}>
-                    <strong>{value}</strong>
-                    <span>{text}</span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -905,39 +725,13 @@ export default function Preconception() {
                 </div>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <p className="preconception-why-stat">
-                  <strong>{statLabel}</strong> <em>{statText}</em>
-                </p>
+                {statLabel && (
+                  <p className="preconception-why-stat">
+                    <strong>{statLabel}</strong> <em>{statText}</em>
+                  </p>
+                )}
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="preconception-section preconception-pillars-section">
-        <div className="ra-container">
-          <div className="ra-section-head">
-            <span className="ra-label"><ShieldCheck size={16} /> What You Will Get</span>
-            <h2>Preconception Care That Feels <em>Practical</em></h2>
-          </div>
-          <div className="preconception-pillar-viewport">
-            <div className="preconception-pillar-grid">
-              {[...pillars, ...pillars].map(({ title, text, icon: Icon }, index) => {
-                const isClone = index >= pillars.length;
-
-                return (
-                  <article
-                    aria-hidden={isClone ? 'true' : undefined}
-                    className={`preconception-pillar-card${isClone ? ' preconception-pillar-card-clone' : ''}`}
-                    key={`${title}-${isClone ? 'clone' : 'original'}`}
-                  >
-                    <span><Icon size={22} /></span>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </article>
-                );
-              })}
-            </div>
           </div>
         </div>
       </section>
@@ -975,24 +769,6 @@ export default function Preconception() {
                 );
               })}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="preconception-section preconception-fit-section">
-        <div className="ra-container preconception-split">
-          <div>
-            <span className="ra-label"><HeartPulse size={16} /> Who Should Attend</span>
-            <h2>Built For Couples Who Want A Calm, Informed <em>Start</em></h2>
-            <p>
-              This is not a pressure-heavy treatment pitch. It is a structured session that
-              helps you decide what matters for your body, your partner, and your timeline.
-            </p>
-          </div>
-          <div className="preconception-list-panel">
-            {suitableFor.map((item) => (
-              <span key={item}><CheckCircle size={20} /> {item}</span>
-            ))}
           </div>
         </div>
       </section>
@@ -1041,35 +817,13 @@ export default function Preconception() {
       </section>
 
       <section className="preconception-section preconception-domains-section">
-        <div className="ra-container preconception-domains-layout">
-          <div className="preconception-domain-viewport">
-            <ol className="preconception-domain-list">
-              {[...clinicalDomains, ...clinicalDomains].map(({ title, text }, index) => {
-                const isClone = index >= clinicalDomains.length;
-                const itemNumber = (index % clinicalDomains.length) + 1;
-
-                return (
-                  <li
-                    aria-hidden={isClone ? 'true' : undefined}
-                    className={`preconception-domain-item${isClone ? ' preconception-domain-item-clone' : ''}`}
-                    key={`${title}-${isClone ? 'clone' : 'original'}`}
-                  >
-                    <span aria-hidden="true">{String(itemNumber).padStart(2, '0')}</span>
-                    <div>
-                      <h3>{title}</h3>
-                      <p>{text}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+        <div className="ra-container preconception-domains-layout preconception-domains-layout--single">
           <div className="preconception-domains-copy">
             <span className="ra-label"><Stethoscope size={16} /> A Comprehensive Consultation</span>
             <h2>This Is Not A Routine <em>Gynaecology Visit</em></h2>
             <p>
               Most preconception appointments end with a folic acid prescription. Dr. Agarwal's
-              consultation is structured across eight clinical domains, both partners, both
+              consultation is structured across seven clinical domains, both partners, both
               biologies, with evidence-based investigation and a personalised 90-day action plan.
             </p>
             <div className="preconception-domains-highlight">
@@ -1192,10 +946,22 @@ export default function Preconception() {
                   <span className="preconception-video-topic">{topic}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>
+                  <a className="preconception-reel-link" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">
+                    <Video size={16} /> Watch on YouTube
+                  </a>
                 </div>
               </article>
             ))}
           </div>
+          <ul className="preconception-social-links" aria-label="Videos and reels">
+            {socialLinks.map(({ label, href }) => (
+              <li key={href}>
+                <a className="ra-btn ra-btn-soft" href={href} target="_blank" rel="noopener noreferrer">
+                  <Video size={16} /> {label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <div className="preconception-video-upcoming">
             <h3>Coming soon, new videos releasing monthly</h3>
             <ul>
@@ -1308,7 +1074,7 @@ export default function Preconception() {
             <div>
               <span className="ra-label"><Stethoscope size={16} /> Expert Led</span>
               <h2>Dr. Rajeev Agarwal</h2>
-              <p>Senior IVF Specialist with 25+ years of experience and 10,000+ patient journeys guided.</p>
+              <p>Gynaecologist and fertility specialist at Renew Healthcare, Kolkata.</p>
             </div>
           </div>
         </div>
@@ -1363,7 +1129,7 @@ export default function Preconception() {
         </div>
       </section>
 
-      <RelatedBlogs serviceSlug="preconception" serviceTitle="Preconception Care" />
+      <PreconceptionArticles />
 
       <section className="preconception-final-cta">
         <div className="ra-container preconception-final-panel">

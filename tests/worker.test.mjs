@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import blogSlugs from '../src/data/blogSlugs.cjs';
-import { SECURITY_HEADERS, articleSlashRedirect, httpsRedirect, landingPageRedirect, legacyWordPressResponse, retiredParamRedirect, trailingSlashRedirect, withSecurityHeaders, wwwRedirect } from '../src/worker.js';
+import { SECURITY_HEADERS, STATIC_EXT_FOR_TEST, articleSlashRedirect, mergeSitemap, httpsRedirect, landingPageRedirect, legacyWordPressResponse, retiredParamRedirect, trailingSlashRedirect, withSecurityHeaders, wwwRedirect } from '../src/worker.js';
 
 const url = (href) => new URL(href);
 
@@ -84,7 +84,7 @@ test('legacy: /learn-with-dr-rajeev-agarwal (any form) answers 301 to /courses',
 
 test('SEO brief task 9: retired articles 301 in one hop from every form, including /blog/', async () => {
   const { RETIRED_ARTICLE_REDIRECTS } = await import('../src/data/retiredArticles.js');
-  assert.equal(Object.keys(RETIRED_ARTICLE_REDIRECTS).length, 19);
+  assert.equal(Object.keys(RETIRED_ARTICLE_REDIRECTS).length, 20);
   for (const [slug, to] of Object.entries(RETIRED_ARTICLE_REDIRECTS)) {
     const expected = to.startsWith('http') ? to : `https://drrajeevagarwal.co.in${to}`;
     for (const path of [`/${slug}`, `/${slug}/`, `/blog/${slug}`, `/blog/${slug}/`]) {
@@ -169,4 +169,22 @@ test('landingPageRedirect: other pages are left alone', () => {
   assert.equal(landingPageRedirect(url('https://drrajeevagarwal.co.in/preconception-workshop')), null);
   assert.equal(landingPageRedirect(url('https://drrajeevagarwal.co.in/new-offers-guide/')), null);
   assert.equal(landingPageRedirect(url('https://drrajeevagarwal.co.in/')), null);
+});
+
+test('sitemap: admin posts published after the deploy are appended; listed and retired slugs are not', () => {
+  const base = '<urlset>\n  <url>\n    <loc>https://drrajeevagarwal.co.in/already-listed/</loc>\n  </url>\n</urlset>\n';
+  const xml = mergeSitemap(base, [
+    { slug: 'already-listed', published_at: '2026-12-01T18:30:00+00:00' },
+    { slug: 'brand-new-post', published_at: '2026-12-13T18:30:00+00:00' },
+    { slug: 'pcos-and-pregnancy-preconception', published_at: '2026-07-24T18:30:00+00:00' },
+  ]);
+  assert.equal(xml.match(/already-listed/g).length, 1);
+  assert.match(xml, /<loc>https:\/\/drrajeevagarwal\.co\.in\/brand-new-post\/<\/loc>\n    <lastmod>2026-12-14<\/lastmod>/);
+  assert.doesNotMatch(xml, /pcos-and-pregnancy-preconception\//);
+  assert.ok(xml.trimEnd().endsWith('</urlset>'));
+  assert.equal(mergeSitemap(base, []), base);
+});
+
+test('static assets: the preconception guide PDF bypasses the HTML path', () => {
+  assert.ok(STATIC_EXT_FOR_TEST.test('/assets/Zero_Trimester_Couples_Guide-BYoTTlXB.pdf'));
 });

@@ -195,8 +195,10 @@ for (const route of STATIC_ROUTES) {
 // BlogPosting. Never /blog/<slug>: that form is redirected, and a sitemap must
 // list only URLs that answer 200.
 for (const post of blogPosts) {
+  // Last real edit when the admin panel recorded one, else the publish date.
+  const lastmod = [post.updatedDate, post.date].find(isDate);
   entries.push(urlEntry(`/${post.slug}/`, {
-    lastmod: isDate(post.date) ? post.date : undefined,
+    lastmod,
     priority: '0.7',
   }));
 }

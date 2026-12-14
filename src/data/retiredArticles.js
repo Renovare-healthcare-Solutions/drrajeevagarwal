@@ -32,6 +32,10 @@ export const RETIRED_ARTICLE_REDIRECTS = {
   'polycystic-ovarian-syndrome': '/can-pcos-affect-my-ability-to-have-children/',
   'understanding-iui-a-step-toward-parenthood': '/how-many-cycles-of-iui-should-you-try/',
   'ivf-treatment-cost-in-kolkata-what-you-should-know': 'https://renewhealthcare.in/blogs/ivf-cost-in-kolkata',
+  // 14 Dec 2026: the PCOS preconception article was republished at the
+  // -india URL with the same title. The July copy would compete with it as a
+  // duplicate, so it 301s to the new URL and drops out of lists and sitemap.
+  'pcos-and-pregnancy-preconception': '/pcos-and-pregnancy-preconception-india/',
 };
 
 export const RETIRED_ARTICLE_SLUGS = new Set(Object.keys(RETIRED_ARTICLE_REDIRECTS));

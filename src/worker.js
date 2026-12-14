@@ -49,7 +49,9 @@ function injectSeoTags(html, pathname) {
  * Static-asset extension set (pass-through)
  * ───────────────────────────────────────────── */
 
-const STATIC_EXT = /\.(?:js|css|webp|svg|png|jpg|jpeg|woff2|xml|txt|json|ico|gif|map)$/i;
+// pdf was missing: the Zero Trimester guide fell through to the HTML path and
+// was served as text/html with nosniff, so browsers would not open it.
+const STATIC_EXT = /\.(?:js|css|webp|svg|png|jpg|jpeg|woff2?|ttf|xml|txt|json|ico|gif|map|pdf|avif|mp4|webm)$/i;
 
 /* ─────────────────────────────────────────────
  * Webhook helpers
@@ -451,6 +453,72 @@ export function remoteArticleHead(row) {
   };
 }
 
+/* ─────────────────────────────────────────────
+ * /sitemap.xml — bundled sitemap + admin posts published since the deploy
+ *
+ * The build snapshots every published Supabase article into the sitemap
+ * (scripts/sync-remote-blogs.mjs). A post published from the admin panel
+ * afterwards would stay out of it until the next deploy, so the Worker appends
+ * any published, non-retired slug the bundled sitemap does not already list.
+ * Cached per isolate for 5 minutes; on any Supabase failure the bundled
+ * sitemap is served unchanged.
+ * ───────────────────────────────────────────── */
+let sitemapExtraCache = null;
+
+function istDate(value) {
+  const t = Date.parse(value || '');
+  return Number.isNaN(t) ? null : new Date(t + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+async function publishedRemoteSlugs(env, now = Date.now()) {
+  if (sitemapExtraCache && now - sitemapExtraCache.at < REMOTE_ARTICLE_TTL_MS) return sitemapExtraCache.rows;
+  const supabaseUrl = env.VITE_SUPABASE_URL || env.SUPABASE_URL || SUPABASE_PUBLIC_URL;
+  const anonKey = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || SUPABASE_PUBLIC_ANON_KEY;
+  try {
+    const response = await fetch(
+      `${supabaseUrl}/rest/v1/blogs?select=slug,published_at,created_at,updated_at&published=eq.true`,
+      { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } },
+    );
+    if (!response.ok) return [];
+    const rows = await response.json();
+    if (!Array.isArray(rows)) return [];
+    sitemapExtraCache = { rows, at: now };
+    return rows;
+  } catch {
+    return [];
+  }
+}
+
+export function mergeSitemap(xml, rows) {
+  const additions = [];
+  for (const row of rows || []) {
+    const slug = row && row.slug;
+    if (!slug || !/^[a-z0-9][a-z0-9-]*$/.test(slug) || RETIRED_ARTICLE_REDIRECTS[slug]) continue;
+    const loc = `${SITE_ORIGIN}/${slug}/`;
+    if (xml.includes(`<loc>${loc}</loc>`)) continue;
+    const lastmod = istDate(row.updated_at || row.published_at || row.created_at);
+    additions.push(
+      ['  <url>', `    <loc>${loc}</loc>`, lastmod ? `    <lastmod>${lastmod}</lastmod>` : null, '    <priority>0.7</priority>', '  </url>']
+        .filter(Boolean).join('\n'),
+    );
+  }
+  if (!additions.length) return xml;
+  return xml.replace('</urlset>', `${additions.join('\n')}\n</urlset>`);
+}
+
+async function sitemapResponse(request, env) {
+  const asset = await env.ASSETS.fetch(request);
+  if (!asset.ok) return asset;
+  const xml = mergeSitemap(await asset.text(), await publishedRemoteSlugs(env));
+  return new Response(xml, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=300',
+    },
+  });
+}
+
 async function remoteArticleResponse(request, env, row) {
   const shellUrl = new URL(request.url);
   shellUrl.pathname = '/spa-shell';
@@ -691,6 +759,10 @@ async function handleRequest(request, env, url) {
     });
   }
 
+  if (url.pathname === '/sitemap.xml') {
+    return sitemapResponse(request, env);
+  }
+
   // Static assets — pass through directly
   if (STATIC_EXT.test(url.pathname)) {
     return env.ASSETS.fetch(request);
@@ -749,3 +821,5 @@ async function handleRequest(request, env, url) {
     headers,
   });
 }
+
+export const STATIC_EXT_FOR_TEST = STATIC_EXT;

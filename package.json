@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/gen-version.js && node scripts/gen-seo-assets.mjs",
+    "prebuild": "node scripts/gen-version.js && node scripts/sync-remote-blogs.mjs && node scripts/gen-seo-assets.mjs",
     "build": "node scripts/gen-data-index.mjs && vite build && node scripts/inject-seo-tags.mjs && node scripts/prerender.mjs && node scripts/inline-critical-css.mjs && node scripts/prepare-cloudflare-worker-build.mjs",
-    "prebuild:cpanel": "node scripts/gen-version.js && node scripts/gen-seo-assets.mjs",
+    "prebuild:cpanel": "node scripts/gen-version.js && node scripts/sync-remote-blogs.mjs && node scripts/gen-seo-assets.mjs",
     "build:cpanel": "vite build && node scripts/inject-seo-tags.mjs && node scripts/prerender.mjs && node scripts/prepare-cpanel-build.mjs",
     "package:cpanel": "npm run build:cpanel && node scripts/package-cpanel-build.mjs",
     "deploy:cloudflare": "node scripts/prepare-cloudflare-worker-build.mjs && npx wrangler deploy",

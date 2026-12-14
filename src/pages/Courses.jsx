@@ -13,7 +13,6 @@ import {
   MessageCircle,
   Podcast,
   ShieldCheck,
-  Star,
   Stethoscope,
   Users,
 } from 'lucide-react';
@@ -67,8 +66,6 @@ const servicePillars = [
 
 const stats = [
   ['25+', 'years of specialist experience'],
-  ['4.5', 'course learner rating'],
-  ['90+', 'reviewed learning experiences'],
 ];
 
 function CourseEnrolForm({ courseTitle, onSuccess }) {
@@ -276,7 +273,6 @@ export default function Courses({ onBookClick }) {
               <article className="course-card" key={course.title}>
                 <div className="course-card-topline">
                   <span className="course-audience"><BookOpen size={15} /> {course.audience}</span>
-                  <span className="course-rating"><Star size={15} fill="currentColor" /> 4.5 (90 Reviews)</span>
                 </div>
                 <h3>{course.title}</h3>
                 <h4>{course.highlight}</h4>
@@ -306,7 +302,6 @@ export default function Courses({ onBookClick }) {
               <span><GraduationCap size={15} /> Featured Course</span>
             </div>
             <h2>PCOS Management &amp; Reproductive Health</h2>
-            <div className="featured-rating"><Star size={17} fill="currentColor" /> 4.5 (90 Reviews)</div>
             <h3>Support Patients with Confidence</h3>
             <p>Learn effective communication and counselling for fertility patients.</p>
             <ul>

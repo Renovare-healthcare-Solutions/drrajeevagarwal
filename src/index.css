@@ -15829,3 +15829,24 @@ a.ra-quick-card:hover {
 .ra-hero h1 .ra-hero-h1-entity { display: flex; width: fit-content; margin-bottom: 18px; font-family: inherit; line-height: 1.4; }
 .about-hero-image-content p.about-hero-facts { max-width: 860px; margin: 0 auto 22px; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.6; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
 .about-hero-image-content p.about-hero-facts a { color: inherit; text-decoration: underline; }
+
+/* Preconception hub (client checklist, 14 Dec 2026): the numbered 01-08 domain
+   list was removed, so the domains copy now runs full width. */
+.preconception-domains-layout--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 860px;
+}
+
+.preconception-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preconception-video-body .preconception-reel-link {
+  margin-top: 12px;
+}

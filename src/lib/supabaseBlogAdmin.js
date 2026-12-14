@@ -289,9 +289,15 @@ export function estimateReadMins(html) {
   return Math.max(2, Math.ceil(words / 220));
 }
 
+// Calendar date in IST. The admin form saves the chosen day as local (IST)
+// midnight, i.e. 18:30Z the day before, so slicing the UTC string showed every
+// admin post one day early and each re-save moved it back another day.
+// Mirrors istDate() in scripts/sync-remote-blogs.mjs.
 function dateOnly(value) {
   if (!value) return '';
-  return String(value).slice(0, 10);
+  const t = Date.parse(value);
+  if (Number.isNaN(t) || !/T/.test(String(value))) return String(value).slice(0, 10);
+  return new Date(t + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
 function requireReturnedRow(rows, action) {
