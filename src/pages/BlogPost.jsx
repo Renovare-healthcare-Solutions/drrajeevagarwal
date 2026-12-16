@@ -6,11 +6,14 @@ import { liveBlogUpdates } from '../data/live_blog_updates';
 import useSeo from '../utils/useSeo';
 import { getMetaForPath, getBlogPostMeta } from '../utils/seoMeta';
 import { buildBlogPresentation, cleanBlogHtml } from '../utils/blogPresentation';
-import { listPublishedBlogs } from '../lib/supabaseBlogAdmin';
+import { hasCurrentBlogs, loadLiveBlogs, withCurrentBlogs } from '../lib/liveBlogs';
 import BlogImage from '../components/BlogImage';
 import NotFound from './NotFound';
 import { articlePath } from '../utils/blogRoutes';
-import authorPhoto from '../assets/dr-rajeev-author.webp';
+
+// In public/ rather than imported: src/lib/liveBlogHtml.js writes the same
+// author box in the Worker, which cannot know a content-hashed file name.
+const authorPhoto = '/assets/dr-rajeev-author.webp';
 
 function uniqueBlogs(list) {
   const seen = new Set();
@@ -39,7 +42,7 @@ const STATIC_BLOGS = uniqueBlogs([...liveBlogUpdates, ...initialBlogs]);
 
 export default function BlogPost() {
   const { slug } = useParams();
-  const [blogs, setBlogs] = useState(STATIC_BLOGS);
+  const [blogs, setBlogs] = useState(() => withCurrentBlogs(STATIC_BLOGS));
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -47,10 +50,12 @@ export default function BlogPost() {
 
     async function loadBlogs() {
       const fallback = readFallbackBlogs();
-      const remoteBlogs = await listPublishedBlogs();
+      const remoteBlogs = await loadLiveBlogs();
 
       if (active) {
-        setBlogs(uniqueBlogs([...remoteBlogs, ...liveBlogUpdates, ...fallback]));
+        // A failed fetch must not put the bundled version back.
+        const bundled = uniqueBlogs([...liveBlogUpdates, ...fallback]);
+        setBlogs(remoteBlogs.length ? uniqueBlogs([...remoteBlogs, ...bundled]) : withCurrentBlogs(bundled));
         setLoaded(true);
       }
     }
@@ -87,8 +92,10 @@ export default function BlogPost() {
     return <NotFound />;
   }
 
-  if (!blog) {
-    return null;
+  // Reached by a click from another page before the current posts have loaded:
+  // wait for them rather than flash the version bundled at the last deploy.
+  if (!blog || (!loaded && !hasCurrentBlogs(cleanSlug))) {
+    return <div className="inner-page blog-post-page" style={{ minHeight: '100vh' }} aria-busy="true" />;
   }
 
   return (

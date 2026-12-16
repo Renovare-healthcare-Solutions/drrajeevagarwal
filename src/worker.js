@@ -1,7 +1,11 @@
+import blogMeta from './data/blogMeta.cjs';
 import blogSlugs from './data/blogSlugs.cjs';
-import { RETIRED_ARTICLE_REDIRECTS } from './data/retiredArticles.js';
+import { RETIRED_ARTICLE_REDIRECTS, isRetiredArticle } from './data/retiredArticles.js';
 import { GMB_SUPABASE_URL_FALLBACK, forwardGmbPost } from './lib/gmbWebhookForward.js';
+import { embedLiveBlogs, patchArticle, patchBlogList, patchLatest } from './lib/liveBlogHtml.js';
+import { buildArticleMeta } from './utils/articleMeta.js';
 import jsonLd from './utils/jsonLd.cjs';
+import { supabaseBlogToLocal } from './utils/remoteBlogRow.js';
 import seoMeta from './utils/seoMeta.cjs';
 
 const { buildJsonLd } = jsonLd;
@@ -37,11 +41,11 @@ function injectSeoTags(html, pathname) {
   // Strip first: a page can arrive here already carrying a baked block, and
   // two canonicals is worse than none.
   html = stripExistingSeoTags(html);
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
+  html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(meta.title)}</title>`);
 
   return html.replace(
     '</title>',
-    `</title>\n    ${buildSeoTags(pathname)}\n    ${buildJsonLd(pathname)}`,
+    () => `</title>\n    ${buildSeoTags(pathname)}\n    ${buildJsonLd(pathname)}`,
   );
 }
 
@@ -519,6 +523,51 @@ async function sitemapResponse(request, env) {
   });
 }
 
+/* ─────────────────────────────────────────────
+ * Current blog content in prerendered pages
+ *
+ * Articles edited in the admin panel after a deploy used to show their old
+ * text and image until the browser fetched the new version. /blog and article
+ * pages are brought up to date here instead, before they are sent; see
+ * src/lib/liveBlogHtml.js. Rows are cached per isolate for 30 seconds. If
+ * Supabase is slow or down, the last rows seen (or the prerendered page) are
+ * served.
+ * ───────────────────────────────────────────── */
+const LIVE_BLOG_TTL_MS = 30 * 1000;
+const LIVE_BLOG_TIMEOUT_MS = 2500;
+const LIVE_LIST_COLUMNS = 'id,slug,title,category,excerpt,cover_image,read_mins,tags,published,is_featured,published_at,created_at,updated_at';
+const liveBlogCache = new Map();
+
+async function fetchLiveBlogs(query, env, now = Date.now()) {
+  const cached = liveBlogCache.get(query);
+  if (cached && now - cached.at < LIVE_BLOG_TTL_MS) return cached.rows;
+
+  const supabaseUrl = env.VITE_SUPABASE_URL || env.SUPABASE_URL || SUPABASE_PUBLIC_URL;
+  const anonKey = env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_ANON_KEY || SUPABASE_PUBLIC_ANON_KEY;
+  try {
+    const response = await fetch(`${supabaseUrl}/rest/v1/blogs?${query}`, {
+      headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+      signal: AbortSignal.timeout(LIVE_BLOG_TIMEOUT_MS),
+    });
+    const rows = response.ok ? await response.json() : null;
+    if (!Array.isArray(rows)) return cached?.rows || [];
+    if (liveBlogCache.size > 500) liveBlogCache.clear();
+    liveBlogCache.set(query, { rows, at: now });
+    return rows;
+  } catch {
+    return cached?.rows || [];
+  }
+}
+
+/** { current, list } for an article slug, or for /blog when slug is null. */
+async function liveBlogs(slug, env) {
+  const [list, article] = await Promise.all([
+    fetchLiveBlogs(`select=${LIVE_LIST_COLUMNS}&published=eq.true&order=published_at.desc.nullslast,created_at.desc`, env),
+    slug ? fetchLiveBlogs(`select=${LIVE_LIST_COLUMNS},content&slug=eq.${encodeURIComponent(slug)}&published=eq.true&limit=1`, env) : [],
+  ]);
+  return { current: article[0] || null, list: list.filter((row) => row.slug && row.title && !isRetiredArticle(row.slug)) };
+}
+
 async function remoteArticleResponse(request, env, row) {
   const shellUrl = new URL(request.url);
   shellUrl.pathname = '/spa-shell';
@@ -530,7 +579,8 @@ async function remoteArticleResponse(request, env, row) {
   let html = stripExistingSeoTags(await shell.text());
   html = html
     .replace(/<meta name="robots"[^>]*>\s*/gi, '')
-    .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(head.title)}</title>\n    ${head.tags}`);
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(head.title)}</title>\n    ${head.tags}`);
+  html = embedLiveBlogs(html, await liveBlogs(row.slug, env));
 
   return new Response(html, {
     status: 200,
@@ -787,7 +837,13 @@ async function handleRequest(request, env, url) {
 
   // Page routes — fetch HTML and inject SEO tags. Article URLs (/<slug>/)
   // are mapped onto their prerendered file first; see articleAssetRequest().
-  const assetResponse = await env.ASSETS.fetch(articleAssetRequest(request, url) || request);
+  const articleRequest = articleAssetRequest(request, url);
+  const articleSlug = articleRequest ? url.pathname.slice(1, -1) : null;
+  const wantsLiveBlogs = request.method === 'GET' && (articleSlug || url.pathname === '/blog');
+  const [assetResponse, live] = await Promise.all([
+    env.ASSETS.fetch(articleRequest || request),
+    wantsLiveBlogs ? liveBlogs(articleSlug, env) : null,
+  ]);
 
   // "/<slug>" for an admin-published article → its canonical "/<slug>/".
   if (assetResponse.status === 404) {
@@ -798,7 +854,16 @@ async function handleRequest(request, env, url) {
   }
 
   const html = await assetResponse.text();
+  const current = live?.current ? supabaseBlogToLocal(live.current) : null;
+  // The title, description, image and JSON-LD all read this entry.
+  if (current) blogMeta[articleSlug] = buildArticleMeta(current);
   let modifiedHtml = injectSeoTags(html, url.pathname);
+  if (live && (current || live.list.length) && assetResponse.ok) {
+    const posts = live.list.map(supabaseBlogToLocal);
+    if (current) modifiedHtml = patchArticle(modifiedHtml, current);
+    modifiedHtml = articleSlug ? patchLatest(modifiedHtml, posts, articleSlug) : patchBlogList(modifiedHtml, posts);
+    modifiedHtml = embedLiveBlogs(modifiedHtml, live);
+  }
   // Tag-filtered blog views (/blog?tag=…) stay crawlable but out of the index
   // (SEO brief task 8); /blog itself stays indexable.
   const isTagView = url.pathname === '/blog' && url.searchParams.has('tag');
@@ -814,6 +879,8 @@ async function handleRequest(request, env, url) {
   headers.set('CDN-Cache-Control', 'no-store');
   headers.set('Pragma', 'no-cache');
   headers.set('Expires', '0');
+  // The asset's ETag describes the prerendered file, not this response.
+  headers.delete('ETag');
   if (isTagView) headers.set('X-Robots-Tag', 'noindex, follow');
 
   return new Response(modifiedHtml, {

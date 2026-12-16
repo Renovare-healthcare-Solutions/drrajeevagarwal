@@ -6,7 +6,7 @@ import { Search, CalendarDays, ArrowRight, FolderOpen, Tag, RotateCcw } from 'lu
 import useSeo from '../utils/useSeo';
 import { getMetaForPath } from '../utils/seoMeta';
 import { buildBlogPresentation } from '../utils/blogPresentation';
-import { listPublishedBlogs } from '../lib/supabaseBlogAdmin';
+import { hasCurrentBlogs, loadLiveBlogs, withCurrentBlogs } from '../lib/liveBlogs';
 import BlogImage from '../components/BlogImage';
 import { articlePath } from '../utils/blogRoutes';
 
@@ -34,7 +34,8 @@ const STATIC_BLOGS = uniqueBlogs([...liveBlogUpdates, ...initialBlogs]);
 
 export default function BlogList() {
   useSeo(getMetaForPath('/blog'));
-  const [blogs, setBlogs] = useState(STATIC_BLOGS);
+  const [blogs, setBlogs] = useState(() => withCurrentBlogs(STATIC_BLOGS));
+  const [loaded, setLoaded] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('All Articles');
   const [activeTag, setActiveTag] = useState('');
@@ -43,11 +44,12 @@ export default function BlogList() {
   useEffect(() => {
     let active = true;
     const fallback = readFallbackBlogs();
-    setBlogs(uniqueBlogs([...liveBlogUpdates, ...fallback]));
-
-    listPublishedBlogs().then((remoteBlogs) => {
+    loadLiveBlogs().then((remoteBlogs) => {
       if (active) {
-        setBlogs(uniqueBlogs([...remoteBlogs, ...liveBlogUpdates, ...fallback]));
+        // A failed fetch must not put the bundled version back.
+        const bundled = uniqueBlogs([...liveBlogUpdates, ...fallback]);
+        setBlogs(remoteBlogs.length ? uniqueBlogs([...remoteBlogs, ...bundled]) : withCurrentBlogs(bundled));
+        setLoaded(true);
       }
     });
 
@@ -127,6 +129,11 @@ export default function BlogList() {
     setActiveCategory('All Articles');
     setActiveTag('');
   };
+
+  // See BlogPost.jsx: wait for the current posts rather than flash old ones.
+  if (!loaded && !hasCurrentBlogs('/blog')) {
+    return <div className="inner-page blog-page-modern" style={{ minHeight: '100vh' }} aria-busy="true" />;
+  }
 
   return (
     <div className="inner-page blog-page-modern">

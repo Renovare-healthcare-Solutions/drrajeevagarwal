@@ -4,6 +4,7 @@
 import { MENOPAUSE_PAGES } from './data/menopauseCare';
 import { SERVICE_PAGE_SLUGS } from './data/generated/dataIndex';
 import { lazyPage } from './lib/lazyPage';
+import { loadLiveBlogs } from './lib/liveBlogs';
 
 // Pages that carry the large page/article data (pages_data.js, blogs_data.js)
 // or are rarely visited load as separate chunks (health report item 8). See
@@ -49,7 +50,11 @@ function lazyPagesForPath(pathname) {
 }
 
 export function preloadRoute(pathname) {
-  return Promise.all(lazyPagesForPath(pathname).map((Page) => Page.preload()));
+  const pages = lazyPagesForPath(pathname);
+  // Start fetching the current posts with the chunk, so they are usually there
+  // by the click. Not awaited: hydration does not depend on it.
+  if (pages.includes(BlogPost) || pages.includes(BlogList)) loadLiveBlogs();
+  return Promise.all(pages.map((Page) => Page.preload()));
 }
 
 /**

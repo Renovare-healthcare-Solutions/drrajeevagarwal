@@ -63,6 +63,9 @@ function toLocal(row) {
     image: row.cover_image || '',
     readMins: row.read_mins || 2,
     tags: row.tags || [],
+    // Same flag supabaseBlogToLocal() sets: BlogPost drops the first paragraph of
+    // posts without it, so the prerendered page lost text the browser then added.
+    _remote: true,
   };
 }
 
