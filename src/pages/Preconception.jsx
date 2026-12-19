@@ -370,7 +370,7 @@ const faqs = [
   },
   {
     title: "Does weight affect fertility?",
-    text: "Yes. Overweight is associated with a 16% reduction in the chance of conception per cycle; obesity with a 34% reduction. In men, obesity reduces sperm concentration by 15–20% and increases DNA fragmentation by 30–40%. Even a 5% reduction in body weight measurably improves fertility outcomes in both partners. (Source: Haahr et al., JAMA, 2024; population study of 55,000 women.)"
+    text: "Yes. In women, overweight and obesity are associated with a lower chance of conceiving each cycle. In men, obesity is associated with lower sperm concentration and higher sperm DNA fragmentation. Weight is something both partners can work on before trying, and Dr. Agarwal will discuss a realistic target with you at the consultation."
   },
   {
     title: "Is alcohol safe when trying to conceive?",
@@ -753,21 +753,13 @@ export default function Preconception() {
           </div>
           <div className="preconception-review-viewport">
             <div className="preconception-review-grid">
-              {[...reviews, ...reviews].map((review, index) => {
-                const isClone = index >= reviews.length;
-
-                return (
-                  <article
-                    aria-hidden={isClone ? 'true' : undefined}
-                    className={`preconception-review-card${isClone ? ' preconception-review-card-clone' : ''}`}
-                    key={`${review.name}-${isClone ? 'clone' : 'original'}`}
-                  >
-                    <img alt={isClone ? '' : `${review.name} review avatar`} loading="lazy" src={`${ASSET_PATH}user-icon.jpg`} />
-                    <p>"{review.text}"</p>
-                    <strong>{review.name}</strong>
-                  </article>
-                );
-              })}
+              {reviews.map((review) => (
+                <article className="preconception-review-card" key={review.name}>
+                  <img alt={`${review.name} review avatar`} loading="lazy" src={`${ASSET_PATH}user-icon.jpg`} />
+                  <p>"{review.text}"</p>
+                  <strong>{review.name}</strong>
+                </article>
+              ))}
             </div>
           </div>
         </div>
@@ -786,30 +778,21 @@ export default function Preconception() {
             </div>
             <div className="preconception-agenda-viewport">
               <div className="preconception-agenda-grid">
-                {[...agenda, ...agenda].map(({ title, text, icon: Icon, points }, index) => {
-                  const isClone = index >= agenda.length;
-                  const itemNumber = (index % agenda.length) + 1;
-
-                  return (
-                    <article
-                      aria-hidden={isClone ? 'true' : undefined}
-                      className={`preconception-agenda-module${isClone ? ' preconception-agenda-module-clone' : ''}`}
-                      key={`${title}-${isClone ? 'clone' : 'original'}`}
-                    >
-                      <div className="preconception-module-top">
-                        <span><Icon size={22} /></span>
-                        <strong>{String(itemNumber).padStart(2, '0')}</strong>
-                      </div>
-                      <h3>{title}</h3>
-                      <p>{text}</p>
-                      <ul>
-                        {points.map((point) => (
-                          <li key={point}><CheckCircle size={15} /> {point}</li>
-                        ))}
-                      </ul>
-                    </article>
-                  );
-                })}
+                {agenda.map(({ title, text, icon: Icon, points }, index) => (
+                  <article className="preconception-agenda-module" key={title}>
+                    <div className="preconception-module-top">
+                      <span><Icon size={22} /></span>
+                      <strong>{String(index + 1).padStart(2, '0')}</strong>
+                    </div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    <ul>
+                      {points.map((point) => (
+                        <li key={point}><CheckCircle size={15} /> {point}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
@@ -851,22 +834,14 @@ export default function Preconception() {
           </div>
           <div className="preconception-audience-viewport">
             <div className="preconception-audience-grid">
-              {[...whoShouldBook, ...whoShouldBook].map(({ title, text, tag, icon: Icon }, index) => {
-                const isClone = index >= whoShouldBook.length;
-
-                return (
-                  <article
-                    aria-hidden={isClone ? 'true' : undefined}
-                    className={`preconception-audience-card${isClone ? ' preconception-audience-card-clone' : ''}`}
-                    key={`${title}-${isClone ? 'clone' : 'original'}`}
-                  >
-                    <span className="preconception-audience-icon"><Icon size={22} /></span>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                    <span className="preconception-audience-tag">{tag}</span>
-                  </article>
-                );
-              })}
+              {whoShouldBook.map(({ title, text, tag, icon: Icon }) => (
+                <article className="preconception-audience-card" key={title}>
+                  <span className="preconception-audience-icon"><Icon size={22} /></span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <span className="preconception-audience-tag">{tag}</span>
+                </article>
+              ))}
             </div>
           </div>
         </div>
@@ -885,22 +860,14 @@ export default function Preconception() {
           </div>
           <div className="preconception-lifestyle-viewport">
             <div className="preconception-lifestyle-grid">
-              {[...lifestyleFactors, ...lifestyleFactors].map(({ title, text, fact, icon: Icon }, index) => {
-                const isClone = index >= lifestyleFactors.length;
-
-                return (
-                  <article
-                    aria-hidden={isClone ? 'true' : undefined}
-                    className={`preconception-lifestyle-card${isClone ? ' preconception-lifestyle-card-clone' : ''}`}
-                    key={`${title}-${isClone ? 'clone' : 'original'}`}
-                  >
-                    <span className="preconception-lifestyle-icon"><Icon size={22} /></span>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                    <p className="preconception-lifestyle-fact">{fact}</p>
-                  </article>
-                );
-              })}
+              {lifestyleFactors.map(({ title, text, fact, icon: Icon }) => (
+                <article className="preconception-lifestyle-card" key={title}>
+                  <span className="preconception-lifestyle-icon"><Icon size={22} /></span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <p className="preconception-lifestyle-fact">{fact}</p>
+                </article>
+              ))}
             </div>
           </div>
         </div>

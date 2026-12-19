@@ -895,10 +895,8 @@ export default function Home({ onBookClick }) {
                   <span><strong>Our Courses</strong><small>Expert training in fertility and gynaecology.</small></span>
                 </Link>
                 <div className="ra-quick-card ra-quick-rating">
-                  <span className="ra-quick-icon ra-google-icon">
-                    <img src="/assets/2024/08/google.svg" alt="" loading="lazy" decoding="async" />
-                  </span>
-                  <span><strong>4.9 Google Rating</strong><small>Patient feedback across fertility care journeys.</small></span>
+                  <span className="ra-quick-icon"><Baby size={22} /></span>
+                  <span><strong>9,000+ IVF procedures</strong><small>6,000+ babies born.</small></span>
                 </div>
               </div>
             </div>
@@ -940,11 +938,11 @@ export default function Home({ onBookClick }) {
               <div className="ra-about-photo">
                 <img src={aboutImg} alt="Dr. Rajeev Agarwal professional portrait" loading="lazy" decoding="async" />
               </div>
-              <div className="ra-about-award-card" aria-label="35 plus global healthcare awards">
-                <img src="/assets/2025/03/Group-1000008319.png.webp" alt="" loading="lazy" decoding="async" />
+              <div className="ra-about-award-card" aria-label="9,000 plus IVF procedures, 6,000 plus babies">
+                <Baby size={40} color="var(--deep-teal)" aria-hidden="true" style={{ flex: '0 0 40px' }} />
                 <div>
-                  <strong>35+</strong>
-                  <span>Global Healthcare Awards</span>
+                  <strong>9,000+</strong>
+                  <span>IVF procedures, 6,000+ babies</span>
                 </div>
               </div>
             </div>
@@ -1045,9 +1043,8 @@ export default function Home({ onBookClick }) {
               <h2>Celebrating Excellence in <em>Healthcare</em></h2>
               <p>Recognitions from medical forums, healthcare communities, and public platforms for fertility care, patient education, and clinical leadership.</p>
               <div className="ra-awards-meta" aria-label="Award highlights">
-                <span><strong>35+</strong> Awards</span>
-                <span><strong>25+</strong> Years</span>
-                <span><strong>10k+</strong> IVF Cases</span>
+                <span><strong>9,000+</strong> IVF procedures</span>
+                <span><strong>6,000+</strong> babies</span>
               </div>
             </div>
             <div className="ra-awards-showcase">

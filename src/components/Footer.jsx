@@ -47,9 +47,8 @@ export default function Footer() {
             {/* SEO brief 18 Oct 2026, task 14: name, qualifications and registration. */}
             <RegistrationLine />
             <p className="ra-footer-desc">
-              Dr. Agarwal's expertise, passion, and dedication have made him a trailblazer in fertility
-              and healthcare innovation. His pioneering work and unwavering commitment to excellence continue to
-              set benchmarks in the medical field.
+              IVF specialist, gynaecologist and laparoscopic surgeon in Kolkata, with 9,000+ IVF procedures
+              and 6,000+ babies.
             </p>
 
             <h3 className="ra-footer-sub">Contact Us</h3>

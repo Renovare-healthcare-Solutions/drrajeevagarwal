@@ -20,7 +20,7 @@ const PROFILES = [
   ['LinkedIn', 'https://www.linkedin.com/in/drrajeevagarwal/', true],
   ['YouTube', 'https://www.youtube.com/@DrRajeevAgarwal', true],
   ['Renew Healthcare, Salt Lake', 'https://renewhealthcare.in/locations/saltlake', true],
-  ['Renew Healthcare, Mandeville Gardens', 'https://renewhealthcare.in/locations/gariahat', true],
+  ['Renew Healthcare, Mandeville Gardens', 'https://renewhealthcare.in/locations/ballygunge', true],
 ];
 
 export default function IvfSpecialistKolkata({ onBookClick }) {

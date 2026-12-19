@@ -15850,3 +15850,93 @@ a.ra-quick-card:hover {
 .preconception-video-body .preconception-reel-link {
   margin-top: 12px;
 }
+
+/* Zero Trimester (/preconception): each card row is rendered once, with no
+   marquee clones (Dec 2026 review: cards were showing twice). Static grid on
+   desktop and tablet, a swipeable row on phones. These rules come last so they
+   win over the earlier marquee styles. */
+.preconception-page .preconception-lifestyle-viewport,
+.preconception-page .preconception-agenda-viewport,
+.preconception-page .preconception-audience-viewport,
+.preconception-page .preconception-review-viewport {
+  width: auto;
+  margin-inline: 0;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.preconception-page .preconception-lifestyle-grid,
+.preconception-page .preconception-agenda-grid,
+.preconception-page .preconception-audience-grid {
+  display: grid;
+  width: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  animation: none;
+  transform: none;
+  will-change: auto;
+}
+
+.preconception-page .preconception-review-grid {
+  animation: none;
+  transform: none;
+}
+
+.preconception-page .preconception-lifestyle-card,
+.preconception-page .preconception-agenda-module,
+.preconception-page .preconception-audience-card {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+
+@media (max-width: 1023px) {
+  .preconception-page .preconception-lifestyle-grid,
+  .preconception-page .preconception-agenda-grid,
+  .preconception-page .preconception-audience-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .preconception-page .preconception-lifestyle-viewport,
+  .preconception-page .preconception-agenda-viewport,
+  .preconception-page .preconception-audience-viewport,
+  .preconception-page .preconception-review-viewport {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .preconception-page .preconception-lifestyle-viewport::-webkit-scrollbar,
+  .preconception-page .preconception-agenda-viewport::-webkit-scrollbar,
+  .preconception-page .preconception-audience-viewport::-webkit-scrollbar,
+  .preconception-page .preconception-review-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .preconception-page .preconception-lifestyle-grid,
+  .preconception-page .preconception-agenda-grid,
+  .preconception-page .preconception-audience-grid,
+  .preconception-page .preconception-review-grid {
+    display: grid;
+    width: max-content;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 300px);
+    gap: 14px;
+  }
+
+  .preconception-page .preconception-lifestyle-card,
+  .preconception-page .preconception-agenda-module,
+  .preconception-page .preconception-audience-card,
+  .preconception-page .preconception-review-card {
+    width: auto;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
