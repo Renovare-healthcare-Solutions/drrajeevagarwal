@@ -1,7 +1,8 @@
 import { isRetiredArticle } from '../data/retiredArticles.js';
 import { supabaseBlogToLocal } from '../utils/remoteBlogRow.js';
-export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-export const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+import { SUPABASE_PUBLIC_ANON_KEY, SUPABASE_PUBLIC_URL } from './supabasePublicConfig.js';
+export const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || SUPABASE_PUBLIC_URL;
+export const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || SUPABASE_PUBLIC_ANON_KEY;
 export const BLOG_IMAGE_BUCKET = 'blog-images';
 export const BLOG_IMAGE_MAX_BYTES = 200 * 1024;
 export const PROMOTION_IMAGE_MAX_BYTES = 800 * 1024;
@@ -20,7 +21,7 @@ const LEAD_SUBMIT_RPC_ENDPOINTS = [
 
 function assertSupabaseConfig() {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-    throw new Error('Missing Supabase env config. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env.');
+    throw new Error('Missing Supabase configuration. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY for the build.');
   }
 }
 

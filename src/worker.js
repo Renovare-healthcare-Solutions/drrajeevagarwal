@@ -2,6 +2,7 @@ import blogMeta from './data/blogMeta.cjs';
 import blogSlugs from './data/blogSlugs.cjs';
 import { RETIRED_ARTICLE_REDIRECTS, isRetiredArticle } from './data/retiredArticles.js';
 import { GMB_SUPABASE_URL_FALLBACK, forwardGmbPost } from './lib/gmbWebhookForward.js';
+import { SUPABASE_PUBLIC_ANON_KEY, SUPABASE_PUBLIC_URL } from './lib/supabasePublicConfig.js';
 import { embedLiveBlogs, patchArticle, patchBlogList, patchLatest } from './lib/liveBlogHtml.js';
 import { buildArticleMeta } from './utils/articleMeta.js';
 import jsonLd from './utils/jsonLd.cjs';
@@ -376,8 +377,6 @@ export function legacyWordPressResponse(url) {
  * canonical and image. Lookups are cached per isolate, misses included.
  * The anon key is the same public key already shipped in the client bundle.
  * ───────────────────────────────────────────── */
-const SUPABASE_PUBLIC_URL = 'https://etwprdlmxirnuejxxuif.supabase.co';
-const SUPABASE_PUBLIC_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV0d3ByZGxteGlybnVlanh4dWlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NDg0NjksImV4cCI6MjA5NzAyNDQ2OX0.l945seE7X0WOacouyhLZ7jrBKZ_pDjY9IGsUOIxQ4eo';
 const REMOTE_ARTICLE_TTL_MS = 5 * 60 * 1000;
 const remoteArticleCache = new Map();
 
