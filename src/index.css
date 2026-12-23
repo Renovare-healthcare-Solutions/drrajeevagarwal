@@ -1064,6 +1064,17 @@ a.ra-quick-card:hover {
   font-weight: 500;
 }
 
+@media (min-width: 768px) {
+  .preconception-articles-section .preconception-most-read-head {
+    max-width: none;
+  }
+
+  .preconception-articles-section .preconception-most-read-head h2 {
+    font-size: clamp(24px, 2.8vw, 36px);
+    white-space: nowrap;
+  }
+}
+
 .ra-about-section {
   position: relative;
   background:
