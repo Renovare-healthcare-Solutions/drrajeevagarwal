@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { isArticlePath } from '../utils/blogRoutes';
+import { showBabyPlan2027 } from '../config/babyPlan2027';
 
 const dropdownConcerns = [
   { title: 'Menopause Care', href: '/menopause-care' },
@@ -16,6 +17,7 @@ const dropdownConcerns = [
 const dropdownProcedures = [
   { title: 'IVF Specialist in Kolkata', href: '/ivf-specialist-kolkata' },
   { title: 'Preconception Care', href: '/preconception' },
+  ...(showBabyPlan2027 ? [{ title: 'Your 2027 Baby Plan', href: '/preconception/checklist' }] : []),
   { title: 'Fertility Treatments', href: '/advanced-fertility-treatments' },
   { title: 'Vaginismus Therapy', href: '/vaginismus-therapy' },
   { title: 'Urinary Laser Therapy', href: '/urinary-laser-therapy' },

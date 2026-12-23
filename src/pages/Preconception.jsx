@@ -38,6 +38,7 @@ import { blogsData as initialBlogs } from '../data/blogs_data';
 import { liveBlogUpdates } from '../data/live_blog_updates';
 import { buildBlogPresentation, getBlogImage, getBlogCategory } from '../utils/blogPresentation';
 import { articlePath } from '../utils/blogRoutes';
+import { showBabyPlan2027 } from '../config/babyPlan2027';
 // Served from public/ at the address the old hashed build asset had, so
 // existing links keep working (client checklist, 14 Dec 2026, item C).
 const preconceptionGuidePdf = '/assets/Zero_Trimester_Couples_Guide-BYoTTlXB.pdf';
@@ -193,21 +194,32 @@ const lifestyleFactors = [
 
 const videoLibrary = [
   {
+    id: 'BT6Y6iJu5_0',
+    topic: 'Weight & Fertility',
+    title: 'Weight and Fertility: How It Affects Both Men and Women',
+    text: "Why weight matters for both partners before you start trying, what a realistic change looks like, and why it is not only the woman's concern.",
+    schemaDescription: 'Why weight matters for both partners before trying to conceive, and what a realistic change looks like.',
+    thumbnail: 'https://i.ytimg.com/vi/BT6Y6iJu5_0/sddefault.jpg',
+    uploadDate: '2026-12-07T01:26:17-08:00',
+    duration: 'PT19M31S',
+  },
+  {
     id: '8FGOYJNYXOE',
     topic: 'Environment & Fertility',
     title: 'Endocrine Disruptors and Your Fertility, What They Are, Where They Hide, and What to Do',
     text: 'A clinical deep-dive into the everyday chemicals, in your plastics, cosmetics, air fresheners, and food, that interfere with reproductive hormones in both partners.',
+    uploadDate: '2026-04-21',
   },
   {
     id: 'nlrEKSAaG7M',
     topic: 'Natural Conception',
     title: '25 Fertility Questions & Myths Around Trying Naturally, Answered by a Fertility Specialist',
     text: 'Everything couples are embarrassed to ask: timing of intercourse, frequency, positions, LH kits, ovulation apps, lubricants, and the evidence behind each. Clinically accurate, myth-free.',
+    uploadDate: '2026-03-05',
   },
 ];
 
 const upcomingVideoTopics = [
-  'Weight & BMI for fertility',
   'Folic acid vs L-methylfolate',
   'Thalassaemia carrier screening',
   'PCOS & preconception',
@@ -220,6 +232,19 @@ const upcomingVideoTopics = [
   'Male preconception health',
   'Vitamin D & fertility',
 ];
+
+const additionalArticles = [
+  ['PCOS Diet: Food To Eat & Avoid With PCOS', 'PCOS', 'What to eat and what to cut down on with PCOS, and how food choices affect insulin, cycles and fertility.', 'https://drrajeevagarwal.co.in/assets/2026/04/pcos-diet-foods-to-eat-and-avoid.webp', 'pcos-diet-foods-to-eat-and-avoid'],
+  ['Understanding Ovulation Pain: Is It a Normal or an Issue?', 'Natural Conception', 'Why some women feel pain mid-cycle, what it tells you about ovulation, and when it is worth getting checked.', 'https://drrajeevagarwal.co.in/assets/2025/12/Ovulation-Pain-Normal.jpg', 'ovulation-pain-normal-or-problem'],
+  ['Tracking Your Cycle: Simple Ways to Pinpoint Your Most Fertile Days', 'Natural Conception', 'How to find your fertile window: cycle length, cervical mucus, ovulation kits and scans, and what each can and cannot tell you.', 'https://drrajeevagarwal.co.in/assets/2025/12/Track-your-cycle.jpg', 'tracking-your-cycle-fertile-days'],
+  ['How Long Should Couples Try Before Seeing a Fertility Specialist?', 'Before You Try', 'What the one-year rule really means, and why some couples should see a specialist much sooner.', 'https://drrajeevagarwal.co.in/assets/2026/04/when-to-see-fertility-specialist-trying-to-conceive.webp', 'when-to-see-fertility-specialist-trying-to-conceive'],
+  ['Is There a Test for Egg Quality? What AMH, FSH and Age Can and Cannot Tell You', 'Fertility Tests', 'What AMH, FSH and antral follicle count actually show, why age matters most for egg quality, and what a low AMH does and does not mean.', 'https://etwprdlmxirnuejxxuif.supabase.co/storage/v1/object/public/blog-images/is-there-a-test-for-egg-quality-what-amh-fsh-and-age-can-and-cannot-tell-you-1794820484018.webp', 'is-there-a-test-for-egg-quality-what-amh-fsh-and-age-can-and-cannot-tell-you'],
+  ['HSG Test: What It Shows, Whether It Hurts, and What It Can Miss', 'Fertility Tests', 'How an HSG checks the fallopian tubes and uterus, what to expect on the day, and what a normal report cannot rule out.', 'https://etwprdlmxirnuejxxuif.supabase.co/storage/v1/object/public/blog-images/hsg-test-procedure-benefits-1793603348175.webp', 'hsg-test-procedure-benefits'],
+  ["How to Read a Semen Analysis Report: What the Numbers Mean, and What They Don't", 'Male Fertility', 'Count, motility, morphology and volume against the WHO 2021 reference values, and why one abnormal report is not a diagnosis.', 'https://etwprdlmxirnuejxxuif.supabase.co/storage/v1/object/public/blog-images/how-to-read-a-semen-analysis-report-what-the-numbers-mean-and-what-they-dont-1794819967186.webp', 'how-to-read-a-semen-analysis-report-what-the-numbers-mean-and-what-they-dont'],
+  ["How to Increase Sperm Count: What Works, What Doesn't, and in What Order", 'Male Fertility', 'Tobacco, alcohol, weight, testosterone products and supplements: what changes sperm, and why it takes about three months to show.', 'https://etwprdlmxirnuejxxuif.supabase.co/storage/v1/object/public/blog-images/low-sperm-count-simple-diet-lifestyle-changes-1791872080540.webp', 'low-sperm-count-simple-diet-lifestyle-changes'],
+  ['The Hidden Role of Sleep in Female Hormone Health', "Women's Health", 'How sleep affects the hormones behind your cycle, and simple changes that help.', 'https://drrajeevagarwal.co.in/assets/2025/03/Fertility-Support-1-515x400.webp', 'sleep-and-hormonal-balance-in-women'],
+];
+
 
 const consultationJourney = [
   {
@@ -481,11 +506,12 @@ function buildPreconceptionSchema(origin) {
       ...videoLibrary.map((video) => ({
         '@type': 'VideoObject',
         name: video.title,
-        description: video.text,
+        description: video.schemaDescription || video.text,
         embedUrl: `https://www.youtube.com/embed/${video.id}`,
-        contentUrl: `https://youtu.be/${video.id}`,
-        thumbnailUrl: `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`,
-        uploadDate: '2024-01-01',
+        contentUrl: video.duration ? `https://www.youtube.com/watch?v=${video.id}` : `https://youtu.be/${video.id}`,
+        thumbnailUrl: video.thumbnail || `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`,
+        uploadDate: video.uploadDate,
+        ...(video.duration ? { duration: video.duration } : {}),
       })),
       {
         '@type': 'FAQPage',
@@ -611,6 +637,24 @@ function PreconceptionArticles() {
             </article>
           ))}
         </div>
+        <div className="ra-section-head" style={{ marginTop: 48 }}>
+          <h2>Most read: <em>natural conception and fertility tests</em></h2>
+          <p>Dr. Rajeev Agarwal's articles that couples read most, on trying naturally and the first fertility tests.</p>
+        </div>
+        <div className="ra-blog-grid">
+          {additionalArticles.map(([title, category, excerpt, image, slug]) => (
+            <article className="ra-blog-card" key={slug}>
+              <div className="ra-blog-img-wrap"><img src={image} alt={title} loading="lazy" /></div>
+              <div className="ra-blog-body">
+                <span className="ra-blog-badge">{category}</span>
+                <h3>{title}</h3>
+                <p>{excerpt}</p>
+                <a className="ra-blog-link" href={`https://drrajeevagarwal.co.in/${slug}/`}>Read Article</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p style={{ textAlign: 'center', marginTop: 28 }}><a className="ra-btn ra-btn-soft" href="https://drrajeevagarwal.co.in/blog">View all articles</a></p>
       </div>
     </section>
   );
@@ -677,6 +721,19 @@ export default function Preconception() {
           </aside>
         </div>
       </section>
+
+      {showBabyPlan2027 && (
+        <section className="preconception-section" id="baby-plan-2027">
+          <div className="ra-container">
+            <div className="ra-section-head">
+              <span className="ra-label">New</span>
+              <h2>Your 2027 Baby Plan: <em>start your Zero Trimester now</em></h2>
+              <p>Planning a baby in 2027? A free step-by-step plan by Dr. Rajeev Agarwal, built on his PREPARE method: what to check, what to change, and why, for both of you.</p>
+            </div>
+            <p><a className="ra-btn" href="https://drrajeevagarwal.co.in/preconception/checklist">Open Your 2027 Baby Plan</a></p>
+          </div>
+        </section>
+      )}
 
       <section className="preconception-section preconception-reel-section" aria-labelledby="preconception-reel-title">
         <div className="ra-container preconception-reel-layout">
@@ -880,7 +937,7 @@ export default function Preconception() {
             <h2>Watch Before Your <em>Consultation</em></h2>
           </div>
           <div className="preconception-video-grid">
-            {videoLibrary.map(({ id, topic, title, text }) => (
+            {videoLibrary.map(({ id, topic, title, text, thumbnail }) => (
               <article className="preconception-video-card" key={id}>
                 <div className="preconception-video-embed">
                   {playingVideoId === id ? (
@@ -901,7 +958,7 @@ export default function Preconception() {
                       <img
                         alt=""
                         loading="lazy"
-                        src={`https://img.youtube.com/vi/${id}/maxresdefault.jpg`}
+                        src={thumbnail || `https://img.youtube.com/vi/${id}/maxresdefault.jpg`}
                       />
                       <span className="preconception-video-control" aria-hidden="true">
                         <Play size={35} fill="currentColor" strokeWidth={1.8} />
