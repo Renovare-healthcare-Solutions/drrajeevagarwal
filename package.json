@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/gen-version.js && node scripts/sync-remote-blogs.mjs && node scripts/gen-seo-assets.mjs",
+    "prebuild": "node scripts/gen-baby-plan-approved.mjs && node scripts/gen-version.js && node scripts/sync-remote-blogs.mjs && node scripts/gen-seo-assets.mjs",
     "build": "node scripts/gen-data-index.mjs && vite build && node scripts/inject-seo-tags.mjs && node scripts/prerender.mjs && node scripts/inline-critical-css.mjs && node scripts/prepare-cloudflare-worker-build.mjs",
     "prebuild:cpanel": "node scripts/gen-version.js && node scripts/sync-remote-blogs.mjs && node scripts/gen-seo-assets.mjs",
     "build:cpanel": "vite build && node scripts/inject-seo-tags.mjs && node scripts/prerender.mjs && node scripts/prepare-cpanel-build.mjs",
@@ -33,6 +33,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
+    "postcss": "^8.5.15",
     "vite": "^8.0.12",
     "wrangler": "4.112.0"
   }

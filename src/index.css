@@ -4438,6 +4438,18 @@ a.ra-quick-card:hover {
   margin-bottom: 1.25rem;
 }
 
+#your-2027-baby-plan-privacy {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+#your-2027-baby-plan-privacy h2,
+#your-2027-baby-plan-privacy p {
+  text-align: left !important;
+}
+
 .policy-content ul {
   margin-bottom: 1.5rem;
   padding-left: 1.5rem;
@@ -11965,6 +11977,50 @@ a.ra-quick-card:hover {
 /* ===========================
    Preconception, Zero Trimester content merge
    =========================== */
+#baby-plan-2027 {
+  padding: clamp(34px, 4vw, 52px) 0;
+  background: #FEF7DF;
+  border-top: 3px solid #F7C832;
+}
+
+#baby-plan-2027 .ra-section-head {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+#baby-plan-2027 .ra-section-head h2 {
+  line-height: 1.2;
+}
+
+#baby-plan-2027 > .ra-container > p {
+  text-align: center;
+}
+
+#baby-plan-2027 .ra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #1A1E4B;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 560px) {
+  #baby-plan-2027 .ra-container { padding-inline: 14px; }
+  #baby-plan-2027 .ra-section-head,
+  #baby-plan-2027 .ra-section-head h2,
+  #baby-plan-2027 .ra-section-head p { text-align: left !important; }
+  #baby-plan-2027 .ra-section-head h2 { font-size: clamp(24px, 6.6vw, 29px); letter-spacing: -0.015em; }
+  #baby-plan-2027 .ra-section-head h2 em { display: block; text-align: left !important; text-wrap: balance; }
+  #baby-plan-2027 .ra-section-head p { line-height: 1.55; }
+  #baby-plan-2027 > .ra-container > p { margin-bottom: 0; }
+  #baby-plan-2027 .ra-btn { width: min(100%, 340px); }
+}
+
 .preconception-hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

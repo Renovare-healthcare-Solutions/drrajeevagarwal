@@ -1,2 +1,1 @@
-// Enable when /preconception/checklist is published.
-export const showBabyPlan2027 = false;
+export const showBabyPlan2027 = true;

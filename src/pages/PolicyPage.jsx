@@ -47,6 +47,12 @@ export default function PolicyPage() {
         <div className="ra-container" style={{ maxWidth: 860 }}>
           <div className="inner-card" style={{ padding: '44px 40px' }}>
             <div className="policy-content" dangerouslySetInnerHTML={{ __html: policyHtml }} />
+            {location.pathname === '/privacy-policy' && (
+              <div className="policy-content" id="your-2027-baby-plan-privacy">
+                <h2>Your 2027 Baby Plan</h2>
+                <p>When you start your plan we collect your name and email address, to send you the plan and, only if you agree, updates when Dr. Rajeev Agarwal posts a new video or article on preconception or natural conception. Your answers and the steps you mark are stored on your own phone. Only if you tick a separate box, a copy of your answers is saved without your name or email, to help us understand what couples planning a pregnancy need; it is never linked to your name. You can unsubscribe from emails at any time, and you can ask us to delete your name and email by writing to <a href="mailto:info@renewhealthcare.in">info@renewhealthcare.in</a>.</p>
+              </div>
+            )}
           </div>
         </div>
       </section>

@@ -730,7 +730,7 @@ export default function Preconception() {
               <h2>Your 2027 Baby Plan: <em>start your Zero Trimester now</em></h2>
               <p>Planning a baby in 2027? A free step-by-step plan by Dr. Rajeev Agarwal, built on his PREPARE method: what to check, what to change, and why, for both of you.</p>
             </div>
-            <p><a className="ra-btn" href="https://drrajeevagarwal.co.in/preconception/checklist">Open Your 2027 Baby Plan</a></p>
+            <p><a className="ra-btn" href="/preconception/checklist">Open Your 2027 Baby Plan</a></p>
           </div>
         </section>
       )}

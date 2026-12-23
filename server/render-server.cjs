@@ -197,6 +197,7 @@ function sendStaticFile(response, filePath) {
 // served. JSON-LD is shared the same way, via src/utils/jsonLd.cjs.
 
 function injectSeoTags(html, pathname) {
+  if (pathname === '/preconception/checklist') return require('../src/utils/babyPlanHead.cjs').withBabyPlanHead(html);
   const meta = getMetaForPath(pathname);
 
   // Strip pre-baked description/canonical/OG tags so we never emit duplicates.

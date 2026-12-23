@@ -21,6 +21,7 @@ import { build } from 'vite';
 
 import { getMetaForPath, escapeHtml, stripExistingSeoTags, buildSeoTags } from '../src/utils/seoMeta.cjs';
 import { buildJsonLd } from '../src/utils/jsonLd.cjs';
+import babyPlanHead from '../src/utils/babyPlanHead.cjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -99,6 +100,7 @@ function readRoutes() {
  * reaches visitors if it is baked in here at build time.
  */
 function withSeoHead(html, route) {
+  if (route === '/preconception/checklist') return babyPlanHead.withBabyPlanHead(html);
   const meta = getMetaForPath(route);
   const parts = [buildSeoTags(route), buildJsonLd(route)];
 

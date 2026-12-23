@@ -34,7 +34,7 @@ const SITE_ORIGIN = 'https://drrajeevagarwal.co.in';
 // scripts/inject-seo-tags.mjs / src/worker.js. Keep in sync if routes change.
 const STATIC_ROUTES = [
   '/', '/about-me', '/contact-us', '/all-services', '/book-an-appointment', '/blog',
-  '/preconception', '/preconception-workshop', '/success-stories', '/courses',
+  '/preconception', '/preconception/checklist', '/preconception-workshop', '/success-stories', '/courses',
   // IVF specialist fact sheet (ChatGPT IVF audit, 23 Nov 2026)
   '/ivf-specialist-kolkata',
   // Service pages

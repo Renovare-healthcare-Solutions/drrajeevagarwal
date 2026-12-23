@@ -8,6 +8,7 @@ import { buildArticleMeta } from './utils/articleMeta.js';
 import jsonLd from './utils/jsonLd.cjs';
 import { supabaseBlogToLocal } from './utils/remoteBlogRow.js';
 import seoMeta from './utils/seoMeta.cjs';
+import babyPlanHead from './utils/babyPlanHead.cjs';
 
 const { buildJsonLd } = jsonLd;
 
@@ -37,6 +38,7 @@ const BLOG_SLUGS = new Set(blogSlugs);
  * ───────────────────────────────────────────── */
 
 function injectSeoTags(html, pathname) {
+  if (pathname === '/preconception/checklist') return babyPlanHead.withBabyPlanHead(html);
   const meta = getMetaForPath(pathname);
 
   // Strip first: a page can arrive here already carrying a baked block, and

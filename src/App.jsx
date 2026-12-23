@@ -23,6 +23,7 @@ import SuccessStories from './pages/SuccessStories';
 import Courses from './pages/Courses';
 import IvfSpecialistKolkata from './pages/IvfSpecialistKolkata';
 import NotFound from './pages/NotFound';
+import BabyPlan2027 from './pages/BabyPlan2027';
 
 // Menopause Care hub (/menopause-care/*)
 import MenopauseCareHub from './pages/menopause/MenopauseCareHub';
@@ -98,6 +99,7 @@ function SiteChrome({ children, onBookClick }) {
   const location = useLocation();
   const isExactHome = location.pathname === '/';
   const isAdminRoute = isAdminPath(location.pathname);
+  const isBabyPlan = location.pathname === '/preconception/checklist';
 
   if (isExactHome || isAdminRoute) {
     return children;
@@ -105,11 +107,11 @@ function SiteChrome({ children, onBookClick }) {
 
   return (
     <>
-      <Header onBookClick={onBookClick} />
+      <Header onBookClick={onBookClick} noContactActions={isBabyPlan} />
       <main style={{ minHeight: '80vh' }}>
         {children}
       </main>
-      <Footer />
+      <Footer noContactActions={isBabyPlan} />
     </>
   );
 }
@@ -190,7 +192,7 @@ function GlobalSiteWidgets({ isBookOpen, closeBookModal }) {
     return () => window.removeEventListener('message', handleMessage);
   }, []);
 
-  if (isAdminRoute) {
+  if (isAdminRoute || location.pathname === '/preconception/checklist') {
     return null;
   }
 
@@ -235,6 +237,7 @@ function GlobalSiteWidgets({ isBookOpen, closeBookModal }) {
  */
 export function AppRoutes() {
   const [isBookOpen, setIsBookOpen] = useState(false);
+  const isBabyPlan = useLocation().pathname === '/preconception/checklist';
 
   const openBookModal = () => setIsBookOpen(true);
   const closeBookModal = () => setIsBookOpen(false);
@@ -245,7 +248,7 @@ export function AppRoutes() {
       <ContactTracking />
       <ScrollToTop />
       <GlobalAnnouncementBar />
-      <GlobalPromotionPopup />
+      {!isBabyPlan && <GlobalPromotionPopup />}
       <WebMcpTools onBookClick={openBookModal} />
 
       <SiteChrome onBookClick={openBookModal}>
@@ -256,6 +259,7 @@ export function AppRoutes() {
           <Route path="/about-me" element={<About onBookClick={openBookModal} />} />
           <Route path="/contact-us" element={<Contact />} />
           <Route path="/preconception" element={<Preconception />} />
+          <Route path="/preconception/checklist" element={<BabyPlan2027 />} />
           <Route path="/preconception-care/*" element={<Navigate to="/preconception" replace />} />
           <Route path="/preconception-workshop" element={<PreconceptionWorkshop />} />
           
