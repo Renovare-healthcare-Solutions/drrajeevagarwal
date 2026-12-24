@@ -1,11 +1,15 @@
-# Your 2027 Baby Plan: remaining setup
+# Your 2027 Baby Plan: Make setup
 
-The approved HTML is the source of truth. `scripts/gen-baby-plan-approved.mjs` copies its content, styles, script and head metadata into the React route without changing the approved wording, colours or schema. Only the two endpoint placeholders are configurable.
+The approved page source is `your-2027-baby-plan.html (FINAL v2, anonymous answers, 24 Dec 2026)`. The two Make webhook URLs are configured in `.env` as `BABY_PLAN_SIGNUP_URL` and `BABY_PLAN_ANON_URL`. Run `node scripts/gen-baby-plan-approved.mjs` after changing either URL. The generated page sends `application/x-www-form-urlencoded` fields with the exact sheet column headers as field names.
 
-1. Deploy `scripts/baby-plan-signup.gs` as a Web app from the sign-up spreadsheet (execute as the owner; access: Anyone).
-2. Deploy `scripts/baby-plan-anonymous.gs` the same way from the anonymous answers spreadsheet.
-3. Set `BABY_PLAN_SIGNUP_URL` and `BABY_PLAN_ANON_URL` to the two `/macros/s/.../exec` URLs, then run `npm run build`. The generator substitutes these URLs only in the generated script; the approved source file stays untouched.
-4. Test sign-up and anonymous consent with disposable data. Check that Sheet 1 receives the name and email, Sheet 2 receives no name or email, and marking another step updates the same anonymous row. Delete both test rows.
-5. Obtain approval for `docs/baby-plan-2027-privacy-draft.md` before publishing that policy text. After deployment, request indexing and run Google's Rich Results Test on the live page.
+## Sign-ups
 
-Until the two URLs are configured, the local plan saves state on the device and its Google Sheets posts are intentionally skipped by the approved script.
+The optional sign-up form sends seven separate fields to the sign-ups webhook: Date and time (IST), Name, Email (optional), WhatsApp number (optional), Agreed to receive new videos (yes), Page, and How they found it. Map each field to the corresponding column in the **Your 2027 Baby Plan: sign-ups** sheet. The email or WhatsApp number may be blank, but not both.
+
+## Anonymous answers
+
+Answer and step changes send the 15 separate columns to the anonymous webhook after a short pause. The random anonymous ID is stored on that phone and reused for future changes. The anonymous request contains no name, email, or WhatsApp number. The user can turn off future anonymous sends with the **Don't save my answers** link. The date uses Asia/Kolkata and has no time.
+
+In the anonymous Make scenario, search **Your 2027 Baby Plan: anonymous answers** for the incoming **Anonymous ID (random, not linked to a name)**. If a row exists, update that row. Otherwise, add a row. Make must be actively listening: a 410 response means the scenario is off or a one-time listener has stopped. Select the actual worksheet tab in each Google Sheets module; do not leave a placeholder such as `Tab`.
+
+To verify, run the scenarios, submit the local forms, and inspect each scenario's history and target sheet. A 200 `Accepted` webhook response confirms Make received the request, but does not confirm a row was written.
