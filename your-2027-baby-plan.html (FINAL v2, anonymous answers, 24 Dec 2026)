@@ -353,7 +353,7 @@ body.nouser .acts button{opacity:.5}
 <div class="notes"><p id="n-rpl">After two or more miscarriages, some extra tests are recommended that are not part of this plan. <a href="https://drrajeevagarwal.co.in/recurrent-miscarriages-causes-and-solutions/">Read about recurrent miscarriage</a>.</p>
 <p id="n-trt">If you have had IUI or IVF before, this plan covers the basics that are often missed. Your earlier reports decide what else is needed, so keep them together for your consultation.</p>
 <p id="n-try">If you have been trying for a while, do the tests in Evaluate first.</p></div>
-<div class="anon" id="anonbox"><p><b>Your answers are saved anonymously.</b> Without your name, email or phone number, to help Dr. Rajeev understand what couples planning a pregnancy need, and to decide which videos and articles to make next. <a href="#" id="optout">Don’t save my answers</a></p><p class="anonoff">You have chosen not to save your answers. <a href="#" id="optin">Save them anonymously again</a></p></div>
+<div class="anon" id="anonbox"><p><b>When you finish your plan, your answers are saved anonymously once.</b> Without your name, email or phone number, to help Dr. Rajeev understand what couples planning a pregnancy need, and to decide which videos and articles to make next. <a href="#" id="optout">Don’t save my answers</a></p><p class="anonoff">You have chosen not to save your answers. <a href="#" id="optin">Save them anonymously again</a></p></div>
 <div class="device"><span>Your answers and marked steps are also kept <b>on this phone</b>, so you can come back to them. Your partner will not see them on another phone, and anyone using this phone can. On a shared phone, clear them when you finish.</span><button type="button" id="rs2">Clear my answers</button></div>
 </div>
 
@@ -407,12 +407,16 @@ body.nouser .acts button{opacity:.5}
  function bmi(h,w){h=parseFloat(h);w=parseFloat(w);if(!(h>100&&h<230&&w>30&&w<250))return null;return w/Math.pow(h/100,2)}
  function cat(b){return b<18.5?'underweight':b<23?'healthy':b<25?'overweight':'obese'}
  var anonStatus=document.createElement('span');anonStatus.id='anonstatus';anonStatus.setAttribute('role','status');anonStatus.setAttribute('aria-live','polite');q('#anonbox p').appendChild(anonStatus);
- var anonT=null;function sendAnon(){clearTimeout(anonT);anonT=setTimeout(function(){if(st.anon===false)return;var any=Object.keys(st.t).length||Object.keys(st.a).some(function(k){return st.a[k]});if(!any)return;var a=st.a,hb=bmi(a.hh,a.hw),mb=bmi(a.mh,a.mw),dn=[],na=[];
+ var anonSending=false;function sendAnonIfComplete(){if(st.anon===false||st.anonSent||anonSending)return;
+  var steps=qa('.it').filter(function(li){return st.m==='full'||li.getAttribute('data-q')==='1'||li.classList.contains('prio')});
+  if(!steps.length||steps.some(function(li){return !st.t[li.getAttribute('data-id')]}))return;
+  var a=st.a,hb=bmi(a.hh,a.hw),mb=bmi(a.mh,a.mw),dn=[],na=[];
   Object.keys(st.t).sort().forEach(function(k){if(st.t[k]==='d')dn.push(k);else if(st.t[k]==='n')na.push(k)});
-  post(ANON_URL,{'Anonymous ID (random, not linked to a name)':st.id,'Date (no time)':new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),'When to start trying':a.when||'','Where they are now':a.stage||'','Children already':a.kids||'','Her age':a.hage||'','His age':a.mage||'','Her BMI':hb?hb.toFixed(1):'','His BMI':mb?mb.toFixed(1):'','Miscarriages before':a.misc||'','Regular periods':a.reg||'','Steps done (count)':String(dn.length),'Steps not for them (count)':String(na.length),'Steps done':dn.join(' '),'Steps not for them':na.join(' ')}).then(function(){if(st.anon!==false)anonStatus.textContent=' Saved anonymously. Thank you.'}).catch(function(error){if(st.anon!==false)anonStatus.textContent=' Could not save answers: '+error.message});
- },1500)}
+  anonSending=true;anonStatus.textContent=' Sending your completed plan...';
+  post(ANON_URL,{'Anonymous ID (random, not linked to a name)':st.id,'Date (no time)':new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}),'When to start trying':a.when||'','Where they are now':a.stage||'','Children already':a.kids||'','Her age':a.hage||'','His age':a.mage||'','Her BMI':hb?hb.toFixed(1):'','His BMI':mb?mb.toFixed(1):'','Miscarriages before':a.misc||'','Regular periods':a.reg||'','Steps done (count)':String(dn.length),'Steps not for them (count)':String(na.length),'Steps done':dn.join(' '),'Steps not for them':na.join(' ')}).then(function(){st.anonSent=true;save();if(st.anon!==false)anonStatus.textContent=' Saved anonymously. Thank you.'}).catch(function(error){if(st.anon!==false)anonStatus.textContent=' Could not save answers: '+error.message}).finally(function(){anonSending=false});
+ }
  var F=['when','stage','kids','hage','mage','hh','hw','mh','mw','misc','reg'];
- F.forEach(function(f){var el=q('#'+f);if(st.a[f]!=null)el.value=st.a[f];['input','change'].forEach(function(ev){el.addEventListener(ev,function(){st.a[f]=el.value;save();answers();sendAnon()})})});
+ F.forEach(function(f){var el=q('#'+f);if(st.a[f]!=null)el.value=st.a[f];['input','change'].forEach(function(ev){el.addEventListener(ev,function(){st.a[f]=el.value;save();answers();sendAnonIfComplete()})})});
  function answers(){
   var a=st.a,tags={};var hb=bmi(a.hh,a.hw),mb=bmi(a.mh,a.mw);
   q('#hbmi').innerHTML=hb?('Her BMI: <b>'+hb.toFixed(1)+'</b> ('+cat(hb)+', Asian cut-offs)'):'';
@@ -444,7 +448,7 @@ body.nouser .acts button{opacity:.5}
  qa('.it').forEach(function(li){var id=li.getAttribute('data-id');mark(li);
   li.querySelector('.b-done').addEventListener('click',function(){if(!need())return;st.t[id]==='d'?delete st.t[id]:st.t[id]='d';after(li)});
   li.querySelector('.b-na').addEventListener('click',function(){if(!need())return;st.t[id]==='n'?delete st.t[id]:st.t[id]='n';after(li)})});
- function after(li){save();mark(li);refresh();answers();sendAnon()}
+ function after(li){save();mark(li);refresh();answers();sendAnonIfComplete()}
  function refresh(){var tot=0,dn=0;
   qa('details.lt').forEach(function(d){var n=d.getAttribute('data-n'),its=[].slice.call(d.querySelectorAll('.it:not(.hide)')).filter(function(li){return st.t[li.getAttribute('data-id')]!=='n'}),k=its.filter(function(li){return st.t[li.getAttribute('data-id')]==='d'}).length;tot+=its.length;dn+=k;
    q('[data-bar="'+n+'"]').style.width=(its.length?100*k/its.length:0)+'%';q('[data-cnt="'+n+'"]').textContent=k+' of '+its.length;d.classList.toggle('complete',its.length>0&&k===its.length)});
@@ -459,10 +463,10 @@ body.nouser .acts button{opacity:.5}
   if(!q('#cn').checked){q('#sger').textContent='Please tick the box so I can send you the videos.';return}
   var button=q('#sg');button.disabled=true;q('#sger').textContent='Sending sign-up...';
   post(SIGNUP_URL,{'Date and time (IST)':new Date().toLocaleString('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),'Name':n,'Email (optional)':m,'WhatsApp number (optional)':p,'Agreed to receive new videos (yes)':'yes','Page':'2027-baby-plan','How they found it':document.referrer||'direct'}).then(function(){st.u=true;save();user()}).catch(function(error){q('#sger').textContent='Could not send sign-up: '+error.message}).finally(function(){button.disabled=false})});
- q('#optout').addEventListener('click',function(e){e.preventDefault();st.anon=false;clearTimeout(anonT);anonStatus.textContent='';save();user()});
- q('#optin').addEventListener('click',function(e){e.preventDefault();st.anon=true;save();user();sendAnon()});
+ q('#optout').addEventListener('click',function(e){e.preventDefault();st.anon=false;anonStatus.textContent='';save();user()});
+ q('#optin').addEventListener('click',function(e){e.preventDefault();st.anon=true;save();user();sendAnonIfComplete()});
  var fb=qa('.filters button');fb.forEach(function(btn){btn.addEventListener('click',function(){WHOF=btn.getAttribute('data-f');fb.forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false')});view();refresh()})});
- qa('.mode button').forEach(function(b){b.addEventListener('click',function(){st.m=b.getAttribute('data-m');save();view();refresh()})});
+ qa('.mode button').forEach(function(b){b.addEventListener('click',function(){st.m=b.getAttribute('data-m');save();view();refresh();sendAnonIfComplete()})});
  q('#pr').addEventListener('click',function(){var d=new Date();q('#pdate').textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});qa('details.lt').forEach(function(x){x.open=true});window.print()});
  function clear(){if(window.confirm('Clear all your answers and marked steps on this phone?')){try{localStorage.removeItem(K)}catch(e){}location.reload()}}
  q('#rs').addEventListener('click',clear);q('#rs2').addEventListener('click',clear);
