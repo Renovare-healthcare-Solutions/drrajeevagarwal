@@ -26,8 +26,9 @@ test('registration: the shared footer renders the line once, through Registratio
 
 test('registration: every page layout that has a footer renders the shared Footer exactly once', () => {
   // SiteChrome (all routes except "/" and /admin) and the homepage, which renders its own.
-  assert.equal(count(read('src/App.jsx'), '<Footer />'), 1);
-  assert.equal(count(read('src/pages/Home.jsx'), '<Footer />'), 1);
+  const footerElements = (source) => [...source.matchAll(/<Footer\b[^>]*\/>/g)].length;
+  assert.equal(footerElements(read('src/App.jsx')), 1);
+  assert.equal(footerElements(read('src/pages/Home.jsx')), 1);
 });
 
 test('registration: the standalone 404 page shows the line exactly once', () => {
