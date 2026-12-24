@@ -35,9 +35,9 @@ css.walkRules((rule) => {
 const title = head.match(/<title>([^<]+)<\/title>/i)?.[1];
 // The source remains untouched. Only the two approved endpoint placeholders
 // may be substituted in the generated interaction script.
-const signup = process.env.BABY_PLAN_SIGNUP_URL || 'AGENCY_SIGNUP_ENDPOINT';
-const anon = process.env.BABY_PLAN_ANON_URL || 'AGENCY_ANON_ENDPOINT';
-if (signup !== 'AGENCY_SIGNUP_ENDPOINT' && !/^https:\/\/(?:script\.google\.com\/macros\/s\/|hook\.us2\.make\.com\/)/.test(signup)) throw new Error('Invalid sign-up web-app URL');
-if (anon !== 'AGENCY_ANON_ENDPOINT' && !/^https:\/\/(?:script\.google\.com\/macros\/s\/|hook\.us2\.make\.com\/)/.test(anon)) throw new Error('Invalid anonymous web-app URL');
+const signup = process.env.BABY_PLAN_SIGNUP_URL || '/api/baby-plan/signup';
+const anon = process.env.BABY_PLAN_ANON_URL || '/api/baby-plan/anonymous';
+if (signup !== '/api/baby-plan/signup' && !/^https:\/\/hook\.us2\.make\.com\//.test(signup)) throw new Error('Invalid sign-up webhook URL');
+if (anon !== '/api/baby-plan/anonymous' && !/^https:\/\/hook\.us2\.make\.com\//.test(anon)) throw new Error('Invalid anonymous webhook URL');
 const configuredScript = script.replace('AGENCY_SIGNUP_ENDPOINT', signup).replace('AGENCY_ANON_ENDPOINT', anon);
 writeFileSync(join(root, 'src/data/babyPlanApproved.js'), `export default ${JSON.stringify({ title, css: css.toString(), body: body[1] + body[2], script: configuredScript })};\n`);

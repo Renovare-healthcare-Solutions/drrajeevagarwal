@@ -1,6 +1,6 @@
 # Your 2027 Baby Plan: Make setup
 
-The approved page source is `your-2027-baby-plan.html (FINAL v2, anonymous answers, 24 Dec 2026)`. The two Make webhook URLs are configured in `.env` as `BABY_PLAN_SIGNUP_URL` and `BABY_PLAN_ANON_URL`. Run `node scripts/gen-baby-plan-approved.mjs` after changing either URL. The generated page sends `application/x-www-form-urlencoded` fields with the exact sheet column headers as field names.
+The approved page source is `your-2027-baby-plan.html (FINAL v2, anonymous answers, 24 Dec 2026)`. Configure `BABY_PLAN_SIGNUP_URL` and `BABY_PLAN_ANON_URL` as Cloudflare Worker runtime variables. A local `.env` can also provide them for development. Run `node scripts/gen-baby-plan-approved.mjs` after changing local URLs. Production builds use same-origin `/api/baby-plan/*` routes when build-time variables are absent; the Worker forwards those requests using its runtime variables. The page sends `application/x-www-form-urlencoded` fields with the exact sheet column headers as field names.
 
 ## Sign-ups
 

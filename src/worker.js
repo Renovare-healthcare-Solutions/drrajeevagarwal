@@ -214,6 +214,58 @@ async function forwardWebhook(request, webhookUrl, labels) {
   }
 }
 
+const BABY_PLAN_SIGNUP_FIELDS = [
+  'Date and time (IST)', 'Name', 'Email (optional)', 'WhatsApp number (optional)',
+  'Agreed to receive new videos (yes)', 'Page', 'How they found it',
+];
+const BABY_PLAN_ANON_FIELDS = [
+  'Anonymous ID (random, not linked to a name)', 'Date (no time)',
+  'When to start trying', 'Where they are now', 'Children already', 'Her age',
+  'His age', 'Her BMI', 'His BMI', 'Miscarriages before', 'Regular periods',
+  'Steps done (count)', 'Steps not for them (count)', 'Steps done', 'Steps not for them',
+];
+
+async function forwardBabyPlanWebhook(request, env, isSignup) {
+  if (request.method !== 'POST') return new Response('Method not allowed.', { status: 405 });
+  if (!LEAD_ALLOWED_ORIGINS.has(request.headers.get('origin') || '')) {
+    return new Response('Forbidden.', { status: 403 });
+  }
+  if (!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) {
+    return new Response('Invalid content type.', { status: 415 });
+  }
+
+  const webhookUrl = isSignup ? env.BABY_PLAN_SIGNUP_URL : env.BABY_PLAN_ANON_URL;
+  if (!webhookUrl) return new Response('Webhook is not configured.', { status: 503 });
+
+  const raw = await request.text();
+  if (raw.length > 8192) return new Response('Payload too large.', { status: 413 });
+  const fields = new URLSearchParams(raw);
+  const expected = isSignup ? BABY_PLAN_SIGNUP_FIELDS : BABY_PLAN_ANON_FIELDS;
+  if ([...fields.keys()].length !== expected.length || expected.some((key) => fields.getAll(key).length !== 1)) {
+    return new Response('Invalid fields.', { status: 400 });
+  }
+  if (isSignup) {
+    if (!fields.get('Name')?.trim() || !fields.get('Email (optional)')?.trim() && !fields.get('WhatsApp number (optional)')?.trim() || fields.get('Agreed to receive new videos (yes)') !== 'yes') {
+      return new Response('Invalid sign-up.', { status: 422 });
+    }
+  } else if (!/^[a-z0-9-]{8,64}$/i.test(fields.get(BABY_PLAN_ANON_FIELDS[0]) || '')) {
+    return new Response('Invalid anonymous ID.', { status: 422 });
+  }
+
+  try {
+    const upstream = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: raw,
+    });
+    await upstream.text();
+    if (!upstream.ok) return new Response('Make rejected the request.', { status: upstream.status });
+    return new Response('Accepted', { status: 200, headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' } });
+  } catch {
+    return new Response('Make delivery failed.', { status: 502 });
+  }
+}
+
 // Admin-only: the Supabase session is checked by re-reading the row in
 // forwardGmbPost(), so no lead-shape validation or origin rate limit here.
 async function forwardGmbWebhook(request, env) {
@@ -766,6 +818,10 @@ async function handleRequest(request, env, url) {
   // Runs before asset pass-through so e.g. /wp-content/*.jpg 410s instead of 404-ing.
   const legacyResponse = legacyWordPressResponse(url);
   if (legacyResponse) return legacyResponse;
+
+  if (url.pathname === '/api/baby-plan/signup' || url.pathname === '/api/baby-plan/anonymous') {
+    return forwardBabyPlanWebhook(request, env, url.pathname.endsWith('/signup'));
+  }
 
   if (url.pathname === '/api/lead-webhook') {
     return forwardWebhook(request, env.WEBHOOK_URL || env.VITE_WEBHOOK_URL, {
