@@ -347,7 +347,7 @@ function retiredTarget(slug) {
 }
 
 // Pages deleted by the SEO brief of 18 Oct 2026 (task 7): answer 410 Gone.
-const DELETED_PAGES = new Set(['/elementor-10995', '/courses-page-copy']);
+const DELETED_PAGES = new Set(['/elementor-10995', '/courses-page-copy', '/success-stories']);
 
 export function legacyWordPressResponse(url) {
   const { pathname, search } = url;

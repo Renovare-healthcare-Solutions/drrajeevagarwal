@@ -29,8 +29,8 @@ const ROUTE_META = {
     description: 'Consult Dr. Rajeev Agarwal, a leading fertility specialist and gynaecologist in Kolkata with 25+ years of experience in IVF, IUI, laparoscopy, PCOS, and women\u2019s health.',
   },
   '/about-me': {
-    title: 'About Dr. Rajeev Agarwal \u2013 Experience, Awards & Approach',
-    description: 'Learn about Dr. Rajeev Agarwal\u2019s 25+ year journey in fertility medicine, his training, awards, publications, and patient-first philosophy at Renew Healthcare, Kolkata.',
+    title: 'About Dr. Rajeev Agarwal \u2013 Experience & Approach',
+    description: 'Learn about Dr. Rajeev Agarwal\u2019s 25+ year journey in fertility medicine, his training, publications, and patient-first philosophy at Renew Healthcare, Kolkata.',
   },
   '/contact-us': {
     title: 'Contact Dr. Rajeev Agarwal | Renew Healthcare Kolkata',
@@ -55,10 +55,6 @@ const ROUTE_META = {
   '/preconception-workshop': {
     title: 'Preconception Workshop \u2013 Prepare for a Healthy Pregnancy | Dr. Rajeev Agarwal',
     description: 'Join Dr. Rajeev Agarwal\u2019s preconception workshop for expert guidance on fertility, nutrition, genetic screening, and planning a healthy pregnancy.',
-  },
-  '/success-stories': {
-    title: 'Patient Success Stories | Dr. Rajeev Agarwal',
-    description: 'Read inspiring success stories from patients who achieved parenthood with Dr. Rajeev Agarwal\u2019s expert fertility care at Renew Healthcare, Kolkata.',
   },
   '/courses': {
     title: 'Medical Courses & Training | Dr. Rajeev Agarwal',

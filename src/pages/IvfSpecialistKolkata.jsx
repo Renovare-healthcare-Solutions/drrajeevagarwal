@@ -44,7 +44,7 @@ export default function IvfSpecialistKolkata({ onBookClick }) {
             <p>{page.summary}</p>
             <div className="booking-hero-details">
               <span><ShieldCheck size={16} aria-hidden="true" /> WBMC Reg. No. WBMC52540</span>
-              <span><Clock3 size={16} aria-hidden="true" /> Mon–Sat, 9:00 AM – 6:30 PM</span>
+              <span><Clock3 size={16} aria-hidden="true" /> Mon–Fri 9 AM–6 PM; Sat 9 AM–4 PM</span>
               <span><Phone size={16} aria-hidden="true" /> <a href="tel:+916292312076">+91 62923 12076</a></span>
             </div>
             <div className="ivf-specialist-actions">
@@ -115,7 +115,7 @@ export default function IvfSpecialistKolkata({ onBookClick }) {
               <MapPin size={20} aria-hidden="true" />
               <div>
                 <h3>Renew Healthcare, Mandeville Gardens</h3>
-                <p>Ground Floor, 18 C, Mandeville Gardens, Ballygunge, Kolkata 700019</p>
+                <p>1st floor, 18 C, Mandeville Gardens, Ekdalia, Ballygunge, Kolkata, West Bengal 700019</p>
                 <p>Dr. Agarwal consults here on Monday, Tuesday, Thursday and Saturday.</p>
               </div>
             </li>
@@ -129,7 +129,7 @@ export default function IvfSpecialistKolkata({ onBookClick }) {
             </li>
           </ul>
           <p className="ivf-specialist-note">
-            Both centres are open Monday to Saturday, 9:00 AM – 6:30 PM, and closed on Sundays and bank holidays.
+            Mandeville Gardens is open Monday to Friday, 9:00 AM–6:00 PM, Saturday, 9:00 AM–4:00 PM, and closed Sunday. Please confirm Salt Lake hours directly.
             Couples outside Kolkata can start with a <Link to="/virtual-consults">virtual consultation</Link>.
           </p>
         </div>

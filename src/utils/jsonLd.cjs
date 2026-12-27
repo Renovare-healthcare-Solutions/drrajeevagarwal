@@ -56,7 +56,7 @@ const CLINIC_EMAIL = 'fertilitywithoutborders@gmail.com';
 const CLINIC_ADDRESS = {
   '@type': 'PostalAddress',
   // Part 4 table of the Google Business Profile brief (18 Oct 2026).
-  streetAddress: 'Ground Floor, 18 C, Mandeville Gardens, Ballygunge',
+  streetAddress: '1st floor, 18 C, Mandeville Gardens, Ekdalia, Ballygunge',
   addressLocality: 'Kolkata',
   addressRegion: 'West Bengal',
   postalCode: '700019',
@@ -122,10 +122,16 @@ const OPENING_HOURS = [
   {
     '@type': 'OpeningHoursSpecification',
     // Matches the visible hours (Footer, Contact, About, llms.txt):
-    // Monday to Saturday, 9:00 AM - 6:30 PM. Audit RC-6.
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    // Mandeville Gardens hours supplied by the client.
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     opens: '09:00',
-    closes: '18:30',
+    closes: '18:00',
+  },
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Saturday'],
+    opens: '09:00',
+    closes: '16:00',
   },
 ];
 

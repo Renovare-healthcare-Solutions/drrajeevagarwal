@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { pagesData } from '../data/pages_data';
-import { ArrowLeft, ArrowRight, Calendar, CheckCircle, ShieldCheck, Sparkles, Star, Users, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, CheckCircle, Sparkles, Star, Users, ChevronDown } from 'lucide-react';
 import useSeo from '../utils/useSeo';
 import { getMetaForPath, getServicePageMeta } from '../utils/seoMeta';
 import WhyMeSection from '../components/WhyMeSection';
@@ -119,8 +119,6 @@ function renderHeroTitle(title) {
 const serviceStats = [
   { stat: '25+', label: 'Years of Expertise', icon: Star },
   { stat: '10,000+', label: 'Patients Treated', icon: Users },
-  { stat: '4.9', label: 'Google Rating', icon: Star },
-  { stat: '35+', label: 'Awards & Recognition', icon: ShieldCheck },
 ];
 
 const serviceFaqs = [

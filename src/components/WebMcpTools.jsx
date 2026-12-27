@@ -64,9 +64,9 @@ const CLINIC_INFO = {
   specialty: 'IVF Specialist & Fertility Surgeon',
   phone: '+91 62923 12076',
   email: 'fertilitywithoutborders@gmail.com',
-  address: 'Renew Healthcare, Ground Floor, 18 C, Mandeville Gardens, Ballygunge, Kolkata 700019',
+  address: 'Renew Healthcare, 1st floor, 18 C, Mandeville Gardens, Ekdalia, Ballygunge, Kolkata, West Bengal 700019',
   centres: ['Mandeville Gardens — Kolkata', 'Salt Lake — Kolkata', 'Jamshedpur'],
-  hours: 'Monday to Saturday, 9:00 AM – 6:30 PM',
+  hours: 'Mandeville Gardens: Mon–Fri 9:00 AM–6:00 PM; Sat 9:00 AM–4:00 PM; Sun closed',
   bookingUrl: `${SITE_ORIGIN}/book-an-appointment`,
   virtualConsultUrl: `${SITE_ORIGIN}/virtual-consults`,
 };

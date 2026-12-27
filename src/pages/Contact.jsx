@@ -32,8 +32,8 @@ export default function Contact() {
           <ul className="contact-page-details">
             <li><Phone size={20} aria-hidden="true" /><a href="tel:+916292312076">+91 62923 12076</a></li>
             <li><Mail size={20} aria-hidden="true" /><a href="mailto:fertilitywithoutborders@gmail.com">fertilitywithoutborders@gmail.com</a></li>
-            <li><MapPin size={20} aria-hidden="true" /><span>Ground Floor, 18 C, Mandeville Gardens, Ballygunge, Kolkata 700019</span></li>
-            <li><Clock3 size={20} aria-hidden="true" /><span>Monday to Saturday, 9:00 AM – 6:30 PM</span></li>
+            <li><MapPin size={20} aria-hidden="true" /><span>1st floor, 18 C, Mandeville Gardens, Ekdalia, Ballygunge, Kolkata, West Bengal 700019</span></li>
+            <li><Clock3 size={20} aria-hidden="true" /><span>Mandeville Gardens: Mon–Fri 9:00 AM–6:00 PM; Sat 9:00 AM–4:00 PM; Sun closed</span></li>
           </ul>
         </section>
       </div>

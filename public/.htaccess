@@ -10,6 +10,8 @@ DirectoryIndex index.html
   RewriteRule ^api/lead-webhook/?$ api/lead-webhook.php [L,QSA]
   RewriteRule ^api/workshop-webhook/?$ api/workshop-webhook.php [L,QSA]
 
+  RewriteRule ^success-stories/?$ - [G,L]
+
   # ── Priority 4: Legacy WordPress URL cleanup ──────────────────────
   # RSS / comment / trackback feeds → 301 to homepage
   RewriteRule ^feed/?$          / [R=301,L]

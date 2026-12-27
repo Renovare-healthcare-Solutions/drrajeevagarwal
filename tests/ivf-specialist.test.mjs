@@ -28,10 +28,12 @@ test('ivf: schema uses a real portrait and the visible opening hours', () => {
   assert.equal(physician.image, DOCTOR_PHOTO);
   assert.doesNotMatch(clinic.image, /Favicon/);
   assert.deepEqual(clinic.openingHoursSpecification[0].dayOfWeek,
-    ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']);
+    ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']);
   assert.equal(clinic.openingHoursSpecification[0].opens, '09:00');
-  assert.equal(clinic.openingHoursSpecification[0].closes, '18:30');
-  assert.match(read('src/components/Footer.jsx'), /Monday to Saturday, 9:00 AM - 6:30 PM/);
+  assert.equal(clinic.openingHoursSpecification[0].closes, '18:00');
+  assert.deepEqual(clinic.openingHoursSpecification[1].dayOfWeek, ['Saturday']);
+  assert.equal(clinic.openingHoursSpecification[1].closes, '16:00');
+  assert.match(read('src/components/Footer.jsx'), /Mon–Fri 9:00 AM–6:00 PM; Sat 9:00 AM–4:00 PM/);
   assert.equal(clinic.medicalSpecialty[0], 'Reproductive medicine');
 });
 

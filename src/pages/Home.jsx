@@ -128,21 +128,6 @@ const dropdownProcedures = [
   { title: 'Women\'s Health Check', href: '/womens-health-check' },
 ];
 
-const awards = [
-  ['1st Anniversary of Renew', '/assets/2025/04/1ST-ANNIVERSARY-OF-RENEW-2022.webp'],
-  ['Pregnancy Book Launch', '/assets/2025/04/LAUNCH-OF-PREGNANCY-BOOK-AND-RENEWING-HOPE-FOUNDATION.webp'],
-  ['ASPIRE Malaysia', '/assets/2025/04/ASPIRE-MALAYSIA-2017.webp'],
-  ['ISAR National Conference', '/assets/2025/04/ISAR-NATIONAL-CONFERENCE.webp'],
-  ['Awareness Camp', '/assets/2025/04/AWARENESS-CAMP-AT-LA-MARTINIERE-SCHOOL.webp'],
-  ['ACE Pune', '/assets/2025/04/ACE-PUNE-2024.webp'],
-];
-
-const stories = [
-  ['A Patient Journey of Hope', '/assets/2025/04/Laying-the-Foundation-of-a-Medical-Dream-515x400.webp'],
-  ['Parenthood After Treatment', '/assets/2025/04/ZIOyJuCiap8-HD-515x400.webp'],
-  ['Gratitude From Families', '/assets/2025/04/12LCASXxv30-HD-515x400.webp'],
-];
-
 const pressLogos = [
   ['Times of India', '/assets/2025/04/Times-of-India-logo-vector-01-4.svg'],
   ['Hindustan Times', '/assets/2025/04/Hindustan_Times_logo-1.svg'],
@@ -213,11 +198,11 @@ const faqs = [
   ],
   [
     'What are the working hours?',
-    'All centres in Mandeville Gardens, Salt Lake, and Jamshedpur are open Monday to Saturday from 9:00 AM to 6:30 PM, and closed on Sundays and bank holidays.',
+    'Mandeville Gardens: Monday to Friday, 9:00 AM to 6:00 PM; Saturday, 9:00 AM to 4:00 PM; Sunday closed. Please confirm hours directly for Salt Lake and Jamshedpur.',
   ],
   [
     'Where is the clinic located?',
-    'All centres: Mandeville Gardens, Salt Lake, and Jamshedpur. Monday to Saturday, 9:00 AM - 6:30 PM.',
+    'Mandeville Gardens: 1st floor, 18 C, Mandeville Gardens, Ekdalia, Ballygunge, Kolkata, West Bengal 700019.',
   ],
 ];
 
@@ -226,160 +211,6 @@ const blogImages = [
   '/assets/2026/06/Dr-Rajeev-Agarwal-blog-images-1-1.webp',
   '/assets/2026/05/Fetal-Pole-in-Pregnancy-1.webp',
 ];
-
-function AutoAwards() {
-  const awards = [
-    '01-1-scaled-1.webp',
-    '10-1-scaled-1.webp',
-    '09-1-scaled-1.webp',
-    '08-1-scaled-1.webp',
-    '07-1-scaled-1.webp',
-    '06-1-scaled-1.webp',
-    '05-1-scaled-1.webp',
-    '02.webp',
-    '04-1-scaled-1.webp',
-    '03.webp',
-  ];
-
-  return (
-    <div className="ra-awards-row" aria-label="Award certificates and recognition gallery">
-      <div className="ra-awards-track">
-        {awards.map((file, i) => (
-          <div className="ra-award-cell" key={`${file}-${i}`}>
-            <img src={`/assets/2026/03/${file}`} alt="Dr. Rajeev Agarwal award recognition" loading="lazy" decoding="async" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function VideoCarousel() {
-  const studioVideos = [
-    { thumb: '/assets/2025/04/03H2gLBLUHY-HD.webp', embed: 'https://www.youtube.com/embed/03H2gLBLUHY?feature=oembed&autoplay=1&rel=0&controls=0' },
-    { thumb: '/assets/2025/04/xrPLlMc4dw-HD.webp', embed: 'https://www.youtube.com/embed/-xrPLlMc4dw?feature=oembed&autoplay=1&rel=0&controls=0' },
-    { thumb: '/assets/2025/04/cEoAa5159p4-HD.webp', embed: 'https://www.youtube.com/embed/cEoAa5159p4?feature=oembed&autoplay=1&rel=0&controls=0' },
-    { thumb: '/assets/2025/04/ZIOyJuCiap8-HD.webp', embed: 'https://www.youtube.com/embed/ZIOyJuCiap8?feature=oembed&autoplay=1&rel=0&controls=0' },
-    { thumb: '/assets/2025/04/XVxy_BmPeeM-HD.webp', embed: 'https://www.youtube.com/embed/XVxy_BmPeeM?feature=oembed&autoplay=1&rel=0&controls=0' },
-    { thumb: '/assets/2025/04/12LCASXxv30-HD.webp', embed: 'https://www.youtube.com/embed/12LCASXxv30?feature=oembed&autoplay=1&rel=0&controls=0' },
-  ];
-  const [current, setCurrent] = useState(0);
-  const [playing, setPlaying] = useState(null);
-  const viewportRef = useRef(null);
-  const [slideWidth, setSlideWidth] = useState(0);
-  // Starts at the narrow layout and is corrected on mount. Reading
-  // window.innerWidth during render would break build-time prerendering
-  // (scripts/prerender.mjs) and desync hydration.
-  const [cardsPerView, setCardsPerView] = useState(1);
-
-  useEffect(() => {
-    const measure = () => {
-      if (viewportRef.current) setSlideWidth(viewportRef.current.offsetWidth);
-      setCardsPerView(window.innerWidth >= 992 ? 2 : 1);
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, []);
-
-  const gap = cardsPerView === 2 ? 15 : 10;
-  const stepWidth = (slideWidth - gap) / cardsPerView + gap;
-  const maxIndex = studioVideos.length - cardsPerView;
-
-  useEffect(() => {
-    if (maxIndex <= 0 || playing !== null) return;
-    const id = setInterval(() => {
-      setCurrent(prev => (prev >= maxIndex ? 0 : prev + 1));
-    }, 5000);
-    return () => clearInterval(id);
-  }, [maxIndex, playing]);
-
-  const handlePlay = (i) => {
-    if (playing === i) {
-      setPlaying(null);
-    } else {
-      setPlaying(i);
-      setCurrent(i);
-    }
-  };
-
-  const scrollPrev = () => {
-    if (viewportRef.current) {
-      const vp = viewportRef.current;
-      // On mobile the track uses native scroll, so scrollBy works
-      if (window.innerWidth <= 820) {
-        vp.scrollBy({ left: -170, behavior: 'smooth' });
-      } else {
-        setCurrent(prev => Math.max(0, prev - 1));
-      }
-    }
-  };
-
-  const scrollNext = () => {
-    if (viewportRef.current) {
-      const vp = viewportRef.current;
-      if (window.innerWidth <= 820) {
-        vp.scrollBy({ left: 170, behavior: 'smooth' });
-      } else {
-        setCurrent(prev => Math.min(maxIndex, prev + 1));
-      }
-    }
-  };
-
-  return (
-    <div className="ra-video-carousel">
-      <div className="ra-video-carousel-viewport" ref={viewportRef}>
-        <div
-          className="ra-video-carousel-track"
-          style={{ transform: `translateX(-${current * stepWidth}px)` }}
-        >
-          {studioVideos.map((v, i) => (
-            <div
-              className="ra-video-carousel-card"
-              key={i}
-              style={{ width: `calc((100% - ${gap}px) / ${cardsPerView})`, marginRight: i < studioVideos.length - 1 ? `${gap}px` : '0' }}
-            >
-              {playing === i ? (
-                <iframe
-                  src={v.embed}
-                  allow="autoplay; fullscreen"
-                  allowFullScreen
-                  title="Video"
-                  className="ra-video-carousel-iframe"
-                />
-              ) : (
-                <div className="ra-video-carousel-thumb" onClick={() => handlePlay(i)}>
-                  <img src={v.thumb} alt="" loading="lazy" />
-                  <span className="ra-video-carousel-control" aria-hidden="true">
-                    <Play size={35} fill="currentColor" strokeWidth={1.8} />
-                  </span>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="ra-carousel-arrows">
-        <button
-          className="ra-carousel-arrow ra-carousel-arrow--left"
-          type="button"
-          onClick={scrollPrev}
-          aria-label="Previous video"
-        >
-          <ArrowLeft size={20} />
-        </button>
-        <button
-          className="ra-carousel-arrow ra-carousel-arrow--right"
-          type="button"
-          onClick={scrollNext}
-          aria-label="Next video"
-        >
-          <ArrowRight size={20} />
-        </button>
-      </div>
-    </div>
-  );
-}
 
 function CourseCarousel() {
   const [current, setCurrent] = useState(0);
@@ -695,7 +526,6 @@ export default function Home({ onBookClick }) {
       </div>
       <Link to="/courses">Courses</Link>
       <Link to="/blog">Blog</Link>
-      <a href="#success-stories">Success Stories</a>
       <Link to="/menopause-care">Menopause Care</Link>
     </>
   );
@@ -749,7 +579,6 @@ export default function Home({ onBookClick }) {
       </div>
       <Link to="/courses" onClick={closeMobileMenu}>Courses</Link>
       <Link to="/blog" onClick={closeMobileMenu}>Blog</Link>
-      <a href="#success-stories" onClick={closeMobileMenu}>Success Stories</a>
       <Link to="/menopause-care" onClick={closeMobileMenu}>Menopause Care</Link>
     </>
   );
@@ -894,10 +723,6 @@ export default function Home({ onBookClick }) {
                   <span className="ra-quick-icon"><BookOpen size={22} /></span>
                   <span><strong>Our Courses</strong><small>Expert training in fertility and gynaecology.</small></span>
                 </Link>
-                <div className="ra-quick-card ra-quick-rating">
-                  <span className="ra-quick-icon"><Baby size={22} /></span>
-                  <span><strong>9,000+ IVF procedures</strong><small>6,000+ babies born.</small></span>
-                </div>
               </div>
             </div>
           </div>
@@ -937,13 +762,6 @@ export default function Home({ onBookClick }) {
             <div className="ra-about-media elementor-element elementor-element-dee3299" data-id="dee3299">
               <div className="ra-about-photo">
                 <img src={aboutImg} alt="Dr. Rajeev Agarwal professional portrait" loading="lazy" decoding="async" />
-              </div>
-              <div className="ra-about-award-card" aria-label="9,000 plus IVF procedures, 6,000 plus babies">
-                <Baby size={40} color="var(--deep-teal)" aria-hidden="true" style={{ flex: '0 0 40px' }} />
-                <div>
-                  <strong>9,000+</strong>
-                  <span>IVF procedures, 6,000+ babies</span>
-                </div>
               </div>
             </div>
           </div>
@@ -1036,36 +854,6 @@ export default function Home({ onBookClick }) {
           </div>
         </section>
 
-        <section className="ra-section ra-awards-section">
-          <div className="ra-container ra-awards-layout">
-            <div className="ra-section-head ra-awards-copy">
-              <span className="ra-label">MY AWARDS AND RECOGNITION</span>
-              <h2>Celebrating Excellence in <em>Healthcare</em></h2>
-              <p>Recognitions from medical forums, healthcare communities, and public platforms for fertility care, patient education, and clinical leadership.</p>
-              <div className="ra-awards-meta" aria-label="Award highlights">
-                <span><strong>9,000+</strong> IVF procedures</span>
-                <span><strong>6,000+</strong> babies</span>
-              </div>
-            </div>
-            <div className="ra-awards-showcase">
-              <AutoAwards />
-            </div>
-          </div>
-        </section>
-
-        <section className="ra-section ra-section-blue" id="success-stories">
-          <div className="ra-container ra-success-stories-layout">
-            <div className="ra-success-stories-text">
-              <div className="ra-section-head" style={{ textAlign: 'left', margin: '0 0 0 0' }}>
-                <span className="ra-label">MY SUCCESS STORIES</span>
-                <h2>Voices of <em>Gratitude</em></h2>
-                <p>Every parenthood journey is unique. These stories highlight the hope, resilience, and expert care that turned dreams into reality with Dr. Rajeev Agarwal's guidance.</p>
-              </div>
-              <a className="ra-btn ra-btn-primary" href="/success-stories">More Stories</a>
-            </div>
-            <VideoCarousel />
-          </div>
-        </section>
 
         <section className="ra-section ra-section-cream" id="courses">
           <div className="ra-container">

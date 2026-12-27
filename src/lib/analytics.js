@@ -61,7 +61,6 @@ export function pageCategory(pathname = '/') {
   const first = pathname.split('/').filter(Boolean)[0] || '';
   const map = {
     'about-me': 'trust_page',
-    'success-stories': 'trust_page',
     'ivf-specialist-kolkata': 'trust_page',
     preconception: 'program_page',
     'preconception-workshop': 'workshop',

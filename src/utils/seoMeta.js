@@ -23,9 +23,9 @@ export const DEFAULT_META = {
 export const ROUTE_META = {
   '/': { ...DEFAULT_META },
   '/about-me': {
-    title: 'About Dr. Rajeev Agarwal \u2013 Experience, Awards & Approach',
+    title: 'About Dr. Rajeev Agarwal \u2013 Experience & Approach',
     description:
-      'Learn about Dr. Rajeev Agarwal\u2019s 25+ year journey in fertility medicine, his training, awards, publications, and patient-first philosophy at Renew Healthcare, Kolkata.',
+      'Learn about Dr. Rajeev Agarwal\u2019s 25+ year journey in fertility medicine, his training, publications, and patient-first philosophy at Renew Healthcare, Kolkata.',
   },
   '/contact-us': {
     title: 'Contact Dr. Rajeev Agarwal | Renew Healthcare Kolkata',
@@ -61,11 +61,6 @@ export const ROUTE_META = {
     title: 'Dr. Rajeev Agarwal, IVF Specialist in Kolkata | Facts, Centres & FAQ',
     description:
       'Dr. Rajeev Agarwal, IVF specialist and fertility surgeon in Kolkata: MBBS, MD (OBG), WBMC52540, 25+ years. IVF, ICSI, blastocyst and frozen embryo transfer at Renew Healthcare, Ballygunge and Salt Lake.',
-  },
-  '/success-stories': {
-    title: 'Patient Success Stories | Dr. Rajeev Agarwal',
-    description:
-      'Read inspiring success stories from patients who achieved parenthood with Dr. Rajeev Agarwal\u2019s expert fertility care at Renew Healthcare, Kolkata.',
   },
   '/courses': {
     title: 'Medical Courses & Training | Dr. Rajeev Agarwal',

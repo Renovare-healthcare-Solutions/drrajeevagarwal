@@ -123,7 +123,7 @@ function PublicationCarousel() {
 // mapsUrl: each branch's own Google Maps profile (client checklist, 29 Oct
 // 2026). The CID is the place id in that branch's embed, and was checked on
 // 29 Oct to open the listing with the address below.
-const CLINIC_HOURS = 'Monday to Saturday, 9:00 AM – 6:30 PM';
+const CLINIC_HOURS = 'Mandeville Gardens: Mon–Fri 9:00 AM–6:00 PM; Sat 9:00 AM–4:00 PM; Sun closed';
 // Dr. Agarwal's own Google Business Profile (client, 29 Oct 2026).
 const DOCTOR_GOOGLE_PROFILE = 'https://share.google/fWwU4fanBPE0E3ItN';
 const CONSULTING_CLINICS = [
@@ -137,9 +137,9 @@ const CONSULTING_CLINICS = [
   },
   {
     name: 'Renew Healthcare, Mandeville Gardens',
-    address: 'Ground Floor, 18 C, Mandeville Gardens, Ballygunge, Kolkata 700019',
+    address: '1st floor, 18 C, Mandeville Gardens, Ekdalia, Ballygunge, Kolkata, West Bengal 700019',
     days: 'Dr. Agarwal consults here on Monday, Tuesday, Thursday and Saturday.',
-    page: 'https://renewhealthcare.in/locations/gariahat',
+    page: 'https://renewhealthcare.in/locations/ballygunge',
     mapsUrl: 'https://maps.google.com/?cid=445319978748151357',
     map: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1841.890894700904!2d88.3669942!3d22.5224052!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277589dea95db%3A0x62e182948ab063d!2sRenew%20Healthcare!5e0!3m2!1sen!2sin!4v1783329104131!5m2!1sen!2sin',
   },
@@ -245,7 +245,7 @@ export default function About({ onBookClick }) {
                 <h3>{clinic.name}</h3>
                 <p>{clinic.address}</p>
                 <p className="about-clinic-days">{clinic.days}</p>
-                <p className="about-clinic-hours">Hours: {CLINIC_HOURS}</p>
+                <p className="about-clinic-hours">Hours: {clinic.name.includes('Mandeville') ? CLINIC_HOURS : 'Please confirm directly with this centre.'}</p>
                 <iframe
                   src={clinic.map}
                   title={`Map: ${clinic.name}`}

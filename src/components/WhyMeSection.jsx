@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import quoteBg from '../assets/quote-bg.svg';
-import googleRatingIcon from '../assets/star-icon.webp';
 import t1 from '../assets/testimonial-1.webp';
 import t2 from '../assets/testimonial-2.webp';
 import t3 from '../assets/testimonial-3.webp';
@@ -81,12 +80,6 @@ export default function WhyMeSection() {
           <div className="about-why-stat about-why-stat-patients">
             <strong>10K</strong>
             <span>happy patients</span>
-          </div>
-
-          <div className="about-why-stat about-why-stat-rating">
-            <img src={googleRatingIcon} alt="" aria-hidden="true" />
-            <strong>4.9</strong>
-            <span>google ratings</span>
           </div>
 
           <picture className="about-why-photo about-why-photo-side">

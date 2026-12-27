@@ -24,7 +24,6 @@ const resources = [
   ['Contact Us', '/contact-us'],
   ['All Services', '/all-services'],
   ['Courses', '/courses'],
-  ['Success Stories', '/success-stories'],
   ['Book an Appointment', '/book-an-appointment'],
   ['Blogs', '/blog'],
   ['Videos', 'https://www.youtube.com/@RenewHealthCare', true],
@@ -47,8 +46,7 @@ export default function Footer({ noContactActions = false }) {
             {/* SEO brief 18 Oct 2026, task 14: name, qualifications and registration. */}
             <RegistrationLine />
             <p className="ra-footer-desc">
-              IVF specialist, gynaecologist and laparoscopic surgeon in Kolkata, with 9,000+ IVF procedures
-              and 6,000+ babies.
+              IVF specialist, gynaecologist and laparoscopic surgeon in Kolkata.
             </p>
 
             <h3 className="ra-footer-sub">Contact Us</h3>
@@ -60,7 +58,7 @@ export default function Footer({ noContactActions = false }) {
               </div>
               <div className="ra-footer-contact-row">
                 <span className="ra-footer-label">Hours:</span>
-                <span>Monday to Saturday, 9:00 AM - 6:30 PM</span>
+                <span>Mandeville Gardens: Mon–Fri 9:00 AM–6:00 PM; Sat 9:00 AM–4:00 PM; Sun closed</span>
               </div>
               <div className="ra-footer-contact-row">
                 <span className="ra-footer-label">Contact:</span>
@@ -99,8 +97,9 @@ export default function Footer({ noContactActions = false }) {
               <p><strong>Jamshedpur</strong></p>
               <div className="ra-footer-h-line" />
               <h3 className="ra-footer-hours-title">Working Hours</h3>
-              <p><strong>Monday to Saturday</strong></p>
-              <p><strong>9:00 AM - 6:30 PM</strong></p>
+              <p>Mandeville Gardens</p>
+              <p><strong>Mon–Fri 9:00 AM–6:00 PM</strong></p>
+              <p><strong>Sat 9:00 AM–4:00 PM; Sun closed</strong></p>
               {!noContactActions && <Link className="ra-footer-h-btn" to="/book-an-appointment">Book A Visit</Link>}
             </div>
           </div>
