@@ -39,6 +39,8 @@ import { liveBlogUpdates } from '../data/live_blog_updates';
 import { buildBlogPresentation, getBlogImage, getBlogCategory } from '../utils/blogPresentation';
 import { articlePath } from '../utils/blogRoutes';
 import { showBabyPlan2027 } from '../config/babyPlan2027';
+import videoLibrary from '../data/preconceptionVideos.json';
+import faqs from '../data/preconceptionFaqs.json';
 // Served from public/ at the address the old hashed build asset had, so
 // existing links keep working (client checklist, 14 Dec 2026, item C).
 const preconceptionGuidePdf = '/assets/Zero_Trimester_Couples_Guide-BYoTTlXB.pdf';
@@ -192,33 +194,6 @@ const lifestyleFactors = [
   },
 ];
 
-const videoLibrary = [
-  {
-    id: 'BT6Y6iJu5_0',
-    topic: 'Weight & Fertility',
-    title: 'Weight and Fertility: How It Affects Both Men and Women',
-    text: "Why weight matters for both partners before you start trying, what a realistic change looks like, and why it is not only the woman's concern.",
-    schemaDescription: 'Why weight matters for both partners before trying to conceive, and what a realistic change looks like.',
-    thumbnail: 'https://i.ytimg.com/vi/BT6Y6iJu5_0/sddefault.jpg',
-    uploadDate: '2026-12-07T01:26:17-08:00',
-    duration: 'PT19M31S',
-  },
-  {
-    id: '8FGOYJNYXOE',
-    topic: 'Environment & Fertility',
-    title: 'Endocrine Disruptors and Your Fertility, What They Are, Where They Hide, and What to Do',
-    text: 'A clinical deep-dive into the everyday chemicals, in your plastics, cosmetics, air fresheners, and food, that interfere with reproductive hormones in both partners.',
-    uploadDate: '2026-04-21',
-  },
-  {
-    id: 'nlrEKSAaG7M',
-    topic: 'Natural Conception',
-    title: '25 Fertility Questions & Myths Around Trying Naturally, Answered by a Fertility Specialist',
-    text: 'Everything couples are embarrassed to ask: timing of intercourse, frequency, positions, LH kits, ovulation apps, lubricants, and the evidence behind each. Clinically accurate, myth-free.',
-    uploadDate: '2026-03-05',
-  },
-];
-
 const upcomingVideoTopics = [
   'Folic acid vs L-methylfolate',
   'Thalassaemia carrier screening',
@@ -364,77 +339,6 @@ const socialLinks = [
   { label: 'Instagram reel: planning or already trying?', href: 'https://www.instagram.com/p/DJ1ARf4PrYr/' },
 ];
 
-const faqs = [
-  {
-    title: "What is preconception counselling and why is it important?",
-    text: "Preconception counselling is a structured medical consultation for both partners before attempting to conceive. It identifies and addresses health risks, including undiagnosed PCOS, thyroid disease, genetic carrier status, low ovarian reserve, poor sperm health, and medication hazards, before pregnancy begins. Research shows that addressing these issues before conception leads to better pregnancy outcomes, reduced miscarriage risk, and healthier babies. The period before conception is sometimes called the Zero Trimester because what happens in these 3 months shapes the entire pregnancy."
-  },
-  {
-    title: "Who should consider preconception counselling?",
-    text: "Preconception counselling is recommended for all couples planning a pregnancy, not just those facing fertility problems. It is especially important for couples who have been trying to conceive for 3–6 months without success, couples with a family history of genetic conditions such as thalassaemia or hearing loss, women with PCOS, thyroid disease, endometriosis, diabetes, or hypertension, couples over 30 where either partner is concerned about fertility, and women on medications that are contraindicated in pregnancy, such as valproate, isotretinoin, or methotrexate."
-  },
-  {
-    title: "When should we start preconception planning?",
-    text: "Ideally, you should start planning at least 3 months (the 'Zero Trimester') before you begin actively trying to conceive. This gives you enough time to check and correct nutritional gaps, complete vaccinations, adjust medications, and optimize health conditions."
-  },
-  {
-    title: "What happens during a preconception consultation?",
-    text: "During the consultation, Dr. Rajeev Agarwal reviews your medical history, menstrual cycle patterns, and lifestyle habits. He advises on essential pre-pregnancy blood tests, checks immunity status, conducts a pelvic scan to evaluate your uterine lining and ovarian reserve, and outlines a personalized care roadmap."
-  },
-  {
-    title: "What are the essential tests recommended before pregnancy?",
-    text: "Essential tests include Haemoglobin & Ferritin (iron storage), Vitamin D & B12, Thyroid (TSH), Glucose metabolism (75g Oral Glucose Load & HOMA-IR), Rubella & Varicella immunity, and basic genetic carrier screening like HPLC for Thalassemia."
-  },
-  {
-    title: "Why is the husband's health evaluated during planning?",
-    text: "Male fertility accounts for nearly half of all conception delays. A simple semen analysis assesses sperm count, motility, and shape. Evaluating partner habits (sleep, stress, smoking) is also key to ensuring a healthy environment for the developing embryo."
-  },
-  {
-    title: "If I feel completely healthy, do I still need counselling?",
-    text: "Yes. Many conditions that affect pregnancy, such as mild thyroid dysfunction, low ferritin, or genetic carrier status, have absolutely no symptoms. Preconception checks ensure your body is fully optimized, reducing risks of early loss or complications."
-  },
-  {
-    title: "Does weight affect fertility?",
-    text: "Yes. In women, overweight and obesity are associated with a lower chance of conceiving each cycle. In men, obesity is associated with lower sperm concentration and higher sperm DNA fragmentation. Weight is something both partners can work on before trying, and Dr. Agarwal will discuss a realistic target with you at the consultation."
-  },
-  {
-    title: "Is alcohol safe when trying to conceive?",
-    text: "No safe level of alcohol has been established during the preconception period. Alcohol above 2 standard drinks per day reduces fertility in both partners. In men it reduces testosterone and sperm quality. In women it disrupts ovulation and hormonal signalling. Complete abstinence for both partners during the Zero Trimester is the evidence-based recommendation."
-  },
-  {
-    title: "Does smoking affect fertility and the baby?",
-    text: "Yes, significantly. Smoking accelerates egg depletion, increases the risk of miscarriage, reduces sperm count, motility, and morphology, and raises the risk of ectopic pregnancy and preterm birth. Shisha and hookah carry a greater risk per session than cigarettes, despite the common belief that they are safer. Smoking cessation at least 3 months before conception is recommended for both partners."
-  },
-  {
-    title: "Does shisha or hookah affect fertility?",
-    text: "Yes, and significantly more than most people realise. It carries the same reproductive risks as cigarette smoking: reduced sperm quality, disrupted ovulation, increased miscarriage risk, and higher carbon monoxide exposure. The belief that shisha is \"safer\" is not supported by the evidence."
-  },
-  {
-    title: "How does sleep affect fertility?",
-    text: "Sleep has a direct hormonal impact on fertility. Women who consistently sleep past midnight show increased rates of menstrual irregularity and ovulation problems. Sleep disruption alters LH pulsatility, melatonin levels, and insulin sensitivity, all of which are critical for regular ovulation. The recommended sleep duration before conception is 7–9 hours per night, with a consistent sleep schedule. Sleep apnoea, which is underdiagnosed in women, is also associated with PCOS and poor reproductive outcomes and should be screened for before pregnancy."
-  },
-  {
-    title: "What vaccinations should I have before getting pregnant?",
-    text: "Rubella and varicella vaccines cannot be given during pregnancy, immunity must be confirmed before conception. Other recommended vaccines include hepatitis B (3 doses), influenza, and Tdap. If you are not immune to rubella or varicella, you must be vaccinated and wait at least one month before trying. Immunity is confirmed with a simple IgG blood test as part of preconception screening."
-  },
-  {
-    title: "What is thalassaemia screening and should I do it?",
-    text: "Thalassaemia is an inherited blood disorder that is common in India, and more common in some communities. A simple HPLC blood test identifies carriers. If both partners carry the gene, each pregnancy has a 25% chance of thalassaemia major. Screening before conception is essential, it allows informed decision-making and access to prenatal testing."
-  },
-  {
-    title: "What are endocrine disruptors and how do they affect fertility?",
-    text: "Endocrine-disrupting chemicals (EDCs) are found in plastics, synthetic fragrances, pesticides, and cosmetics. BPA and phthalates are among the most studied. Exposure is linked to PCOS, endometriosis, reduced sperm quality, and poor IVF outcomes. Both partners should reduce EDC exposure during the Zero Trimester, especially through food storage, cookware, and personal care product choices."
-  },
-  {
-    title: "Is folic acid enough preconception supplementation?",
-    text: "For most women, folic acid is the foundation, but it is not sufficient on its own. Vitamin D, B12, and iodine are frequently deficient in Indian women and should be assessed and supplemented. Women with the MTHFR variant, absorption issues, or on valproate require L-methylfolate or higher-dose folic acid. Male partners benefit from a targeted antioxidant programme including CoQ10, zinc, selenium, and omega-3. A preconception consultation determines what each individual needs."
-  },
-  {
-    title: "Where can I get preconception counselling in Kolkata?",
-    text: "Dr. Rajeev Agarwal offers structured preconception counselling at Renew Healthcare in Kolkata. Consultations are available in-person and virtually for couples based elsewhere in India. The consultation covers all aspects of preconception health for both partners using an evidence-based 7-domain PREPARE clinical framework, and concludes with a personalised written 90-day action plan. Appointments can be booked at drrajeevagarwal.co.in."
-  }
-];
-
 const instagramReel = {
   permalink: 'https://www.instagram.com/p/DJ1ARf4PrYr/',
   // Thumbnail exported from the reel itself (instagram.com/p/DJ1ARf4PrYr).
@@ -446,85 +350,6 @@ const instagramReel = {
 
 const SEO_KEYWORDS =
   'preconception counselling Kolkata, how to prepare for pregnancy, fertility specialist Kolkata, before pregnancy checkup, preconception care, thalassemia screening before pregnancy, PCOS and pregnancy, thyroid before pregnancy, natural conception tips, fertility doctor Kolkata, weight and fertility, smoking and fertility, alcohol and fertility, shisha and fertility, endocrine disruptors fertility, sperm DNA fragmentation, ovarian reserve testing, AMH test Kolkata, preconception vitamins, folic acid pregnancy, carrier screening India, fertility tests before pregnancy, trying to conceive naturally, zero trimester';
-
-function buildPreconceptionSchema(origin) {
-  const pageUrl = `${origin}/preconception`;
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Physician',
-        '@id': `${origin}/#physician`,
-        name: 'Dr. Rajeev Agarwal',
-        url: origin,
-        image: `${origin}${ASSET_PATH}expert-dr-rajeev-agarwal.jpg`,
-        description:
-          'Gynaecologist and fertility specialist at Renew Healthcare, Kolkata. Specialist in preconception counselling, IVF, PCOS, endometriosis, and reproductive medicine.',
-        medicalSpecialty: ['Obstetrics and Gynecology', 'Reproductive Medicine'],
-        telephone: '+916292312076',
-        email: 'fertilitywithoutborders@gmail.com',
-        address: {
-          '@type': 'PostalAddress',
-          name: 'Renew Healthcare',
-          addressLocality: 'Kolkata',
-          addressRegion: 'West Bengal',
-          addressCountry: 'IN',
-        },
-        sameAs: [
-          'https://www.youtube.com/@DrRajeevAgarwal',
-          'https://www.youtube.com/@RenewHealthCare',
-          'https://www.instagram.com/docrajeevagarwal/',
-        ],
-      },
-      {
-        '@type': 'MedicalWebPage',
-        '@id': `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: 'Preconception Counselling in Kolkata | The Zero Trimester',
-        description:
-          'Evidence-based preconception counselling by Dr. Rajeev Agarwal. Structured 7-domain PREPARE assessment covering fertility investigations, genetic screening, vaccinations, chronic disease management, and lifestyle optimisation for both partners.',
-        inLanguage: 'en',
-        isPartOf: { '@id': `${origin}/#website` },
-        about: { '@id': `${origin}/#physician` },
-        keywords: SEO_KEYWORDS,
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: `${origin}/all-services` },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: 'The Zero Trimester, Preconception Counselling',
-            item: pageUrl,
-          },
-        ],
-      },
-      ...videoLibrary.map((video) => ({
-        '@type': 'VideoObject',
-        name: video.title,
-        description: video.schemaDescription || video.text,
-        embedUrl: `https://www.youtube.com/embed/${video.id}`,
-        contentUrl: video.duration ? `https://www.youtube.com/watch?v=${video.id}` : `https://youtu.be/${video.id}`,
-        thumbnailUrl: video.thumbnail || `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`,
-        uploadDate: video.uploadDate,
-        ...(video.duration ? { duration: video.duration } : {}),
-      })),
-      {
-        '@type': 'FAQPage',
-        '@id': `${pageUrl}#faq`,
-        mainEntity: faqs.map((item) => ({
-          '@type': 'Question',
-          name: item.title,
-          acceptedAnswer: { '@type': 'Answer', text: item.text },
-        })),
-      },
-    ],
-  };
-}
 
 function usePreconceptionSeo() {
   useEffect(() => {
@@ -560,15 +385,8 @@ function usePreconceptionSeo() {
     }
     canonical.href = `${window.location.origin}/preconception`;
 
-    const schemaScript = document.createElement('script');
-    schemaScript.type = 'application/ld+json';
-    schemaScript.dataset.preconceptionSchema = 'true';
-    schemaScript.textContent = JSON.stringify(buildPreconceptionSchema(window.location.origin));
-    document.head.appendChild(schemaScript);
-
     return () => {
       document.title = previousTitle;
-      schemaScript.remove();
     };
   }, []);
 }

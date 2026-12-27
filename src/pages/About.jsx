@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import faqData from '../data/aboutFaqs.json';
 import { Link } from 'react-router-dom';
 import useSeo from '../utils/useSeo';
 import { getMetaForPath } from '../utils/seoMeta';
@@ -34,20 +35,6 @@ const publications = [
   '/assets/2025/04/2024_new_msn_logo-1.svg',
   '/assets/2025/04/dailyhunt-1.svg',
   '/assets/2025/04/doctube_logo-1.svg',
-];
-
-const faqData = [
-  { q: 'What makes Dr. Rajeev Agarwal one of the best IVF Doctors in Kolkata?', a: "Dr. Rajeev Agarwal is known for his compassionate and patient centered approach. He takes the time to understand each patient's unique circumstances and provides personalized treatment plans. His expertise in various fertility treatments, including IVF, IUI, and embryo transfer, contributes significantly to these impressive results." },
-  { q: 'What is the cost of IVF in Kolkata?', a: 'A very cost-effective IVF treatment is offered by Dr. Rajeev Agarwal an IVF specialist treating infertility problems under 1,00,000 INR also depending upon factors like the number of cycles or medications.' },
-  { q: 'Is it possible to get IVF treatment under Rs 100000?', a: 'Yes, In-Vitro Fertilization (IVF) is possible for under Rs 100000 in Kolkata with Dr. Rajeev Agarwal and his team of IVF Doctors who specialize in fertility management for infertility problems.' },
-  { q: 'Is IVF safe?', a: 'Yes, IVF being one the most trustworthy practices of fertility treatments is generally very safe for infertility issues. There may be certain risks concerned which may not be significantly different from natural conception.' },
-  { q: 'How long does IVF take?', a: 'An IVF cycle normally takes around 6-8 weeks. Varying from patient to patient after consultation, ovarian stimulation that lasts 8-14 days, egg retrieval, fertilisation, embryo transfer, and a pregnancy test.' },
-  { q: 'Is infertility limited to female partners only?', a: 'No, Infertility issues can arise from both male and female partners in equal measure. Some cases of infertility problems are a combination of both.' },
-  { q: 'What are the constraints while undergoing IVF treatment?', a: 'IVF Doctors recommend avoiding travelling long distances after the implantation of embryos in the uterus, avoiding intercourse until two weeks, drinking, smoking, consumption of supplements, etc during an IVF treatment, and following the prescription for medicine properly.' },
-  { q: 'Are there any side effects of IVF treatment?', a: 'Stress, nausea, bloating, cramping, and constipation are among some very common side effects of IVF treatments. Complications from the procedure to retrieve eggs, ovarian hyperstimulation syndrome, ectopic pregnancy, and multiple pregnancies are some of the rare side effects of IVF treatments.' },
-  { q: 'Is IVF treatment painful?', a: 'Generally, no. IVF is typically not a painful process. Most patients may experience discomfort while undergoing certain stages of the process or mild cramping.' },
-  { q: 'Is IVF treatment done under anesthesia?', a: 'Although IVF is not painful, Egg retrieval from the ovaries is a painful part of In-vitro Fertilization (IVF). The procedure may be done under sedation (anesthesia) and pain relief (analgesia) to avoid the feeling of uneasiness in patients.' },
-  { q: 'How long does it take to conceive after an IVF?', a: 'Some patients are fortunate enough to get pregnant after only one round of treatment after the methodology of embryo transfer is completed, it takes about 10-14 days for pregnancy to happen.' },
 ];
 
 const gallery = [

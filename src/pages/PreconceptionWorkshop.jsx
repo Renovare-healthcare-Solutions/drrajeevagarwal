@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import faqs from '../data/preconceptionWorkshopFaqs.json';
 import {
   Baby,
   BookOpen,
@@ -106,21 +107,6 @@ const awardImages = [
   ['award-11.png', 'Clinical excellence award'],
   ['award-12.png', 'Healthcare contribution award'],
   ['award-13.png', 'Dr. Rajeev Agarwal professional award'],
-];
-
-const faqs = [
-  {
-    title: "Will this preconception planning workshop help us if we haven't been diagnosed with a fertility issue?",
-    text: 'Yes. Many people choose to attend the pre-pregnancy class not because something is wrong, but because they want to understand their reproductive health a bit better. This couple fertility planning workshop focuses on education and reassurance to help you make small and meaningful changes in your life.',
-  },
-  {
-    title: 'Does this preconception workshop include guidance for men as well?',
-    text: 'Yes. Fertility is a shared journey. This couple preconception workshop places emphasis on Men & Partner Health, as it plays a defining role in conception outcomes. Through this workshop we help couples approach shared pregnancy preparation in a well-informed manner.',
-  },
-  {
-    title: 'Is this an online webinar?',
-    text: 'This is a live, online, webinar-style preconception program that will be conducted on Zoom. The session is going to run for approximately 1.5 to 2 hours. Couples often find that the online format allows them to absorb information comfortably, ask questions openly, and reflect together, making it an effective and accessible pre pregnancy workshop experience.',
-  },
 ];
 
 const seoMoreSections = [

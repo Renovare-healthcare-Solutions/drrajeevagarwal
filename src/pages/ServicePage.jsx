@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import serviceFaqs from '../data/serviceFaqs.json';
 import { useParams, Link } from 'react-router-dom';
 import { pagesData } from '../data/pages_data';
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle, Sparkles, Star, Users, ChevronDown } from 'lucide-react';
@@ -119,15 +120,6 @@ function renderHeroTitle(title) {
 const serviceStats = [
   { stat: '25+', label: 'Years of Expertise', icon: Star },
   { stat: '10,000+', label: 'Patients Treated', icon: Users },
-];
-
-const serviceFaqs = [
-  { q: 'What conditions do you treat?', a: 'Dr. Rajeev Agarwal provides expert care for a wide range of fertility and gynaecological concerns including PCOS, fibroids, endometriosis, period pain, menopause, infertility, vaginismus, urinary issues and more.' },
-  { q: 'What happens during the first consultation?', a: 'During your first visit, Dr. Rajeev Agarwal will review your medical history, discuss your symptoms or fertility goals, and recommend any necessary diagnostic tests to create a personalised treatment plan.' },
-  { q: 'How do I prepare for my appointment?', a: 'Please bring any previous medical records, test reports, and a list of current medications. If you are a couple, both partners are encouraged to attend for a comprehensive evaluation.' },
-  { q: 'Is the treatment painful?', a: 'Most treatments are minimally invasive and performed under appropriate anesthesia or sedation. Dr. Agarwal ensures your comfort throughout the process with modern pain management techniques.' },
-  { q: 'How long does recovery take?', a: 'Recovery varies by procedure. Many treatments allow you to return home the same day, while others may require a short recovery period. Your care team will provide detailed aftercare instructions.' },
-  { q: 'Do you offer online consultations?', a: 'Yes, virtual consultations are available for patients who cannot visit the clinic in person. You can discuss your concerns, review reports, and receive expert guidance via a secure video call.' },
 ];
 
 const SERVICE_BLOG_CATEGORIES = {

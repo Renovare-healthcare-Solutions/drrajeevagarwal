@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import faqs from '../data/allServicesFaqs.json';
 import { Calendar, Stethoscope, Heart, Activity, ArrowRight, Users, Search, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import useSeo from '../utils/useSeo';
@@ -32,17 +33,6 @@ const womensHealthProcedures = [
   { title: "Hysteroscopic Procedure", description: "Examining and treating conditions inside the uterine cavity without incisions.", link: "/hysteroscopic-procedure", bestFor: "Polyps / Septum" },
   { title: "Virtual Consults", description: "Convenient online consultations for expert advice from the comfort of your home.", link: "/virtual-consults", bestFor: "Remote Care" },
   { title: "Women's Health Check", description: "Comprehensive preventive health screenings designed for women at every stage.", link: "/womens-health-check", bestFor: "Preventive Care" },
-];
-
-const faqs = [
-  { question: "When should I consult a fertility specialist?", answer: "You should consider seeing a fertility specialist if you are under 35 and have been trying to conceive for a year without success, or if you are over 35 and have been trying for six months. It's also advisable if you have known issues like irregular periods, PCOS, endometriosis, or a history of miscarriages." },
-  { question: "What fertility treatments are available?", answer: "We offer a comprehensive range of treatments including Ovulation Induction, Intrauterine Insemination (IUI), In Vitro Fertilization (IVF), Intracytoplasmic Sperm Injection (ICSI), and Fertility Preservation (egg/sperm freezing)." },
-  { question: "Is IVF the only option for infertility?", answer: "No, IVF is not the only option. Depending on the diagnosis, treatments like lifestyle modifications, medication for ovulation induction, or IUI might be recommended first." },
-  { question: "What is the difference between IUI and IVF?", answer: "IUI involves placing specially prepared sperm directly into the uterus during ovulation. IVF involves retrieving eggs, fertilizing them with sperm in a lab, and transferring the resulting embryo(s) back into the uterus." },
-  { question: "Can PCOS affect fertility?", answer: "Yes, PCOS is a common cause of female infertility because it can interfere with regular ovulation. However, with appropriate management, many women with PCOS successfully conceive." },
-  { question: "When is laparoscopic surgery needed?", answer: "Laparoscopic surgery is often recommended to diagnose or treat conditions affecting fertility or causing pelvic pain, such as endometriosis, ovarian cysts, uterine fibroids, or blocked fallopian tubes." },
-  { question: "Do you offer online consultation?", answer: "Yes, we offer virtual consults for your convenience. This allows you to discuss your medical history, get expert advice, and formulate a plan from the comfort of your home." },
-  { question: "How do I book an appointment?", answer: "You can book an appointment by clicking the 'Book Appointment' button on our website, calling our clinic directly, or reaching out to us via WhatsApp." },
 ];
 
 export default function AllServices({ onBookClick }) {

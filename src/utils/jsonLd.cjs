@@ -30,6 +30,14 @@ const CLINIC_PHOTO = `${SITE_ORIGIN}/assets/2025/02/DSC9265.webp`;
 const DOCTOR_JOB_TITLE = 'IVF Specialist & Fertility Surgeon';
 const IVF_PAGE_PATH = '/ivf-specialist-kolkata';
 const ivfSpecialistPage = require('../data/ivfSpecialistPage.json');
+const preconceptionVideos = require('../data/preconceptionVideos.json');
+const preconceptionFaqs = require('../data/preconceptionFaqs.json');
+const homeFaqs = require('../data/homeFaqs.json');
+const aboutFaqs = require('../data/aboutFaqs.json');
+const allServicesFaqs = require('../data/allServicesFaqs.json');
+const serviceFaqs = require('../data/serviceFaqs.json');
+const workshopFaqs = require('../data/preconceptionWorkshopFaqs.json');
+const menopauseVideos = require('../data/menopauseVideos.json');
 
 // Dr. Agarwal's qualifications and registration (SEO brief 18 Oct 2026,
 // tasks 14, 16, 18, 19). One source for the Physician node and every
@@ -322,6 +330,137 @@ function buildIvfSpecialistNodes(pathname) {
   ];
 }
 
+/** Structured data for the visible /preconception FAQs and video library. */
+function buildPreconceptionNodes(pathname) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+  if (clean !== '/preconception') return [];
+  const url = `${SITE_ORIGIN}/preconception`;
+  const meta = getMetaForPath('/preconception');
+  return [
+    {
+      '@type': 'MedicalWebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': PHYSICIAN_ID },
+      reviewedBy: { '@id': PHYSICIAN_ID },
+      publisher: { '@id': ORG_ID },
+      isAccessibleForFree: true,
+    },
+    ...preconceptionVideos.map((video) => ({
+      '@type': 'VideoObject',
+      '@id': `${url}#video-${video.id}`,
+      name: video.title,
+      description: video.schemaDescription || video.text,
+      embedUrl: `https://www.youtube.com/embed/${video.id}`,
+      contentUrl: `https://www.youtube.com/watch?v=${video.id}`,
+      thumbnailUrl: video.thumbnail || `https://img.youtube.com/vi/${video.id}/maxresdefault.jpg`,
+      uploadDate: video.uploadDate,
+      ...(video.duration ? { duration: video.duration } : {}),
+    })),
+    {
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      url,
+      mainEntity: preconceptionFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.title,
+        acceptedAnswer: { '@type': 'Answer', text: item.text },
+      })),
+    },
+  ];
+}
+
+const SERVICE_PATHS = new Set([
+  '/advanced-fertility-treatments', '/fertility-support-services', '/fibroids-solutions',
+  '/healthy-aging', '/hysteroscopic-procedure', '/infertility-help', '/laparoscopic-surgery',
+  '/menopause-wellness', '/pcos-care', '/period-pain-relief', '/sexual-pain-relief',
+  '/urinary-incontinence', '/urinary-laser-therapy', '/vaginismus-therapy',
+  '/virtual-consults', '/womens-health-check',
+]);
+
+function faqNode(url, items, questionKey, answerKey) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: questionKey === null ? item[0] : item[questionKey],
+      acceptedAnswer: { '@type': 'Answer', text: questionKey === null ? item[1] : item[answerKey] },
+    })),
+  };
+}
+
+function videoNode(url, id, name, description, thumbnailUrl, contentUrl) {
+  return {
+    '@type': 'VideoObject',
+    '@id': `${url}#video-${id}`,
+    name,
+    description,
+    embedUrl: `https://www.youtube.com/embed/${id}`,
+    contentUrl: contentUrl || `https://www.youtube.com/watch?v=${id}`,
+    thumbnailUrl: thumbnailUrl || `https://img.youtube.com/vi/${id}/maxresdefault.jpg`,
+  };
+}
+
+/** Schema matched to the FAQs and videos already rendered in the page body. */
+function buildOtherPageNodes(pathname) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+  const url = SITE_ORIGIN + (clean === '/' ? '/' : clean);
+  const nodes = [];
+  if (SERVICE_PATHS.has(clean) || clean === '/all-services' || clean === '/preconception-workshop') {
+    const meta = getMetaForPath(clean);
+    nodes.push({
+      '@type': 'MedicalWebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': PHYSICIAN_ID },
+      reviewedBy: { '@id': PHYSICIAN_ID },
+      publisher: { '@id': ORG_ID },
+      isAccessibleForFree: true,
+    });
+  }
+  if (clean === '/') {
+    nodes.push(faqNode(url, homeFaqs, null, null));
+    nodes.push(videoNode(url, 'ca-x_8r9_FY', 'Dr. Rajeev Agarwal introduction video',
+      'Dr. Rajeev Agarwal introduces his approach to fertility and gynaecological care.',
+      undefined));
+  } else if (clean === '/about-me') {
+    nodes.push(faqNode(url, aboutFaqs, 'q', 'a'));
+    nodes.push(videoNode(url, 'gyxPUYWlsko', 'Dr. Rajeev Agarwal – Care Experience',
+      'Dr. Rajeev Agarwal discusses his approach to patient care.'));
+  } else if (clean === '/all-services') {
+    nodes.push(faqNode(url, allServicesFaqs, 'question', 'answer'));
+  } else if (SERVICE_PATHS.has(clean)) {
+    nodes.push(faqNode(url, serviceFaqs, 'q', 'a'));
+  } else if (clean === '/preconception-workshop') {
+    nodes.push(faqNode(url, workshopFaqs, 'title', 'text'));
+    nodes.push({
+      '@type': 'VideoObject',
+      '@id': `${url}#video-introduction`,
+      name: 'Preconception planning workshop introduction',
+      description: 'An introduction to the preconception planning workshop with Dr. Rajeev Agarwal.',
+      contentUrl: `${SITE_ORIGIN}/assets/2026/02/sir-video-new-com.mp4`,
+      thumbnailUrl: `${SITE_ORIGIN}/assets/preconception-workshop/hero-video-cover.jpg`,
+    });
+  }
+  if (clean === '/menopause-care' || clean === '/menopause-care/articles-and-videos') {
+    nodes.push(...menopauseVideos.map((video) => videoNode(url, video.id, video.title, video.blurb)));
+  } else if (clean === '/menopause-care/hrt-hormone-therapy') {
+    nodes.push(...menopauseVideos.filter((video) => ['l_3Qv8OUNqQ', 'fHpiDpnxtbE'].includes(video.id))
+      .map((video) => videoNode(url, video.id, video.title, video.blurb)));
+  }
+  return nodes;
+}
+
 function buildJsonLdGraph(pathname) {
   const graph = [
     {
@@ -400,6 +539,8 @@ function buildJsonLdGraph(pathname) {
 
   graph.push(...buildMenopauseNodes(pathname));
   graph.push(...buildIvfSpecialistNodes(pathname));
+  graph.push(...buildPreconceptionNodes(pathname));
+  graph.push(...buildOtherPageNodes(pathname));
 
   return graph;
 }

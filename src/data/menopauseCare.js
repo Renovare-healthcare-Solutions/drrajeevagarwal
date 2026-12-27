@@ -248,20 +248,5 @@ export const MENOPAUSE_ROUTE_META = Object.fromEntries(
 );
 
 /** The three YouTube talks embedded across the section. */
-export const MENOPAUSE_VIDEOS = [
-  {
-    id: 'k-FTqI7ajms',
-    title: 'Signs and symptoms of perimenopause',
-    blurb: 'What to actually look out for, in plain language.',
-  },
-  {
-    id: 'fHpiDpnxtbE',
-    title: 'Are you still scared of hormone replacement therapy?',
-    blurb: 'Addressing the fear head-on — and where it came from.',
-  },
-  {
-    id: 'l_3Qv8OUNqQ',
-    title: 'HRT, perimenopause and menopause',
-    blurb: 'How hormone therapy fits into the transition.',
-  },
-];
+import menopauseVideos from './menopauseVideos.json' with { type: 'json' };
+export const MENOPAUSE_VIDEOS = menopauseVideos;

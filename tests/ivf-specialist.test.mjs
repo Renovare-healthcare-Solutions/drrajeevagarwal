@@ -54,7 +54,7 @@ test('ivf: /ivf-specialist-kolkata is routed, in the sitemap list, and carries F
   assert.equal(faq.mainEntity.length, page.faqs.length);
   assert.equal(faq.mainEntity[0].name, page.faqs[0].q);
   assert.ok(node(graph, 'MedicalWebPage'));
-  assert.equal(node(buildJsonLdGraph('/'), 'FAQPage'), undefined, 'FAQ schema must stay on its own page');
+  assert.ok(!node(buildJsonLdGraph('/'), 'FAQPage').mainEntity.some((entry) => entry.name === page.faqs[0].q), 'IVF FAQ answers must stay on the IVF page');
 });
 
 test('ivf: unverified facts stay empty until the owner supplies them', () => {
