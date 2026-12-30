@@ -5,7 +5,7 @@ import { blogsData as initialBlogs } from '../data/blogs_data';
 import { liveBlogUpdates } from '../data/live_blog_updates';
 import useSeo from '../utils/useSeo';
 import { getMetaForPath, getBlogPostMeta } from '../utils/seoMeta';
-import { buildBlogPresentation, cleanBlogHtml } from '../utils/blogPresentation';
+import { buildBlogPresentation, cleanBlogHtml, injectLastReviewedLine } from '../utils/blogPresentation';
 import { hasCurrentBlogs, loadLiveBlogs, withCurrentBlogs } from '../lib/liveBlogs';
 import BlogImage from '../components/BlogImage';
 import NotFound from './NotFound';
@@ -82,7 +82,10 @@ export default function BlogPost() {
   useSeo(blogSeo);
 
   const articleHtml = blog
-    ? cleanBlogHtml(blog.content, { removeFirstImage: true, removeFirstParagraph: !blog._remote })
+    ? injectLastReviewedLine(
+      cleanBlogHtml(blog.content, { removeFirstImage: true, removeFirstParagraph: !blog._remote }),
+      blog.slug,
+    )
     : '';
 
   // Unknown slug. This route is shared with the service pages (RootSlugPage in

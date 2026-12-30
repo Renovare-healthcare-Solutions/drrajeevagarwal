@@ -15656,6 +15656,11 @@ a.ra-quick-card:hover {
   font-size: 14px;
   color: #5f6b7a;
 }
+.wordpress-blog-content .article-last-reviewed {
+  margin: -12px 0 18px;
+  font-size: 14px;
+  color: #5f6b7a;
+}
 .article-author-box {
   display: flex;
   gap: 18px;

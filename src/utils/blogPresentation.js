@@ -1,3 +1,4 @@
+import { ARTICLE_REVIEW_DATES } from '../data/articleReviewDates.js';
 import { RETIRED_ARTICLE_REDIRECTS } from '../data/retiredArticles.js';
 const imageOverrides = {
   'expanded-carrier-screening-whole-exome-sequencing-before-pregnancy-india': '/assets/blog-live/expanded-carrier-screening-before-pregnancy.webp',
@@ -145,6 +146,59 @@ export function cleanBlogHtml(html = '', options = {}) {
   clean = clean.replace(/<h5[^>]*>\s*(?:&nbsp;|\s)*Popular Blogs[\s\S]*$/i, '');
 
   return clean;
+}
+
+function escapeReviewHtml(value = '') {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+}
+
+function buildLastReviewedMarkup(rawDate) {
+  const value = typeof rawDate === 'string' ? rawDate.trim() : '';
+  if (!value) return '';
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const formatted = formatBlogDate(value);
+    return `<p class="article-last-reviewed">Last reviewed: <time datetime="${escapeReviewHtml(value)}">${escapeReviewHtml(formatted)}</time></p>`;
+  }
+
+  return `<p class="article-last-reviewed">Last reviewed: ${escapeReviewHtml(value)}</p>`;
+}
+
+/**
+ * Inserts "Last reviewed: [date]" directly below the top inline author line
+ * when a review date is explicitly configured for `slug`.
+ *
+ * Used by both BlogPost.jsx (after live Supabase content loads in the browser
+ * and during prerendering) and src/lib/liveBlogHtml.js (Worker edge patch).
+ * Never reads `updatedDate` or `date` — shows nothing unless configured.
+ */
+export function injectLastReviewedLine(html = '', slug = '', reviewDates = ARTICLE_REVIEW_DATES) {
+  if (!html || !slug || !reviewDates || typeof reviewDates !== 'object') return html;
+  const rawDate = Object.hasOwn(reviewDates, slug) ? reviewDates[slug] : null;
+  const markup = buildLastReviewedMarkup(rawDate);
+  if (!markup) return html;
+
+  if (/\bclass=["'][^"']*\barticle-last-reviewed\b/.test(html)) return html;
+
+  // Match the first block element near the top of the article body whose
+  // plain text begins with "By Dr. Rajeev Agarwal" (handles <p>, <h1>, etc.).
+  const blockPattern = /<(p|h1|h2|div)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  let match;
+  while ((match = blockPattern.exec(html)) !== null) {
+    if (match.index > 600) break;
+    const text = stripBlogHtml(match[2]);
+    if (/^by\s+dr\.?\s+rajeev\s+agarwal\b/i.test(text)) {
+      const insertAt = match.index + match[0].length;
+      return `${html.slice(0, insertAt)}${markup}${html.slice(insertAt)}`;
+    }
+  }
+
+  return html;
 }
 
 export function formatBlogDate(date) {

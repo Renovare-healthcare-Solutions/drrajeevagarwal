@@ -12,7 +12,7 @@
  * that cannot be found is left as it was prerendered. Replacements are always
  * passed as functions: article text may contain "$&"-style sequences.
  */
-import { buildBlogPresentation, cleanBlogHtml } from '../utils/blogPresentation.js';
+import { buildBlogPresentation, cleanBlogHtml, injectLastReviewedLine } from '../utils/blogPresentation.js';
 
 export const LIVE_BLOGS_ID = 'live-blogs';
 
@@ -59,7 +59,10 @@ export function patchArticle(html, post) {
   const bodyEnd = main.lastIndexOf('</article>', (authorBox > bodyStart ? authorBox : cardEnd) - 1);
   if (bodyStart < 0 || bodyEnd < bodyStart) return html;
   main = main.slice(0, bodyStart + bodyOpen.length) +
-    cleanBlogHtml(post.content, { removeFirstImage: true, removeFirstParagraph: false }) +
+    injectLastReviewedLine(
+      cleanBlogHtml(post.content, { removeFirstImage: true, removeFirstParagraph: false }),
+      blog.slug,
+    ) +
     '</article>' + (blog.doctorMentioned ? AUTHOR_BOX : '') + '</div></article></main>';
 
   main = replaceBetween(main, '<div class="blog-article-hero">', '</div>', imageTag({ src: blog.image, alt: blog.title, fit: blog.imageFit }));
