@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import faqs from '../data/preconceptionWorkshopFaqs.json';
 import {
-  Baby,
   BookOpen,
   CalendarCheck,
   CheckCircle,
@@ -12,7 +11,6 @@ import {
   Play,
   ShieldCheck,
   Sparkles,
-  Star,
   Stethoscope,
   Video,
   X,
@@ -57,56 +55,9 @@ const whyJoin = [
   'Create a nurturing foundation for pregnancy',
 ];
 
-const happinessImages = [
-  ['happiness-01.jpg', 'Happy family after fertility treatment with Dr. Rajeev Agarwal'],
-  ['happiness-02.jpg', 'Couple celebrating a fertility care milestone'],
-  ['happiness-03.jpg', 'Parenthood success story from Dr. Rajeev Agarwal'],
-  ['happiness-04.jpg', 'Family sharing a fertility care success moment'],
-  ['happiness-05.jpg', 'Couple holding their baby after fertility support'],
-  ['happiness-06.jpg', 'Fertility success story with a newborn'],
-  ['happiness-07.jpg', 'Parents smiling with their baby'],
-  ['happiness-08.jpg', 'Happy couple after guided fertility care'],
-];
-
-const testimonials = [
-  {
-    name: 'Mr & Mrs Gupta',
-    text: 'What I liked most was the honesty about Dr Rajeev. No unnecessary tests, no pressure, just the right guidance for our situation.',
-  },
-  {
-    name: 'Mr & Mrs Tanuja',
-    text: 'I never realised small things like Vitamin D, stress, or sleep could affect fertility so much. Dr. Rajeev’s counselling made it easy to understand and follow.',
-  },
-  {
-    name: 'Mr & Mrs Singhania',
-    text: 'We always thought fertility planning is only for women. PCC included both of us, and that made a big difference to our confidence as a couple.',
-  },
-  {
-    name: 'Mr & Mrs Soni',
-    text: 'We were married for 1 year and planning for a baby, but we had so many doubts - when to start, what to eat, what tests to do. PCC cleared everything and made us feel ready.',
-  },
-];
-
 const expertStats = [
   { value: '25+ years', label: 'Experience', image: 'check-con.png', alt: 'Experience icon' },
-  { value: '10,000+', label: 'Successful IVF Cases', image: 'multi-user.png', alt: 'Successful patient cases icon' },
   { value: 'MD, MS', label: '(OBGYN)', image: 'address.png', alt: 'Medical qualification icon' },
-];
-
-const awardImages = [
-  ['award-01.jpg', 'Award recognition for Dr. Rajeev Agarwal'],
-  ['award-02.png', 'Healthcare award received by Dr. Rajeev Agarwal'],
-  ['award-03.jpg', 'Dr. Rajeev Agarwal award ceremony photograph'],
-  ['award-04.png', 'Fertility care award certificate'],
-  ['award-05.jpg', 'Dr. Rajeev Agarwal recognition event'],
-  ['award-06.png', 'Medical excellence award'],
-  ['award-07.png', 'Healthcare recognition plaque'],
-  ['award-08.png', 'Fertility specialist award'],
-  ['award-09.png', 'Professional recognition award'],
-  ['award-10.png', 'Medical conference recognition'],
-  ['award-11.png', 'Clinical excellence award'],
-  ['award-12.png', 'Healthcare contribution award'],
-  ['award-13.png', 'Dr. Rajeev Agarwal professional award'],
 ];
 
 const seoMoreSections = [
@@ -168,7 +119,7 @@ const seoMoreSections = [
   {
     heading: 'About the Expert - Dr. Rajeev Agarwal',
     paragraphs: [
-      'Dr. Rajeev Agarwal is a senior IVF specialist with over 25 years of experience in reproductive medicine. In a career spanning excellence and visionary care, Dr. Rajeev has guided 10,000+ patients, conducted 8,000+ IVF cycles, reported a 70% IVF success rate, authored 20+ chapters in fertility textbooks, and assumed leadership roles in FOGSI and ISAR.',
+      'Dr. Rajeev Agarwal is a senior IVF specialist with over 25 years of experience in reproductive medicine. He has authored 20+ chapters in fertility textbooks and held leadership roles in FOGSI and ISAR.',
       'What makes his approach different is clarity. He does not rush couples into treatment, but explains timelines, discusses options honestly, and prioritizes informed decision-making. Through years of practice, he has observed that when couples understand their fertility health early, they are able to make calmer and better decisions.',
     ],
   },
@@ -558,26 +509,6 @@ function Accordion({ items, defaultOpen = 0 }) {
   );
 }
 
-function ImageRail({ images, className = '', imageClassName = '' }) {
-  const doubled = useMemo(() => [...images, ...images], [images]);
-
-  return (
-    <div className={`pcw-media-rail ${className}`} aria-label="Image carousel">
-      <div className="pcw-media-track">
-        {doubled.map(([image, alt], index) => (
-          <figure className={`pcw-media-card ${imageClassName}`} key={`${image}-${index}`} aria-hidden={index >= images.length}>
-            <img
-              alt={alt}
-              loading={index < 3 ? 'eager' : 'lazy'}
-              src={`${ASSET_PATH}${image}`}
-            />
-          </figure>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function LiveSessionSection() {
   return (
     <section className="pcw-section pcw-schedule-section">
@@ -766,34 +697,6 @@ export default function PreconceptionWorkshop() {
         </div>
       </section>
 
-      <section className="pcw-section pcw-happiness-section">
-        <div className="ra-container">
-          <div className="ra-section-head">
-            <span className="ra-label"><Baby size={16} /> Success Stories</span>
-            <h2>Turning Hopes Into <em>Happiness</em></h2>
-          </div>
-          <ImageRail images={happinessImages} imageClassName="pcw-happiness-card" />
-        </div>
-      </section>
-
-      <section className="pcw-section pcw-testimonial-section">
-        <div className="ra-container">
-          <div className="ra-section-head">
-            <span className="ra-label"><Star size={16} /> Participant Reviews</span>
-            <h2>Participants Review: Real Stories, <em>Real Transformations</em></h2>
-          </div>
-          <div className="pcw-testimonial-grid">
-            {testimonials.map((testimonial) => (
-              <article className="pcw-testimonial-card" key={testimonial.name}>
-                <img src={`${ASSET_PATH}user-icon.jpg`} alt={`${testimonial.name} testimonial avatar`} loading="lazy" />
-                <p>“{testimonial.text}”</p>
-                <strong>{testimonial.name}</strong>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="pcw-section pcw-expert-section">
         <div className="ra-container pcw-expert-panel">
           <div className="pcw-expert-media">
@@ -815,19 +718,9 @@ export default function PreconceptionWorkshop() {
             </div>
             <h4>About</h4>
             <p>
-              Dr. Rajeev Agarwal is a senior IVF specialist and gynecologist with over 25 years of experience in fertility care. He is the Medical Director of Renew Healthcare and former founder of Care IVF Kolkata. Having supported 10,000+ patients and a reported 70% IVF success rate, Dr. Agarwal’s approach combines medicine with patient-first counseling to prioritize clarity over confusion.
+              Dr. Rajeev Agarwal is a senior IVF specialist and gynecologist with over 25 years of experience in fertility care. He is the Medical Director of Renew Healthcare and former founder of Care IVF Kolkata. Dr. Agarwal’s approach combines evidence-based medicine with patient-first counseling to prioritize clarity over confusion.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="pcw-section pcw-awards-section">
-        <div className="ra-container">
-          <div className="ra-section-head">
-            <span className="ra-label"><Star size={16} /> Recognition</span>
-            <h2>Awards & <em>Recognitions</em></h2>
-          </div>
-          <ImageRail images={awardImages} className="pcw-awards-rail" imageClassName="pcw-award-card" />
         </div>
       </section>
 

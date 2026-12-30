@@ -700,7 +700,7 @@ export default function Home({ onBookClick }) {
               <span className="ra-label ra-about-label"><Sparkles size={15} /> ABOUT DR. RAJEEV AGARWAL</span>
               <h2>Transforming Fertility Care with <em>Science, Skill &amp; Empathy</em></h2>
               <p>
-                Dr. Rajeev Agarwal is a leading fertility specialist, gynaecologist and laparoscopic surgeon
+                Dr. Rajeev Agarwal is a fertility specialist, gynaecologist and laparoscopic surgeon
                 in Kolkata, known for combining advanced reproductive medicine with patient-first counselling
                 and transparent clinical decisions.
               </p>

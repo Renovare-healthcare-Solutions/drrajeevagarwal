@@ -60,7 +60,7 @@ const ROUTE_META = {
   '/blog': {
     title: 'Health Blog – Fertility, Pregnancy & Women’s Health | Dr. Rajeev Agarwal',
     description:
-      'Expert articles on fertility, pregnancy, PCOS, menopause, IVF, and women’s health by Dr. Rajeev Agarwal. Evidence-based guidance you can trust.',
+      'Evidence-based articles on fertility, pregnancy, PCOS, menopause, IVF, and women’s health by Dr. Rajeev Agarwal.',
   },
   '/preconception': {
     title: 'Preconception Counselling in Kolkata | The Zero Trimester | Dr. Rajeev Agarwal',

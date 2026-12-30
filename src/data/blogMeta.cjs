@@ -236,8 +236,8 @@ module.exports = {
     "doctorMentioned": false
   },
   "how-age-impacts-fertility": {
-    "title": "How Age Impacts Fertility - Insights From A Leading IVF Specialist",
-    "headline": "How Age Impacts Fertility - Insights From A Leading IVF Specialist",
+    "title": "How Age Impacts Fertility - Insights From An IVF Specialist",
+    "headline": "How Age Impacts Fertility - Insights From An IVF Specialist",
     "description": "Key Takeaways Fertility declines with age. Female fertility declines significantly after 35, as egg quality and ovarian reserve reduce over time.",
     "image": "/assets/2026/03/how-age-impacts-firtility.jpg",
     "category": "Fertility",

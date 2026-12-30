@@ -153,7 +153,7 @@ export default function About({ onBookClick }) {
           <div className="about-hero-image-overlay">
             <div className="ra-container about-hero-image-content">
               <h1><span className="heading-blue">Helping Families Grow with</span> <span className="heading-gold">Care and Expertise</span></h1>
-              <p className="about-hero-image-sub">Expert fertility care &amp; gynaecology — trusted by thousands of families across Kolkata.</p>
+              <p className="about-hero-image-sub">Fertility care &amp; gynaecology at Renew Healthcare, Kolkata.</p>
               {/* Verifiable facts above the fold (ChatGPT IVF audit, 23 Nov 2026, fix 5A-8). */}
               <p className="about-hero-facts">
                 IVF Specialist &amp; Fertility Surgeon · MBBS, MD (Obstetrics &amp; Gynaecology) · WBMC Reg. No. WBMC52540 · 25+ years · Medical Director, Renew Healthcare ·{' '}

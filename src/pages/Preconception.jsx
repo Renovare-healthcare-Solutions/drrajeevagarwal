@@ -26,7 +26,6 @@ import {
   Play,
   Route,
   Scale,
-  Star,
   UserCheck,
   Users,
   Video,
@@ -249,60 +248,6 @@ const consultBadges = [
   'Virtual consultations available India-wide',
   'Both partners always included',
   'Personalised 90-day action plan',
-];
-
-const patientStories = [
-  {
-    name: 'Patient, Kolkata',
-    detail: 'Preconception consultation, shared with consent',
-    initial: 'P',
-    text: "We had been trying for several months before our consultation with Dr. Agarwal. Within the first visit, he identified issues with my husband's sperm health and a thyroid condition of mine, neither of which had been picked up before. A few months later we were pregnant.",
-  },
-  {
-    name: 'Patient, Kolkata',
-    detail: 'Preconception screening, shared with consent',
-    initial: 'A',
-    text: 'We came before we even started trying, just to make sure everything was in order. The genetic screening identified something important in our family history that changed our entire approach to planning. That one consultation was invaluable. We are deeply grateful.',
-  },
-  {
-    name: 'Patient, Kolkata',
-    detail: 'PCOS preconception, shared with consent',
-    initial: 'R',
-    text: 'I have PCOS and was told by multiple doctors to "just try for a year first." Dr. Agarwal\'s approach was completely different, structured, evidence-based, and respectful. He optimised my condition before we started, and I conceived naturally within months.',
-  },
-];
-
-const reviews = [
-  {
-    name: 'Mr & Mrs Gupta',
-    text: 'No unnecessary tests, no pressure, just clear guidance for our situation. The session helped us understand what to do next.',
-  },
-  {
-    name: 'Mr & Mrs Tanuja',
-    text: 'We did not know small things like Vitamin D, stress, and sleep could affect fertility. The advice was easy to understand and follow.',
-  },
-  {
-    name: 'Mr & Mrs Soni',
-    text: 'We had doubts about when to start, what to eat, and what tests to do. The counselling made us feel prepared instead of anxious.',
-  },
-];
-
-const storyImages = [
-  ['happiness-01.jpg', 'Family smiling after fertility care'],
-  ['happiness-02.jpg', 'Couple sharing a parenthood success moment'],
-  ['happiness-03.jpg', 'Happy parents with their baby'],
-  ['happiness-04.jpg', 'Fertility success story family photo'],
-];
-
-const awardImages = [
-  ['award-01.jpg', 'Award recognition for Dr. Rajeev Agarwal'],
-  ['award-02.png', 'Healthcare award received by Dr. Rajeev Agarwal'],
-  ['award-03.jpg', 'Dr. Rajeev Agarwal award ceremony photograph'],
-  ['award-04.png', 'Fertility care award certificate'],
-  ['award-05.jpg', 'Dr. Rajeev Agarwal recognition event'],
-  ['award-06.png', 'Medical excellence award'],
-  ['award-07.png', 'Healthcare recognition plaque'],
-  ['award-08.png', 'Fertility specialist award'],
 ];
 
 // Zero Trimester article series, in reading order. A card renders only when
@@ -611,35 +556,6 @@ export default function Preconception() {
         </div>
       </section>
 
-      <section className="preconception-section preconception-proof-section">
-        <div className="ra-container preconception-proof-layout">
-          <div className="preconception-proof-copy">
-            <span className="ra-label"><Baby size={16} /> Real Stories</span>
-            <h2>Couples Leave With More <em>Confidence</em></h2>
-            <p>
-              The counselling approach is designed to reduce guesswork before pregnancy planning. These
-              stories and photographs reflect the kind of clarity and reassurance couples look for.
-            </p>
-            <div className="preconception-story-grid">
-              {storyImages.map(([image, alt]) => (
-                <img alt={alt} key={image} loading="lazy" src={`${ASSET_PATH}${image}`} />
-              ))}
-            </div>
-          </div>
-          <div className="preconception-review-viewport">
-            <div className="preconception-review-grid">
-              {reviews.map((review) => (
-                <article className="preconception-review-card" key={review.name}>
-                  <img alt={`${review.name} review avatar`} loading="lazy" src={`${ASSET_PATH}user-icon.jpg`} />
-                  <p>"{review.text}"</p>
-                  <strong>{review.name}</strong>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="preconception-section preconception-agenda-section">
         <div className="ra-container">
           <div className="preconception-agenda-card">
@@ -865,46 +781,6 @@ export default function Preconception() {
         </div>
       </section>
 
-      <section className="preconception-section preconception-stories-section">
-        <div className="ra-container">
-          <div className="ra-section-head">
-            <span className="ra-label"><Star size={16} /> Patient Stories</span>
-            <h2>What Couples Say After Their Zero Trimester <em>Consultation</em></h2>
-            <p>
-              Composite patient stories shared with consent. To leave a verified review, visit our
-              Google Business page.
-            </p>
-          </div>
-          <div className="preconception-stories-grid">
-            {patientStories.map(({ name, detail, initial, text }) => (
-              <figure className="preconception-story-card" key={initial}>
-                <div className="preconception-story-rating" aria-label="Rated 5 out of 5">
-                  {[0, 1, 2, 3, 4].map((star) => (
-                    <Star key={star} size={15} fill="currentColor" aria-hidden="true" />
-                  ))}
-                </div>
-                <blockquote>{text}</blockquote>
-                <figcaption>
-                  <span className="preconception-story-avatar" aria-hidden="true">{initial}</span>
-                  <span>
-                    <strong>{name}</strong>
-                    <em>{detail}</em>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <a
-            className="ra-btn ra-btn-soft preconception-stories-cta"
-            href="https://www.google.com/maps/search/Renew+Healthcare+Kolkata"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read more reviews on Google
-          </a>
-        </div>
-      </section>
-
       <section className="preconception-section preconception-expert-section">
         <div className="ra-container">
           <div className="preconception-expert-card">
@@ -917,28 +793,6 @@ export default function Preconception() {
               <span className="ra-label"><Stethoscope size={16} /> Expert Led</span>
               <h2>Dr. Rajeev Agarwal</h2>
               <p>Gynaecologist and fertility specialist at Renew Healthcare, Kolkata.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="preconception-section preconception-awards-section">
-        <div className="ra-container">
-          <div className="ra-section-head">
-            <span className="ra-label"><Sparkles size={16} /> Recognition</span>
-            <h2>Awards & <em>Recognition</em></h2>
-          </div>
-          <div className="preconception-awards-viewport" aria-label="Awards and recognitions">
-            <div className="preconception-awards-grid">
-              {[false, true].map((duplicate) => (
-                <div className="preconception-awards-group" aria-hidden={duplicate ? 'true' : undefined} key={duplicate ? 'duplicate' : 'primary'}>
-                  {awardImages.map(([image, alt]) => (
-              <figure key={image}>
-                <img alt={alt} loading="lazy" src={`${ASSET_PATH}${image}`} />
-              </figure>
-                  ))}
-                </div>
-              ))}
             </div>
           </div>
         </div>

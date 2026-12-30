@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import serviceFaqs from '../data/serviceFaqs.json';
 import { useParams, Link } from 'react-router-dom';
 import { pagesData } from '../data/pages_data';
-import { ArrowLeft, ArrowRight, Calendar, CheckCircle, Sparkles, Star, Users, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, CheckCircle, Sparkles, Star, ChevronDown } from 'lucide-react';
 import useSeo from '../utils/useSeo';
 import { getMetaForPath, getServicePageMeta } from '../utils/seoMeta';
 import WhyMeSection from '../components/WhyMeSection';
@@ -65,17 +65,17 @@ function removeImportedWhyMeSection(html) {
   return start === undefined ? html : html.slice(0, start).trim();
 }
 
-function replaceImportedCounterStats(html) {
+function removeImportedCounterStats(html) {
   return html.replace(
     /Patients served\s*0\s*k\+\s*Happy Patients\s*\+\s*0\s*%\s*Year Of Experience\s*0\s*\+\s*IVF Success rate\s*0\s*%/gi,
-    'Patients served 10k+ Happy Patients 99.5% Year Of Experience 25+ IVF Success rate 70%'
+    ''
   );
 }
 
 function cleanContent(html, heroImg) {
   let c = html;
   c = removeDuplicateHeroImage(c, heroImg);
-  c = replaceImportedCounterStats(c);
+  c = removeImportedCounterStats(c);
   c = removeImportedWhyMeSection(c);
   c = c.replace(/<svg[\s\S]*?<\/svg>/g, '');
   c = c.replace(/<a[^>]*role="button"[^>]*>[\s\S]*?<\/a>/g, '');
@@ -119,7 +119,6 @@ function renderHeroTitle(title) {
 
 const serviceStats = [
   { stat: '25+', label: 'Years of Expertise', icon: Star },
-  { stat: '10,000+', label: 'Patients Treated', icon: Users },
 ];
 
 const SERVICE_BLOG_CATEGORIES = {
@@ -345,7 +344,7 @@ export default function ServicePage({ onBookClick }) {
               <a href="#service-content" className="ra-btn ra-btn-soft" style={{ padding: '0 28px', height: 50 }}>Learn More</a>
             </div>
             <div className="service-badge-row">
-              {['Expert Fertility Care', 'Personalised Treatment', 'Compassionate Support', 'Proven Results'].map((badge, i) => (
+              {['Fertility Care', 'Personalised Treatment', 'Compassionate Support', 'Evidence-Based Care'].map((badge, i) => (
                 <span key={i} className="service-badge"><CheckCircle size={14} />{badge}</span>
               ))}
             </div>

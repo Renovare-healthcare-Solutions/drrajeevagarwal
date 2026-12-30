@@ -60,7 +60,7 @@ export default function CareTeam({ onBookClick }) {
         <p className="mc-muted">MBBS, MD (Obstetrics and Gynaecology) — Kasturba Medical College</p>
         <p>
           Over two decades of clinical practice in gynaecology, obstetrics and infertility, including as
-          Medical Director of a leading IVF centre from 2005 to 2021. He now practises at Renew Healthcare in
+          Medical Director of an IVF centre from 2005 to 2021. He now practises at Renew Healthcare in
           Kolkata, with memberships including ISAR and ESHRE.
         </p>
         <p className="mc-small">

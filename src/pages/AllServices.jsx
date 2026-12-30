@@ -216,7 +216,7 @@ export default function AllServices({ onBookClick }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 28 }}>
             {[
               { stat: '25+', text: 'Years of expertise in IVF & reproductive medicine' },
-              { stat: '10,000+', text: 'Patients successfully treated' },
+              { stat: 'MBBS, MD', text: 'Obstetrics & Gynaecology (WBMC52540)' },
               { stat: 'Advanced', text: 'Fertility and laboratory support' },
               { stat: 'Personalised', text: 'Treatment plans for every journey' },
               { stat: 'Ethical', text: 'Transparent and compassionate care' },
