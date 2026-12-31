@@ -8,7 +8,9 @@ The optional sign-up form sends seven separate fields to the sign-ups webhook: D
 
 ## Anonymous answers
 
-The page sends the 15 separate columns to the anonymous webhook once, when every step in the selected quick or full plan has been marked done or not applicable. Editing answers or steps afterward does not send another request from that phone. The random anonymous ID is stored on that phone and reused for future changes. The anonymous request contains no name, email, or WhatsApp number. The user can turn off future anonymous sends with the **Don't save my answers** link. The date uses Asia/Kolkata and has no time.
+The page sends the anonymous answers when every step in the selected quick or full plan has been marked done or not applicable. It also sends once per visit when a tab becomes hidden or the page is closed, provided at least one question or step has been answered or marked. The random anonymous ID is stored on that phone and reused for both sends and future visits. The anonymous request contains no name, email, or WhatsApp number. The user can turn off future anonymous sends with the **Don't save my answers** link. The date uses Asia/Kolkata and has no time.
+
+Map the existing 15 fields as before. The two appended webhook fields are exactly `plan` (quick or full) and `questions_answered` (0 to 11). Map them to column P **Plan (quick or full)** and column Q **Questions answered (count)** in both the Add row and Update row paths. If Make does not show them, redetermine the webhook data structure using a test request.
 
 In the anonymous Make scenario, search **Your 2027 Baby Plan: anonymous answers** for the incoming **Anonymous ID (random, not linked to a name)**. If a row exists, update that row. Otherwise, add a row. This also handles any earlier submissions from before the one-send change. Make must be actively listening: a 410 response means the scenario is off or a one-time listener has stopped. Select the actual worksheet tab in each Google Sheets module; do not leave a placeholder such as `Tab`.
 

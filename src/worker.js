@@ -223,6 +223,7 @@ const BABY_PLAN_ANON_FIELDS = [
   'When to start trying', 'Where they are now', 'Children already', 'Her age',
   'His age', 'Her BMI', 'His BMI', 'Miscarriages before', 'Regular periods',
   'Steps done (count)', 'Steps not for them (count)', 'Steps done', 'Steps not for them',
+  'plan', 'questions_answered',
 ];
 
 async function forwardBabyPlanWebhook(request, env, isSignup) {
@@ -248,8 +249,8 @@ async function forwardBabyPlanWebhook(request, env, isSignup) {
     if (!fields.get('Name')?.trim() || !fields.get('Email (optional)')?.trim() && !fields.get('WhatsApp number (optional)')?.trim() || fields.get('Agreed to receive new videos (yes)') !== 'yes') {
       return new Response('Invalid sign-up.', { status: 422 });
     }
-  } else if (!/^[a-z0-9-]{8,64}$/i.test(fields.get(BABY_PLAN_ANON_FIELDS[0]) || '')) {
-    return new Response('Invalid anonymous ID.', { status: 422 });
+  } else if (!/^[a-z0-9-]{8,64}$/i.test(fields.get(BABY_PLAN_ANON_FIELDS[0]) || '') || !['quick', 'full'].includes(fields.get('plan')) || !/^(?:[0-9]|10|11)$/.test(fields.get('questions_answered') || '')) {
+    return new Response('Invalid anonymous fields.', { status: 422 });
   }
 
   try {
